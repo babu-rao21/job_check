@@ -1,0 +1,58 @@
+#jobcheck-floating-pill {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999999;
+  background: #07161c;
+  color: #5cc8e0;
+  border: 1.5px solid #5cc8e0;
+  border-radius: 28px;
+  padding: 10px 18px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform .2s, box-shadow .2s;
+}
+
+#jobcheck-floating-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(92, 200, 224, 0.35);
+  background: #0c232d;
+}
+
+#jobcheck-slideover-card {
+  position: fixed;
+  bottom: 80px;
+  right: 24px;
+  width: 340px;
+  background: #07161c;
+  border: 1px solid #18333e;
+  border-radius: 12px;
+  padding: 18px;
+  z-index: 999999;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #eaf1f4;
+  font-size: 13px;
+  animation: jc-slide .25s ease-out;
+}
+
+@keyframes jc-slide {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.jc-close-btn {
+  background: transparent;
+  border: none;
+  color: #7d96a1;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+.jc-close-btn:hover { color: #fff; }

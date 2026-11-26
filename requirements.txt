@@ -1,0 +1,12 @@
+flask>=3.0
+flask-cors
+flask-jwt-extended
+scikit-learn>=1.4
+pandas
+joblib
+requests
+dnspython
+python-whois
+pypdf>=5.0
+beautifulsoup4
+python-docx

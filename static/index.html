@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JobCheck – Fake Job & Internship Detector</title>
+<style>
+:root{--bg:#0d1a21;--card:#152630;--ink:#e8f0f3;--mute:#8fa4ae;--line:#26404c;--ok:#4cc38a;--warn:#e3a94a;--bad:#ef6f61;--acc:#5cc8e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 50% at 80% 0,#16394a55,transparent),radial-gradient(50% 40% at 0 100%,#0f4c5c44,transparent)}
+.bg i{position:absolute;width:2px;height:2px;background:var(--acc);border-radius:50%;opacity:.5;animation:fl 12s linear infinite}
+@keyframes fl{from{transform:translateY(100vh)}to{transform:translateY(-10vh)}}
+main{max-width:1080px;margin:auto;padding:20px 18px 70px}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:10px 0 20px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.logo b{font-size:22px;letter-spacing:-.02em;color:var(--acc)}
+.logo span{display:block;font-size:12px;color:var(--mute)}
+.auth-box{display:flex;gap:10px;align-items:center}
+.user-badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--acc);background:#5cc8e018;border:1px solid #5cc8e044;padding:5px 12px;border-radius:20px}
+.admin-link{display:inline-flex;align-items:center;padding:5px 12px;font-size:13px;font-weight:700;color:#f59e0b;background:#f59e0b18;border:1px solid #f59e0b44;border-radius:20px;text-decoration:none}
+.main-tabs{display:flex;gap:10px;margin:0 0 24px;border-bottom:1px solid var(--line);padding-bottom:14px;overflow-x:auto}
+.main-tab{background:transparent;border:1px solid var(--line);color:var(--mute);padding:10px 18px;font-size:14.5px;font-weight:600;border-radius:6px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.main-tab:hover{color:var(--ink);border-color:var(--acc)}
+.main-tab.active{background:#5cc8e018;border-color:var(--acc);color:var(--acc);font-weight:700}
+h1{font-size:clamp(26px,4.5vw,42px);line-height:1.1;margin:0 0 8px;letter-spacing:-.02em;animation:in .8s both}
+.lead{color:var(--mute);max-width:65ch;animation:in .8s .15s both;margin-bottom:20px}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:840px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;animation:in .8s .3s both}
+label{display:block;font-size:13.5px;font-weight:600;margin:12px 0 4px}
+input,textarea,select{width:100%;background:#0d1a21;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px;font:inherit;transition:border .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px #5cc8e033}
+textarea{min-height:160px;resize:vertical}
+.tw{position:relative;overflow:hidden;border-radius:6px}
+.scan{position:absolute;left:0;right:0;height:46px;top:-46px;background:linear-gradient(transparent,#5cc8e055,transparent);pointer-events:none;display:none}
+.busy .scan{display:block;animation:sc 1.1s linear infinite}@keyframes sc{to{top:100%}}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button{font:600 14px inherit;font-family:inherit;padding:10px 16px;border-radius:6px;border:1px solid var(--acc);background:var(--acc);color:#07161c;cursor:pointer;transition:transform .15s,box-shadow .2s}
+button:hover{transform:translateY(-2px);box-shadow:0 6px 16px #5cc8e033}button:active{transform:none}
+button.g{background:transparent;color:var(--acc)}button:disabled{opacity:.5}
+.empty{color:var(--mute);text-align:center;padding:60px 0}
+.gauge{position:relative;width:200px;margin:0 auto}
+.gauge svg{width:100%}.gauge .arc{transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1),stroke .5s}
+.gauge .n{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:18px}
+.n b{font-size:46px;line-height:1}.n span{font-size:13px;color:var(--mute)}
+.lvl{text-align:center;font-size:22px;font-weight:700;margin:4px 0 2px}
+.sub{display:flex;gap:10px;justify-content:center;color:var(--mute);font-size:13px;margin-bottom:8px}
+.hi{color:var(--bad)}.md{color:var(--warn)}.lo{color:var(--ok)}
+h3{margin:18px 0 6px;font-size:16px}
+ul{list-style:none;padding:0;margin:0}
+li.r{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);opacity:0;transform:translateX(-18px);animation:sl .5s forwards}
+@keyframes sl{to{opacity:1;transform:none}}
+li small{display:block;color:var(--mute)}
+.pill{font-size:12px;font-weight:700;white-space:nowrap}
+.chip-group{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#ef6f6120;border:1px solid #ef6f6166;color:#ff988c;padding:5px 11px;border-radius:20px;font-size:13px;font-weight:600;box-shadow:0 2px 6px #ef6f6118}
+.chip small{color:var(--mute);font-weight:400;font-size:11px}
+.preview-box{background:#0a141a;border:1px solid var(--line);border-radius:6px;padding:12px;font-size:13.5px;max-height:180px;overflow-y:auto;white-space:pre-wrap;line-height:1.6;margin:8px 0 16px;color:#c8d7de}
+mark.hl{background:#ef6f6144;color:#ff9e91;border-bottom:2px solid var(--bad);padding:1px 3px;border-radius:2px;font-weight:600}
+.flip{animation:fp .6s both;transform-origin:top}@keyframes fp{from{opacity:0;transform:rotateX(-80deg)}to{opacity:1;transform:none}}
+.shake{animation:sh .5s}@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.stats{display:flex;gap:24px;margin-bottom:6px;color:var(--mute)}.stats b{color:var(--ink);font-size:22px;display:block}
+.rep{padding:10px 0;border-top:1px solid var(--line);font-size:14px;animation:in .4s both}
+.tag{font-size:13px;color:var(--mute)}
+.badge{display:inline-block;padding:3px 9px;border-radius:12px;font-size:12px;font-weight:700;text-transform:capitalize}
+.badge.hi{background:#ef6f6125;color:var(--bad);border:1px solid #ef6f6166}
+.badge.md{background:#e3a94a25;color:var(--warn);border:1px solid #e3a94a66}
+.badge.lo{background:#4cc38a25;color:var(--ok);border:1px solid #4cc38a66}
+.badge.verified{background:#ef6f6125;color:var(--bad);border:1px solid #ef6f6188}
+.badge.pending{background:#e3a94a20;color:var(--warn);border:1px solid #e3a94a66}
+.modal{position:fixed;inset:0;background:rgba(7,22,28,.78);backdrop-filter:blur(5px);z-index:99;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px;width:100%;max-width:440px;box-shadow:0 14px 40px rgba(0,0,0,.7);animation:in .25s both}
+.tabs{display:flex;gap:8px;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.tab{background:transparent;border:none;color:var(--mute);padding:6px 12px;font-size:14px;border-radius:4px;cursor:pointer}
+.tab.active{color:var(--acc);background:#5cc8e018;font-weight:700}
+.auth-err{background:#ef6f6120;border:1px solid #ef6f6166;color:#ff8b7c;padding:8px 12px;border-radius:6px;font-size:13px;margin-bottom:12px}
+.escalation-box{background:#2a1215;border:1px solid #ef6f6188;border-radius:8px;padding:14px;margin:16px 0;animation:in .4s both}
+.b-danger{background:#ef6f61;color:#fff;border-color:#ef6f61;font-weight:700}
+.b-danger:hover{background:#ff7b6d;box-shadow:0 4px 14px #ef6f6144}
+.btn-tel{display:inline-flex;align-items:center;padding:9px 14px;font-size:13px;border-radius:6px;background:#ef6f6120;border:1px solid #ef6f6166;color:#ff9e91;text-decoration:none;font-weight:600}
+.verdict-box{border-radius:8px;padding:16px;margin-bottom:16px;border:1px solid var(--line);animation:in .4s both}
+.verdict-box.lo{background:#0a261c;border-color:#4cc38a66}
+.verdict-box.md{background:#28200d;border-color:#e3a94a66}
+.verdict-box.hi{background:#2a1215;border-color:#ef6f6166}
+.timeline-step{display:flex;gap:14px;position:relative;padding-bottom:18px}
+.timeline-step:last-child{padding-bottom:0}
+.timeline-step::before{content:"";position:absolute;left:17px;top:36px;bottom:0;width:2px;background:var(--line)}
+.timeline-step:last-child::before{display:none}
+.timeline-icon{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;z-index:1}
+.dropzone{border:2px dashed var(--line);border-radius:8px;padding:32px 16px;text-align:center;cursor:pointer;background:#09161d;transition:border-color .2s,background .2s}
+.dropzone:hover,.dropzone.dragover{border-color:var(--acc);background:#0e242f}
+.meta-table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0 14px}
+.meta-table td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.meta-table td:first-child{color:var(--mute);width:38%}
+.meta-table td:last-child{color:var(--ink);font-family:monospace}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+</style></head><body><div class="bg" id="bg"></div>
+<main>
+<header class="topbar">
+  <div class="logo"><b>JobCheck</b><span>Fake Job & Internship Detection System</span></div>
+  <div style="display:flex;gap:10px;align-items:center">
+    <button class="g" id="btnExtModal" style="padding:6px 14px;font-size:12.5px;display:inline-flex;align-items:center;gap:6px">🧩 Chrome Extension</button>
+    <div class="auth-box" id="authBox">
+      <button class="g" id="signInBtn" style="padding:6px 16px;font-size:13px">Sign In</button>
+    </div>
+  </div>
+</header>
+
+<nav class="main-tabs">
+  <button id="navScanner" class="main-tab active" type="button">🔍 Job Description Scanner</button>
+  <button id="navRecruiter" class="main-tab" type="button">🛡️ Recruiter Verifier</button>
+  <button id="navBackdoor" class="main-tab" type="button">⚖️ BGV & Placement Shield</button>
+  <button id="navForensics" class="main-tab" type="button">📄 Offer Letter Forensics</button>
+</nav>
+
+<!-- View 1: Job Description Scanner -->
+<div id="viewScanner">
+  <h1>Check a job before you apply.</h1>
+  <p class="lead">Paste a posting. JobCheck combines a trained ML model, scam-pattern rules and live company checks into one risk score.</p>
+  <div class="grid">
+    <section class="card">
+     <label for="co">Company name</label><input id="co" placeholder="Acme Technologies Pvt Ltd">
+     <label for="em">Recruiter email</label><input id="em" placeholder="hr@company.com">
+     <label for="url">Posting or company link</label>
+     <div style="display:flex;gap:8px;margin-bottom:12px">
+       <input id="url" style="margin-bottom:0;flex:1" placeholder="https://careers.company.com/job/12345 or link">
+       <button type="button" class="g" id="btnFetchUrl" style="white-space:nowrap;padding:7px 14px;font-size:12.5px">⚡ Auto-Fetch & Fill</button>
+     </div>
+     <div id="fetchStatus" style="display:none;margin-bottom:12px;font-size:12px;padding:6px 10px;border-radius:4px"></div>
+     <label for="txt">Job description</label>
+     <div class="tw" id="tw"><textarea id="txt" placeholder="Paste the full posting here"></textarea><div class="scan"></div></div>
+     <div class="row"><button id="go">Analyse posting</button><button class="g" id="demo">Try a sample scam</button></div>
+    </section>
+    <section class="card" id="out" aria-live="polite"><div class="empty">Your result will appear here.</div></section>
+  </div>
+</div>
+
+<!-- View 2: Recruiter Outreach & LinkedIn Verifier -->
+<div id="viewRecruiter" style="display:none">
+  <h1>Verify Recruiter & LinkedIn Outreach</h1>
+  <p class="lead">Did an HR recruiter message you claiming they "found your profile on LinkedIn"? Verify whether they are a legitimate talent scout or an impersonator.</p>
+  <div class="grid">
+    <section class="card">
+      <div style="margin:0 0 14px;padding:9px 12px;background:#0d1a21;border:1px solid var(--line);border-radius:6px">
+        <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer;margin:0">
+          <input type="checkbox" id="recWaToggle" style="width:auto;cursor:pointer"> 
+          📱 Recruiter only contacted via WhatsApp / Direct Call (No email sent)
+        </label>
+      </div>
+      <label for="recCo">Claimed Company Name</label>
+      <input id="recCo" placeholder="e.g. Amazon, TCS, Infosys, Tech Startup">
+      <label for="recTitle">Job Title / Role</label>
+      <input id="recTitle" placeholder="e.g. Software Development Intern, Data Analyst">
+      <label for="recEmail">Recruiter Email Address</label>
+      <input id="recEmail" placeholder="e.g. sarah.hr@amazon.com or recruiter@gmail.com">
+      <label for="recPhone">Recruiter Phone / WhatsApp (Optional)</label>
+      <input id="recPhone" placeholder="e.g. +91 98765 43210 or +1 (VoIP Number)">
+      <label for="recMsg">Outreach Message / InMail Text</label>
+      <div class="tw" id="twRec">
+        <textarea id="recMsg" style="min-height:140px" placeholder="Paste the message the recruiter sent you on LinkedIn, email, or WhatsApp..."></textarea>
+        <div class="scan"></div>
+      </div>
+      <div class="row">
+        <button id="recSubmit">Verify Recruiter</button>
+        <button class="g" id="demoRealRec">Try Real Recruiter (Amazon)</button>
+        <button class="g" id="demoWaRec">Try WhatsApp-Only Outreach</button>
+        <button class="g" id="demoFakeRec">Try Impersonator Scam</button>
+      </div>
+    </section>
+    <section class="card" id="recOut" aria-live="polite">
+      <div class="empty">Enter the recruiter's details or select a sample to verify authenticity.</div>
+    </section>
+  </div>
+</div>
+
+<!-- View 3: Backdoor Job & BGV Shield -->
+<div id="viewBackdoor" style="display:none">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:8px">
+    <div>
+      <h1 style="margin:0 0 4px">Placement Fee & BGV Shield</h1>
+      <p class="lead" style="margin:0">Understand the 90-day Background Verification (BGV) trap, calculate financial exposure, log evidence, and generate ready-to-file legal cybercrime complaints.</p>
+    </div>
+    <span class="badge hi" style="font-size:12px;padding:6px 12px">🛡️ Zero-Liability Safe Harbor Mode</span>
+  </div>
+
+  <!-- Statutory Safe Harbor Notice Banner -->
+  <div style="background:#0a1922;border:1px solid #5cc8e044;border-radius:8px;padding:12px 16px;margin:16px 0 24px;font-size:13px;line-height:1.6;color:#c8d7de">
+    <b style="color:var(--acc)">⚖️ Legal & Intermediary Safe Harbor Notice (IT Act 2000 § 79 & DPDP Act 2023):</b>
+    JobCheck provides technical analysis, forensic guidance, and evidence-formatting tools. Private platforms possess no judicial, executive, or police authority to order refunds, freeze bank accounts, or execute arrests. All complaint drafts generated are formal dossiers structured for lawful submission to the <b>National Cyber Crime Reporting Portal (cybercrime.gov.in)</b> and <b>National Helpline 1930</b>. Community records are strictly masked to ensure compliance with privacy and anti-defamation laws.
+  </div>
+
+  <div class="grid">
+    <!-- Left Column: Tool 1 (BGV Simulator) & Tool 2 (Incident Logger) -->
+    <div>
+      <!-- Card 1: Interactive BGV Reality Simulator -->
+      <section class="card" style="margin-bottom:24px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h2 style="font-size:18px;margin:0">1. BGV Reality & Blacklist Simulator</h2>
+          <span class="pill md">Why Backdoor Fails 100%</span>
+        </div>
+        <p class="tag" style="margin-bottom:14px">Middlemen promise "guaranteed MNC offer without interview". See how automated enterprise background checks uncover the fraud within 90 days.</p>
+        
+        <label for="bgvScenario">Select Racket Modus Operandi</label>
+        <select id="bgvScenario" style="margin-bottom:12px">
+          <option value="mnc_backdoor">"Direct MNC Backdoor Offer" (Demanding ₹2.5 Lakhs after offer letter)</option>
+          <option value="fake_exp">"3-Year Fake Experience & Payslips" (Demanding ₹1.8 Lakhs)</option>
+          <option value="proxy_int">"Proxy Interview & Screen-Sharing Racket" (Demanding ₹3.0 Lakhs)</option>
+        </select>
+
+        <div class="row" style="margin-top:0">
+          <button id="btnRunBgv" style="width:100%">Run BGV Audit Simulation</button>
+        </div>
+
+        <div id="bgvSimResult" style="margin-top:16px;display:none">
+          <!-- Timeline will be rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- Card 2: Private Financial Evidence Logger -->
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h2 style="font-size:18px;margin:0">2. Financial Evidence & Legal Dossier Logger</h2>
+          <span class="pill lo">Private & Compliant</span>
+        </div>
+        <p class="tag" style="margin-bottom:14px">If you or someone paid money for an employment promise and faced termination or evasion, record transaction details to generate an official police complaint draft.</p>
+        
+        <div class="row" style="gap:12px;margin:0 0 10px">
+          <div style="flex:1">
+            <label for="bdEntity">Middleman / Consultancy Name *</label>
+            <input id="bdEntity" placeholder="e.g. Apex Talent Solutions / Broker Name">
+          </div>
+          <div style="flex:1">
+            <label for="bdCompany">Claimed Target Company</label>
+            <input id="bdCompany" placeholder="e.g. TCS, Infosys, Accenture">
+          </div>
+        </div>
+
+        <div class="row" style="gap:12px;margin:0 0 10px">
+          <div style="flex:1">
+            <label for="bdAmount">Amount Paid (₹) *</label>
+            <input id="bdAmount" type="number" placeholder="e.g. 250000">
+          </div>
+          <div style="flex:1">
+            <label for="bdMode">Payment Mode</label>
+            <select id="bdMode">
+              <option value="IMPS Bank Transfer">IMPS Bank Transfer</option>
+              <option value="UPI Transfer">UPI Transfer</option>
+              <option value="NEFT / RTGS">NEFT / RTGS</option>
+              <option value="Cash / Other">Cash / Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row" style="gap:12px;margin:0 0 10px">
+          <div style="flex:1">
+            <label for="bdUtr">Transaction UTR / Ref Number *</label>
+            <input id="bdUtr" placeholder="e.g. UTR883920194821">
+          </div>
+          <div style="flex:1">
+            <label for="bdIfsc">Receiver Bank / UPI ID / IFSC</label>
+            <input id="bdIfsc" placeholder="e.g. broker@okhdfcbank or IFSC code">
+          </div>
+        </div>
+
+        <div class="row" style="gap:12px;margin:0 0 10px">
+          <div style="flex:1">
+            <label for="bdRole">Claimed Job Role</label>
+            <input id="bdRole" placeholder="e.g. Associate Software Engineer">
+          </div>
+          <div style="flex:1">
+            <label for="bdDate">Approximate Date of Payment</label>
+            <input id="bdDate" type="date">
+          </div>
+        </div>
+
+        <label for="bdDesc">Summary of Incident & Termination / Evasion</label>
+        <textarea id="bdDesc" style="min-height:90px" placeholder="Describe promises made, when money was paid, when they stopped responding or terminated after BGV..."></textarea>
+
+        <div class="row" style="margin-top:12px">
+          <button id="btnLogIncident" style="flex:2">🔒 Save Incident & Generate Legal Complaint Dossier</button>
+          <button class="g" id="btnDemoIncident" style="flex:1">Try Sample Incident</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Right Column: Community Masked Intelligence Feed & Complaint Output -->
+    <div>
+      <!-- Result Dossier (Initially hidden or shown upon submit) -->
+      <section class="card" id="dossierCard" style="display:none;margin-bottom:24px;border:1px solid #5cc8e066;background:#0d1d26">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h2 style="font-size:18px;margin:0;color:var(--acc)">⚖️ Formal Legal Complaint Dossier Generated</h2>
+          <span class="badge lo">Ready for Cyber Cell</span>
+        </div>
+        <p style="font-size:13px;color:#c8d7de;margin:0 0 12px;line-height:1.5">
+          This dossier is formatted with formal provisions under the <b>Bharatiya Nyaya Sanhita (BNS)</b>, <b>Information Technology Act</b>, and <b>BNSS / CrPC</b> for immediate submission to law enforcement.
+        </p>
+
+        <div style="background:#071217;border:1px solid var(--line);border-radius:6px;padding:12px;margin-bottom:14px">
+          <small style="color:var(--acc);font-weight:700;display:block;margin-bottom:6px">INVOKED STATUTORY CHARGES:</small>
+          <div id="dossierCharges" style="display:flex;flex-direction:column;gap:6px;font-size:12.5px">
+            <!-- Legal chips -->
+          </div>
+        </div>
+
+        <label style="font-size:12px;font-weight:700;color:var(--mute)">FORMAL COMPLAINT TEXT (COPY & PASTE TO CYBERCRIME.GOV.IN):</label>
+        <textarea id="dossierText" style="min-height:220px;font-family:monospace;font-size:12px;white-space:pre-wrap;background:#050c10;color:#d8e6ec" readonly></textarea>
+
+        <div class="row" style="margin-top:12px;justify-content:space-between">
+          <button class="g" id="btnCopyDossier" style="padding:8px 14px;font-size:13px">📋 Copy Full Complaint</button>
+          <a href="https://cybercrime.gov.in" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;padding:8px 14px;background:var(--acc);color:#07161c;border-radius:6px;font-size:13px;font-weight:700;text-decoration:none">🚨 Open CyberCrime.gov.in ↗</a>
+          <a href="tel:1930" class="btn-tel" style="font-size:13px">📞 Call 1930 Helpline</a>
+        </div>
+      </section>
+
+      <!-- Card: Masked Community Racket Feed -->
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h2 style="font-size:18px;margin:0">3. Masked Incident Intelligence Feed</h2>
+          <span class="badge pending">DPDP 2023 Compliant</span>
+        </div>
+        <p class="tag" style="margin-bottom:12px">Anonymized community telemetry exposing recurring placement rings while protecting party privacy.</p>
+
+        <div class="stats" style="margin-bottom:14px">
+          <div><b id="bdTotInc">0</b><span class="tag">Incidents</span></div>
+          <div><b id="bdTotLoss">₹0</b><span class="tag">Reported Extortion</span></div>
+          <div><b id="bdAvgLoss">₹0</b><span class="tag">Avg per Victim</span></div>
+        </div>
+
+        <div id="bdFeed" style="max-height:480px;overflow-y:auto;padding-right:4px">
+          <div class="tag">Loading community telemetry…</div>
+        </div>
+
+        <div style="margin-top:14px;padding:8px 10px;background:#09141a;border-radius:6px;font-size:11.5px;color:var(--mute);line-height:1.5">
+          🔒 In compliance with the Digital Personal Data Protection (DPDP) Act, 2023 and IT Act Section 79, all financial identifiers, phone numbers, and names are algorithmically masked to eliminate defamation and privacy risks.
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- View 4: Offer Letter & Document Forensics -->
+<div id="viewForensics" style="display:none">
+  <h1>Offer Letter & Document Forensics</h1>
+  <p class="lead">Upload an offer letter, appointment document, or training agreement (PDF or Image). JobCheck performs forensic analysis on software provenance (Canva, Word vs Workday), cryptographic signatures, and hidden fee clauses.</p>
+  
+  <div class="grid">
+    <section class="card">
+      <div class="dropzone" id="docDropzone">
+        <div style="font-size:36px;margin-bottom:8px">📄</div>
+        <b style="font-size:15px;color:var(--ink);display:block;margin-bottom:4px" id="dropzoneLabel">Drop your offer letter PDF or image here</b>
+        <span class="tag" style="display:block;margin-bottom:12px">Supports PDF, PNG, JPG (up to 15MB)</span>
+        <button class="g" type="button" style="padding:6px 16px;font-size:12.5px">Select File from Computer</button>
+        <input type="file" id="docFileInput" accept=".pdf,.png,.jpg,.jpeg" style="display:none">
+      </div>
+      <div id="selectedFileBadge" style="display:none;margin-top:10px;padding:8px 12px;background:#0d1a21;border:1px solid var(--line);border-radius:6px;font-size:13px;align-items:center;justify-content:space-between">
+        <span style="color:var(--acc);font-weight:600" id="selectedFileName">file.pdf</span>
+        <button class="g" id="btnRemoveFile" style="padding:2px 8px;font-size:11px;border:none">✕ Clear</button>
+      </div>
+
+      <div style="margin-top:14px">
+        <label for="docCompany">Claimed Company Name (Optional)</label>
+        <input id="docCompany" placeholder="e.g. Amazon, Tata Consultancy Services, Deloitte">
+      </div>
+
+      <div class="row" style="margin-top:12px">
+        <button id="btnScanDoc" style="flex:2">Scan & Inspect Document</button>
+      </div>
+
+      <div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
+        <small style="color:var(--mute);font-weight:700;display:block;margin-bottom:8px">OR TRY ONE-CLICK FORENSIC SAMPLES:</small>
+        <div class="row" style="margin:0;gap:8px">
+          <button class="g" id="btnDemoFakeDoc" style="font-size:12px;flex:1">Try Fake Canva Offer (Scam)</button>
+          <button class="g" id="btnDemoRealDoc" style="font-size:12px;flex:1">Try Real Workday Offer (Authentic)</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="docOut" aria-live="polite">
+      <div class="empty">Upload an offer letter or click a sample to see software provenance and forensic analysis.</div>
+    </section>
+  </div>
+</div>
+
+<section class="card" style="margin-top:20px" id="histSec">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+    <h3 style="margin:0">My scan history</h3>
+    <button class="g" id="histRefresh" style="padding:4px 10px;font-size:12px;display:none">↻ Refresh</button>
+  </div>
+  <div id="histContent"><div class="tag">Loading...</div></div>
+</section>
+
+<section class="card" style="margin-top:20px"><h3 style="margin-top:0">Community reports</h3>
+<div class="stats"><div><b id="tot">0</b>reports</div><div><b id="avg">0</b>avg risk score</div></div><div id="reps"></div></section>
+</main>
+
+<!-- Extension Modal -->
+<div class="modal" id="extModal" style="display:none">
+  <div class="modal-card" style="max-width:520px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h3 style="margin:0;color:var(--acc)">🧩 JobCheck Chrome Extension (V3)</h3>
+      <button class="g" id="extModalClose" style="padding:2px 8px;font-size:14px;border:none">✕</button>
+    </div>
+    <p class="tag" style="margin-bottom:14px;line-height:1.5">
+      Detect scams directly while browsing on <b>LinkedIn, Indeed, Naukri, and Internshala</b> with our 1-click floating risk scanner!
+    </p>
+
+    <div style="background:#09161c;border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin-bottom:14px">
+      <b style="color:var(--ink);display:block;margin-bottom:8px">How to Install in 3 Easy Steps:</b>
+      <ol style="margin:0;padding-left:18px;font-size:12.5px;color:#c8d7de;line-height:1.6">
+        <li>Click <b>Download Extension (.ZIP)</b> below and extract it on your computer.</li>
+        <li>Open Chrome and navigate to <code style="color:var(--acc)">chrome://extensions</code>.</li>
+        <li>Toggle on <b>Developer mode</b> (top-right corner) and click <b>Load unpacked</b>, then select the extracted folder.</li>
+      </ol>
+    </div>
+
+    <div class="row" style="margin-top:14px;justify-content:space-between">
+      <a href="/api/download-extension" download="jobcheck-extension.zip" style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;background:var(--acc);color:#07161c;border-radius:6px;font-size:13px;font-weight:700;text-decoration:none">📥 Download Extension (.ZIP)</a>
+      <button class="g" id="extCloseBtn">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Auth Modal -->
+<div class="modal" id="authModal" style="display:none">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h3 id="modalTitle" style="margin:0">Sign In</h3>
+      <button class="g" id="modalClose" style="padding:2px 8px;font-size:14px;border:none">✕</button>
+    </div>
+    <div class="tabs">
+      <button id="tabLogin" class="tab active" type="button">Sign In</button>
+      <button id="tabReg" class="tab" type="button">Create Account</button>
+    </div>
+    <div id="authErr" class="auth-err" style="display:none"></div>
+    <label for="uName">Username</label>
+    <input id="uName" autocomplete="username" placeholder="Username (min 3 chars)">
+    <label for="uPass">Password</label>
+    <input id="uPass" type="password" autocomplete="current-password" placeholder="Password (min 6 chars)">
+    <div class="row" style="margin-top:16px">
+      <button id="authSubmit" style="width:100%" type="button">Sign In</button>
+    </div>
+  </div>
+</div>
+
+<!-- Report Listing Modal -->
+<div class="modal" id="reportModal" style="display:none">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h3 style="margin:0">Report This Listing</h3>
+      <button class="g" id="reportClose" style="padding:2px 8px;font-size:14px;border:none">✕</button>
+    </div>
+    <p class="tag" style="margin-bottom:12px">Help protect other job seekers. Verified reports alert everyone scanning this company.</p>
+    <label for="repReason">Primary reason for reporting</label>
+    <select id="repReason">
+      <option value="asked for money">Asked for money / registration fee</option>
+      <option value="fake company">Fake or non-existent company</option>
+      <option value="phishing link">Phishing link / sensitive document theft</option>
+      <option value="other">Other suspicious behavior</option>
+    </select>
+    <label for="repNote">Additional details (optional)</label>
+    <textarea id="repNote" style="min-height:90px" placeholder="Describe what the recruiter did or asked for..."></textarea>
+    <div class="row" style="margin-top:16px">
+      <button id="repSubmit" style="width:100%">Submit Report to Community</button>
+    </div>
+  </div>
+</div>
+
+<!-- Cybercrime Complaint Modal -->
+<div class="modal" id="cyberModal" style="display:none">
+  <div class="modal-card" style="max-width:520px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <h3 style="margin:0;color:#ff8b7c">🚨 Cybercrime Grievance Draft</h3>
+      <button class="g" id="cyberClose" style="padding:2px 8px;font-size:14px;border:none">✕</button>
+    </div>
+    <p class="tag" style="margin-bottom:12px">Copy this pre-structured formal complaint to paste into the National Cyber Crime Reporting Portal.</p>
+    <textarea id="cyberDraft" style="min-height:160px;font-size:12.5px;font-family:monospace;white-space:pre-wrap" readonly></textarea>
+    <div class="row" style="margin-top:14px;justify-content:space-between">
+      <button id="copyCyberBtn" class="g" style="padding:8px 14px;font-size:13px">📋 Copy Grievance Text</button>
+      <a href="https://cybercrime.gov.in" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;padding:8px 14px;background:var(--acc);color:#07161c;border-radius:6px;font-size:13px;font-weight:700;text-decoration:none">Open Cyber Crime Portal ↗</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+for(let i=0;i<30;i++){const d=document.createElement("i");d.style.left=Math.random()*100+"%";d.style.animationDelay=-Math.random()*12+"s";d.style.animationDuration=8+Math.random()*10+"s";$("bg").appendChild(d)}
+const col={high:"var(--bad)",medium:"var(--warn)",low:"var(--ok)"},cls={high:"hi",medium:"md",low:"lo"},lab={high:"High risk",medium:"Suspicious",low:"Low risk"};
+function count(el,to){let s=null;const f=t=>{s=s||t;const p=Math.min((t-s)/1600,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)))+"%";if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+
+// Main Tab Navigation
+function switchTab(activeNav, activeView){
+  ["navScanner", "navRecruiter", "navBackdoor", "navForensics"].forEach(id => {
+    const el = $(id); if(el) el.classList.toggle("active", id === activeNav);
+  });
+  ["viewScanner", "viewRecruiter", "viewBackdoor", "viewForensics"].forEach(id => {
+    const el = $(id); if(el) el.style.display = id === activeView ? "block" : "none";
+  });
+  $("histSec").style.display = activeView === "viewScanner" ? "block" : "none";
+}
+
+$("navScanner").onclick = () => switchTab("navScanner", "viewScanner");
+$("navRecruiter").onclick = () => switchTab("navRecruiter", "viewRecruiter");
+$("navBackdoor").onclick = () => { switchTab("navBackdoor", "viewBackdoor"); loadBackdoorIncidents(); };
+$("navForensics").onclick = () => switchTab("navForensics", "viewForensics");
+
+$("btnExtModal").onclick = () => $("extModal").style.display = "flex";
+$("extModalClose").onclick = () => $("extModal").style.display = "none";
+$("extCloseBtn").onclick = () => $("extModal").style.display = "none";
+$("extModal").onclick = e => { if(e.target === $("extModal")) $("extModal").style.display = "none"; };
+
+function getAuthHeaders(){
+  const t = localStorage.getItem("jc_token");
+  const h = {"Content-Type":"application/json"};
+  if(t) h["Authorization"] = "Bearer " + t;
+  return h;
+}
+
+function updateAuthUI(){
+  const u = localStorage.getItem("jc_user");
+  const t = localStorage.getItem("jc_token");
+  const role = localStorage.getItem("jc_role");
+  if(t && u){
+    const adminPill = role === "admin" ? `<a href="/admin" class="admin-link">⚡ Admin Panel</a>` : '';
+    $("authBox").innerHTML = `${adminPill}<span class="user-badge">👤 ${esc(u)}</span><button class="g" id="logoutBtn" style="padding:6px 12px;font-size:13px">Log Out</button>`;
+    $("logoutBtn").onclick = ()=>{
+      localStorage.removeItem("jc_token");
+      localStorage.removeItem("jc_user");
+      localStorage.removeItem("jc_role");
+      updateAuthUI();
+      loadHistory();
+    };
+    $("histRefresh").style.display = "inline-block";
+  } else {
+    $("authBox").innerHTML = `<button class="g" id="signInBtn" style="padding:6px 16px;font-size:13px">Sign In</button>`;
+    $("signInBtn").onclick = ()=>openAuth(false);
+    $("histRefresh").style.display = "none";
+  }
+}
+
+let authModeReg = false;
+function openAuth(isReg){
+  authModeReg = isReg;
+  $("authErr").style.display = "none";
+  $("uName").value = "";
+  $("uPass").value = "";
+  if(isReg){
+    $("modalTitle").textContent = "Create Account";
+    $("tabReg").classList.add("active");
+    $("tabLogin").classList.remove("active");
+    $("authSubmit").textContent = "Create Account";
+  } else {
+    $("modalTitle").textContent = "Sign In";
+    $("tabLogin").classList.add("active");
+    $("tabReg").classList.remove("active");
+    $("authSubmit").textContent = "Sign In";
+  }
+  $("authModal").style.display = "flex";
+  $("uName").focus();
+}
+
+$("modalClose").onclick = ()=>$("authModal").style.display = "none";
+$("tabLogin").onclick = ()=>openAuth(false);
+$("tabReg").onclick = ()=>openAuth(true);
+$("authModal").onclick = e=>{if(e.target===$("authModal"))$("authModal").style.display="none"};
+
+$("authSubmit").onclick = async()=>{
+  const username = $("uName").value.trim();
+  const password = $("uPass").value.trim();
+  $("authErr").style.display = "none";
+  if(!username || !password){
+    $("authErr").textContent = "Please fill in all fields.";
+    $("authErr").style.display = "block";
+    return;
+  }
+  const endpoint = authModeReg ? "/api/register" : "/api/login";
+  try{
+    const r = await fetch(endpoint, {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({username, password})
+    });
+    const d = await r.json();
+    if(!r.ok) throw new Error(d.error || "Authentication failed.");
+    localStorage.setItem("jc_token", d.access_token);
+    localStorage.setItem("jc_user", d.username);
+    if(d.role) localStorage.setItem("jc_role", d.role);
+    $("authModal").style.display = "none";
+    updateAuthUI();
+    loadHistory();
+  }catch(err){
+    $("authErr").textContent = err.message;
+    $("authErr").style.display = "block";
+  }
+};
+
+async function loadHistory(){
+  const t = localStorage.getItem("jc_token");
+  if(!t){
+    $("histContent").innerHTML = '<div class="tag">Log in to automatically save and track your scan history. <a href="#" id="histPrompt" style="color:var(--acc);font-weight:600">Log in or register</a></div>';
+    const link = $("histPrompt");
+    if(link) link.onclick = (e)=>{e.preventDefault(); openAuth(false);};
+    return;
+  }
+  try{
+    const r = await fetch("/api/history", {headers: getAuthHeaders()});
+    if(!r.ok){
+      if(r.status===401){
+        localStorage.removeItem("jc_token");
+        localStorage.removeItem("jc_user");
+        localStorage.removeItem("jc_role");
+        updateAuthUI();
+        loadHistory();
+        return;
+      }
+      throw new Error("Failed to load history.");
+    }
+    const d = await r.json();
+    const rows = d.history || [];
+    if(!rows.length){
+      $("histContent").innerHTML = '<div class="tag">No previous analyses yet. Run your first check above!</div>';
+      return;
+    }
+    $("histContent").innerHTML = rows.map(h=>`
+      <div class="rep" style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <div>
+          <b>${esc(h.company||"(unnamed)")}</b>
+          <span class="tag" style="display:block">${esc(h.created)}</span>
+        </div>
+        <span class="badge ${h.level=='high'?'hi':h.level=='medium'?'md':'lo'}">${h.score}% ${esc(h.level)}</span>
+      </div>
+    `).join("");
+  }catch(e){
+    $("histContent").innerHTML = `<div class="tag hi">${esc(e.message)}</div>`;
+  }
+}
+
+$("histRefresh").onclick = loadHistory;
+
+$("btnFetchUrl").onclick = async()=>{
+  const u = $("url").value.trim();
+  if(!u){
+    alert("Please paste a job posting or company link first.");
+    return;
+  }
+  const btn = $("btnFetchUrl");
+  const stat = $("fetchStatus");
+  btn.disabled = true;
+  btn.textContent = "Fetching…";
+  stat.style.display = "block";
+  stat.style.background = "#0e242f";
+  stat.style.color = "var(--acc)";
+  stat.textContent = "Connecting securely with SSRF protection…";
+
+  try{
+    const r = await fetch("/api/fetch", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({url: u})
+    });
+    const d = await r.json();
+    if(!r.ok) throw new Error(d.error || "Failed to fetch webpage.");
+    
+    if(d.company && !$("co").value) $("co").value = d.company;
+    if(d.text) $("txt").value = (d.title ? d.title + "\n\n" : "") + d.text;
+    
+    stat.style.background = "#0a261c";
+    stat.style.color = "var(--ok)";
+    stat.textContent = `✔ Extracted ${(d.text||"").length} characters from ${d.hostname}${d.is_https ? " (SSL Verified)" : ""}. Ready to scan!`;
+  }catch(err){
+    stat.style.background = "#2a1215";
+    stat.style.color = "#ff8b7c";
+    stat.textContent = `✖ ${err.message}`;
+  }
+  btn.disabled = false;
+  btn.textContent = "⚡ Auto-Fetch & Fill";
+};
+
+// View 1 Scanner logic
+async function analyse(){
+ const body={text:$("txt").value,company:$("co").value,email:$("em").value,url:$("url").value};
+ $("tw").classList.add("busy");$("go").disabled=true;$("go").textContent="Analysing…";
+ $("out").innerHTML='<div class="empty">Scanning posting and verifying company…</div>';
+ try{
+  const [r]=await Promise.all([fetch("/api/analyze",{method:"POST",headers:getAuthHeaders(),body:JSON.stringify(body)}),new Promise(r=>setTimeout(r,1200))]);
+  const d=await r.json();if(!r.ok)throw new Error(d.error||"Request failed");
+  show(d,body);
+  if(localStorage.getItem("jc_token")) loadHistory();
+ }catch(e){$("out").innerHTML='<div class="empty shake hi">'+esc(e.message)+'</div>'}
+ $("tw").classList.remove("busy");$("go").disabled=false;$("go").textContent="Analyse posting"
+}
+
+let activeAnalysis = null;
+function show(d,b){
+ activeAnalysis = {result: d, input: b};
+ const C=2*Math.PI*80*.5,L=d.level;
+ const words=(d.top_words||[]).map(w=>typeof w==="object"?w.word:w).filter(Boolean);
+ const chipsHtml=words.length?`<h3>Key ML fraud keywords (${words.length})</h3><div class="chip-group">${d.top_words.map(w=>`<span class="chip">🔍 ${esc(typeof w==="object"?w.word:w)}${typeof w==="object"&&w.score!=null?` <small>+${w.score}</small>`:""}</span>`).join("")}</div>`:'';
+ let previewHtml='';
+ if(b.text&&b.text.trim()){
+  let safeTxt=esc(b.text);
+  if(words.length){
+   const sorted=[...words].sort((x,y)=>y.length-x.length);
+   const pat=sorted.map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|");
+   const re=new RegExp(`(\\b(?:${pat})\\b)`,"gi");
+   safeTxt=safeTxt.replace(re,'<mark class="hl">$1</mark>');
+  }
+  previewHtml=`<h3>Posting text preview</h3><div class="preview-box">${safeTxt}</div>`;
+ }
+ const savedMsg = d.saved_to_history ? '<span class="tag" style="color:var(--ok);margin-left:8px">✔ Saved to your history</span>' : '';
+ 
+ let escHtml = '';
+ if(d.level === "high" || d.verified_reports >= 3){
+   escHtml = `
+     <div class="escalation-box">
+       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+         <span style="color:#ff8b7c;font-weight:700;font-size:14px">🚨 Critical Scam Risk Detected</span>
+         <span class="badge hi">Red Flag</span>
+       </div>
+       <p style="font-size:13px;color:#c8d7de;margin:0 0 12px;line-height:1.5">
+         This listing displays verified fraudulent patterns. Do not pay any security deposit, training fee, or share biometric / banking details.
+       </p>
+       <div class="row" style="margin-top:0">
+         <button class="b-danger" id="btnCybercrime" style="padding:8px 14px;font-size:13px">🚨 File Cybercrime Complaint (1-Click Draft)</button>
+         <a href="tel:1930" class="btn-tel">📞 Dial 1930 Helpline</a>
+       </div>
+     </div>
+   `;
+ }
+
+ let econHtml = '';
+ if(d.comp_anomaly && d.comp_anomaly.detected){
+   econHtml = `
+     <div style="background:#23180d;border:1px solid #f59e0b77;border-radius:8px;padding:14px 16px;margin:14px 0;animation:in .3s both">
+       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+         <b style="font-size:14px;color:#fbbf24">💰 Economic Reality Anomaly: Predatory Wage Bait</b>
+         <span class="badge hi" style="background:#78350f;color:#fef3c7;border:1px solid #b45309">${esc(d.comp_anomaly.variance)}</span>
+       </div>
+       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;font-size:12.5px">
+         <div style="background:rgba(0,0,0,0.3);padding:8px 10px;border-radius:6px">
+           <small style="color:var(--mute);display:block">Claimed Compensation</small>
+           <b style="color:#ef6f61;font-size:14px">${esc(d.comp_anomaly.claimed_pay)}</b>
+           <div style="color:var(--mute);font-size:11px;margin-top:2px">${esc(d.comp_anomaly.annualized || "")}</div>
+         </div>
+         <div style="background:rgba(0,0,0,0.3);padding:8px 10px;border-radius:6px">
+           <small style="color:var(--mute);display:block">Labor Market Benchmark</small>
+           <b style="color:#4cc38a;font-size:14px">₹15k - ₹25k / mo</b>
+           <div style="color:var(--mute);font-size:11px;margin-top:2px">NASSCOM / SkillIndia Entry Baseline</div>
+         </div>
+       </div>
+       <p style="margin:0;font-size:12.5px;color:#c8d7de;line-height:1.45">${esc(d.comp_anomaly.analysis)}</p>
+     </div>
+   `;
+ }
+
+ $("out").innerHTML=`<div class="gauge"><svg viewBox="0 0 200 120"><path d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="#26404c" stroke-width="14" stroke-linecap="round"/><path class="arc" id="arc" d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="${col[L]}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><div class="n"><b id="num" class="${cls[L]}">0%</b><span>scam probability</span></div></div>
+ <div class="lvl ${cls[L]}">${lab[L]} ${savedMsg}</div>
+ <div class="sub">${d.ml_score!=null?`<span>ML model ${d.ml_score}%</span>`:`<span>ML model not trained</span>`}<span>Rules + company ${d.rule_score}%</span></div>
+ ${escHtml}
+ ${econHtml}
+ ${chipsHtml}
+ ${previewHtml}
+ <h3>Risk indicators (${d.indicators.length})</h3><ul>${d.indicators.length?d.indicators.map((h,i)=>`<li class="r" style="animation-delay:${1+i*.12}s"><div>${esc(h.title)}<small>${esc(h.detail)}</small></div><span class="pill ${h.severity=="high"?"hi":"md"}">${h.severity=="high"?"High":"Medium"}</span></li>`).join(""):'<li class="r lo">No indicators found.</li>'}</ul>
+ <h3>Company verification${d.domain?" · "+esc(d.domain):""}</h3><ul>${d.checks.map((c,i)=>`<li class="r flip" style="animation-delay:${1.4+i*.15}s"><div>${esc(c.name)}<small>${esc(c.detail)}</small></div><span class="pill ${c.status=="ok"?"lo":c.status=="warn"?"md":"hi"}">${c.status=="ok"?"✔ Pass":c.status=="warn"?"! Check":"✖ Fail"}</span></li>`).join("")}</ul>
+ <div class="row"><button class="g" id="rep">Report this listing</button></div>`;
+ requestAnimationFrame(()=>{$("arc").style.strokeDashoffset=C*(1-d.score/100);count($("num"),d.score)});
+ if(L=="high")$("out").classList.add("shake");setTimeout(()=>$("out").classList.remove("shake"),600);
+ 
+ $("rep").onclick = openReportModal;
+ const cyberBtn = $("btnCybercrime");
+ if(cyberBtn) cyberBtn.onclick = openCyberModal;
+}
+
+function openReportModal(){
+  $("repNote").value = "";
+  $("repReason").value = "asked for money";
+  $("reportModal").style.display = "flex";
+}
+$("reportClose").onclick = ()=>$("reportModal").style.display = "none";
+$("reportModal").onclick = e=>{if(e.target===$("reportModal"))$("reportModal").style.display="none"};
+
+$("repSubmit").onclick = async()=>{
+  if(!activeAnalysis) return;
+  const b = activeAnalysis.input;
+  const d = activeAnalysis.result;
+  const reason = $("repReason").value;
+  const note = $("repNote").value.trim();
+  $("repSubmit").disabled = true;
+  $("repSubmit").textContent = "Submitting…";
+  try{
+    await fetch("/api/report", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({
+        company: b.company || "(unnamed)",
+        ref: b.url || b.email,
+        score: d.score,
+        reason: reason,
+        note: note
+      })
+    });
+    $("reportModal").style.display = "none";
+    if($("rep")){
+      $("rep").textContent = "Reported ✔";
+      $("rep").disabled = true;
+    }
+    loadReports();
+  }catch(e){
+    alert("Failed to submit report: " + e.message);
+  }
+  $("repSubmit").disabled = false;
+  $("repSubmit").textContent = "Submit Report to Community";
+};
+
+function openCyberModal(){
+  if(!activeAnalysis) return;
+  const b = activeAnalysis.input;
+  const d = activeAnalysis.result;
+  const indicators = (d.indicators || []).map(i => " - " + i.title + ": " + i.detail).join("\n");
+  const words = (d.top_words || []).map(w => typeof w==="object"?w.word:w).join(", ");
+  
+  const draft = `COMPLAINT TO NATIONAL CYBER CRIME REPORTING PORTAL
+-----------------------------------------------------------
+Date/Time of Incident: ${new Date().toLocaleString()}
+Suspected Entity/Company: ${b.company || "Unknown Company"}
+Contact/Domain: ${b.url || b.email || "N/A"}
+Calculated Risk Level: ${d.score}% (High Risk Fraudulent Solicitation)
+
+Summary of Suspicious Activity:
+This entity advertised a fraudulent job/internship opportunity. The system identified high-risk indicators commonly associated with employment advance-fee scams and identity theft:
+${indicators || " - Suspicious recruitment terms"}
+
+Key ML Trigger Keywords: ${words || "unrealistic earnings, advance fee"}
+
+Requested Action:
+Investigate the recruiter email/domain and prevent financial extortion and unauthorized identity document collection targeting students.`;
+
+  $("cyberDraft").value = draft;
+  $("cyberModal").style.display = "flex";
+}
+
+$("cyberClose").onclick = ()=>$("cyberModal").style.display = "none";
+$("cyberModal").onclick = e=>{if(e.target===$("cyberModal"))$("cyberModal").style.display="none"};
+
+$("copyCyberBtn").onclick = ()=>{
+  $("cyberDraft").select();
+  navigator.clipboard.writeText($("cyberDraft").value);
+  $("copyCyberBtn").textContent = "Copied to Clipboard ✔";
+  setTimeout(()=>{$("copyCyberBtn").textContent = "📋 Copy Grievance Text"}, 2500);
+};
+
+// View 2: Recruiter Outreach Verification
+$("recWaToggle").onchange = ()=>{
+  if($("recWaToggle").checked){
+    $("recEmail").placeholder = "(Optional - WhatsApp/Call only mode active)";
+  } else {
+    $("recEmail").placeholder = "e.g. sarah.hr@amazon.com or recruiter@gmail.com";
+  }
+};
+
+$("recSubmit").onclick = async()=>{
+  const body = {
+    company: $("recCo").value.trim(),
+    job_title: $("recTitle").value.trim(),
+    email: $("recEmail").value.trim(),
+    phone: $("recPhone").value.trim(),
+    message: $("recMsg").value.trim(),
+    whatsapp_only: $("recWaToggle").checked
+  };
+  if(!body.company && !body.email && !body.phone && !body.message){
+    alert("Please provide at least a Company name, Phone number, or Outreach message.");
+    return;
+  }
+  $("twRec").classList.add("busy");
+  $("recSubmit").disabled = true;
+  $("recSubmit").textContent = "Verifying…";
+  $("recOut").innerHTML = '<div class="empty">Analyzing outreach message & cross-checking corporate authenticity…</div>';
+  try{
+    const r = await fetch("/api/verify-recruiter", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify(body)
+    });
+    const d = await r.json();
+    if(!r.ok) throw new Error(d.error || "Verification failed.");
+    showRecruiterResult(d);
+  }catch(e){
+    $("recOut").innerHTML = `<div class="empty hi">${esc(e.message)}</div>`;
+  }
+  $("twRec").classList.remove("busy");
+  $("recSubmit").disabled = false;
+  $("recSubmit").textContent = "Verify Recruiter";
+};
+
+function showRecruiterResult(d){
+  const tip = d.smart_tip;
+  let smartTipHtml = '';
+  if(tip){
+    const tipBg = tip.type === "danger" ? "#2a1215" : tip.type === "success" ? "#0a261c" : "#1a2530";
+    const tipBorder = tip.type === "danger" ? "#ef6f6166" : tip.type === "success" ? "#4cc38a66" : "#5cc8e044";
+    const tipBadge = tip.type === "danger" ? "hi" : tip.type === "success" ? "lo" : "md";
+    smartTipHtml = `
+      <div style="background:${tipBg};border:1px solid ${tipBorder};border-radius:8px;padding:14px 16px;margin-bottom:16px;animation:in .3s both">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <b style="font-size:14px;color:var(--ink)">${esc(tip.title)}</b>
+          <span class="badge ${tipBadge}">${esc(tip.type.toUpperCase())}</span>
+        </div>
+        <p style="margin:0 0 10px;font-size:13px;color:#c8d7de;line-height:1.5">${esc(tip.text)}</p>
+        ${d.action_steps && d.action_steps.length ? `
+          <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:10px;margin-top:10px">
+            <small style="color:var(--acc);font-weight:700;display:block;margin-bottom:6px">WHAT YOU SHOULD DO RIGHT NOW:</small>
+            <ul style="padding-left:18px;margin:0;font-size:12.5px;color:var(--ink);line-height:1.6">
+              ${d.action_steps.map(s => `<li>${esc(s)}</li>`).join("")}
+            </ul>
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }
+
+  $("recOut").innerHTML = `
+    <div class="verdict-box ${d.verdict_color}">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <span class="badge ${d.verdict_color}" style="font-size:13px">${esc(d.verdict_label)}</span>
+        <b style="font-size:16px;color:var(--ink)">${esc(d.confidence_text)}</b>
+      </div>
+      <p style="margin:8px 0 0;font-size:13.5px;color:var(--ink);line-height:1.5">${esc(d.summary)}</p>
+    </div>
+
+    ${smartTipHtml}
+
+    <h3>Outreach Authenticity Checks</h3>
+    <ul>
+      ${d.checks.map(c=>`
+        <li class="r" style="display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);animation:sl .4s forwards">
+          <div>
+            <b>${esc(c.name)}</b>
+            <small style="color:var(--mute);display:block;margin-top:2px">${esc(c.detail)}</small>
+          </div>
+          <span class="pill ${c.status==='ok'?'lo':c.status==='warn'?'md':'hi'}">
+            ${c.status==='ok'?'✔ Authentic':c.status==='warn'?'! Caution':'✖ Red Flag'}
+          </span>
+        </li>
+      `).join("")}
+    </ul>
+
+    <h3>Safe Verification Response (${d.is_whatsapp_mode ? "Send on WhatsApp" : "Send Back to Recruiter"})</h3>
+    <p class="tag" style="margin-bottom:8px">${d.is_whatsapp_mode ? "Send this short message in the WhatsApp chat. A legitimate recruiter will happily send a corporate email. A scammer will get defensive, make excuses, or block you." : "Send this polite reply to test them. Legitimate recruiters will gladly share their Job ID and corporate email; scammers will get defensive or disappear."}</p>
+    <textarea id="replyText" style="min-height:130px;font-size:12.5px;font-family:monospace;white-space:pre-wrap" readonly>${esc(d.safe_reply)}</textarea>
+    <div class="row" style="margin-top:10px">
+      <button id="copyReplyBtn" class="g" style="padding:7px 14px;font-size:13px">📋 ${d.is_whatsapp_mode ? "Copy WhatsApp Reply" : "Copy Safe Reply"}</button>
+    </div>
+
+    ${d.corporate_challenge ? `
+      <div style="background:#13202e;border:1px solid #5cc8e044;border-radius:8px;padding:14px 16px;margin-top:18px;animation:in .3s both">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <b style="font-size:14px;color:var(--acc)">🎯 3-Question Corporate Challenge</b>
+          <span class="badge lo" style="background:#0e3646;color:#5cc8e0;border:1px solid #1a5870">Candidate Counter-Play</span>
+        </div>
+        <p style="margin:0 0 10px;font-size:12.5px;color:#c8d7de;line-height:1.45">${esc(d.corporate_challenge.explanation)}</p>
+        <div style="background:rgba(0,0,0,0.3);border-radius:6px;padding:10px 12px;margin-bottom:12px">
+          ${d.corporate_challenge.questions.map(q => `<div style="font-size:12px;color:var(--ink);margin:4px 0;line-height:1.4">• ${esc(q)}</div>`).join("")}
+        </div>
+        <div class="row" style="margin-top:0">
+          <button id="copyChallengeBtn" class="b-brand" style="padding:7px 14px;font-size:12.5px">📋 Copy 3-Question Counter-Response</button>
+        </div>
+      </div>
+    ` : ""}
+  `;
+
+  $("copyReplyBtn").onclick = ()=>{
+    $("replyText").select();
+    navigator.clipboard.writeText($("replyText").value);
+    $("copyReplyBtn").textContent = "Copied to Clipboard ✔";
+    setTimeout(()=>{$("copyReplyBtn").textContent = "📋 " + (d.is_whatsapp_mode ? "Copy WhatsApp Reply" : "Copy Safe Reply")}, 2500);
+  };
+
+  const challBtn = $("copyChallengeBtn");
+  if(challBtn && d.corporate_challenge){
+    challBtn.onclick = ()=>{
+      navigator.clipboard.writeText(d.corporate_challenge.full_reply);
+      challBtn.textContent = "Counter-Response Copied ✔";
+      setTimeout(()=>{ challBtn.textContent = "📋 Copy 3-Question Counter-Response"; }, 2500);
+    };
+  }
+}
+
+$("demoRealRec").onclick = ()=>{
+  $("recWaToggle").checked = false;
+  $("recEmail").placeholder = "e.g. sarah.hr@amazon.com or recruiter@gmail.com";
+  $("recCo").value = "Amazon";
+  $("recTitle").value = "Software Development Engineer Intern";
+  $("recEmail").value = "sarah.smith@amazon.com";
+  $("recPhone").value = "";
+  $("recMsg").value = "Hi, I came across your profile on LinkedIn and was impressed with your open-source projects. We are currently scheduling first-round technical assessments for our SDE Internship. Are you open to discussing this opportunity?";
+  $("recOut").innerHTML = '<div class="empty">Real recruiter sample loaded into form. Click <b>Verify Recruiter</b> to test.</div>';
+};
+
+$("demoWaRec").onclick = ()=>{
+  $("recWaToggle").checked = true;
+  $("recEmail").placeholder = "(Optional - WhatsApp/Call only mode active)";
+  $("recCo").value = "Apex Career Staffing";
+  $("recTitle").value = "Back Office / Data Associate";
+  $("recEmail").value = "";
+  $("recPhone").value = "+91 98765 43210";
+  $("recMsg").value = "Hello, I got your contact number from job portal. We have urgent vacancy for Data Associate in Bangalore. Share your updated resume on WhatsApp to this number.";
+  $("recOut").innerHTML = '<div class="empty">WhatsApp-only recruiter sample loaded into form. Click <b>Verify Recruiter</b> to test.</div>';
+};
+
+$("demoFakeRec").onclick = ()=>{
+  $("recWaToggle").checked = false;
+  $("recEmail").placeholder = "e.g. sarah.hr@amazon.com or recruiter@gmail.com";
+  $("recCo").value = "Amazon";
+  $("recTitle").value = "Data Entry Trainee";
+  $("recEmail").value = "amazon-jobs.hr@gmail.com";
+  $("recPhone").value = "+1 (555) 349-2041";
+  $("recMsg").value = "Urgent: We reviewed your LinkedIn profile and selected you immediately for part-time data typing. Daily payout Rs 4000. Pay 1500 registration deposit on WhatsApp to receive kit.";
+  $("recOut").innerHTML = '<div class="empty">Fake scammer sample loaded into form. Click <b>Verify Recruiter</b> to test.</div>';
+};
+
+const REASON_NAMES = {
+  "asked for money": "Asked for Money",
+  "fake company": "Fake Company",
+  "phishing link": "Phishing Link",
+  "other": "Other"
+};
+
+async function loadReports(){
+  try{
+    const d=await (await fetch("/api/reports")).json();
+    $("tot").textContent=d.total;
+    $("avg").textContent=d.avg;
+    $("reps").innerHTML=d.reports.length?d.reports.map(r=>`
+      <div class="rep" style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <div>
+          <b>${esc(r.company)}</b> · ${r.score}%
+          <span class="tag" style="display:block">${esc(r.ref||"")} · ${esc(r.created)}</span>
+          ${r.note ? `<small style="display:block;color:var(--mute);margin-top:2px">"${esc(r.note)}"</small>` : ""}
+        </div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <span class="badge ${r.status==='verified scam'?'verified':'pending'}">${esc(r.status==='verified scam'?'🚨 Verified Scam':'⏳ Pending')}</span>
+          <span class="badge ${r.reason==='asked for money'?'hi':r.reason==='phishing link'?'md':'lo'}">${esc(REASON_NAMES[r.reason]||r.reason||'Other')}</span>
+        </div>
+      </div>
+    `).join(""):'<div class="tag">No reports yet.</div>';
+  }catch(e){}
+}
+
+$("go").onclick=analyse;
+$("demo").onclick=()=>{
+  $("co").value="Global Careers Hub";
+  $("em").value="globalcareers.hr@gmail.com";
+  $("url").value="https://bit.ly/apply-now";
+  $("txt").value="Urgent hiring! Work from home, simple typing job, no experience required. Earn ₹5000 per day. Direct selection, no interview. Pay a refundable registration fee of Rs 1500 to confirm your slot. Send Aadhaar and bank details on WhatsApp. Apply now, limited seats!";
+  $("out").innerHTML='<div class="empty">Sample loaded into form. Click <b>Analyse posting</b> to scan.</div>';
+};
+const BGV_SCENARIOS = {
+  mnc_backdoor: {
+    title: "Direct MNC Backdoor Placement Racket",
+    fee: "₹2,50,000",
+    loss_rate: "100%",
+    steps: [
+      {
+        day: "Days 1–25",
+        phase: "The Bait & Fake Guarantee",
+        icon: "📄",
+        color: "md",
+        text: "Middleman uses an inside vendor accomplice or counterfeit letterhead to deliver an 'Official Offer Letter'. Middleman insists on ₹1.5L upfront and ₹1L upon joining. Candidate feels secure and transfers funds."
+      },
+      {
+        day: "Days 30–60",
+        phase: "The Automated Enterprise BGV Trigger",
+        icon: "🔍",
+        color: "md",
+        text: "MNC's third-party background screening agency (AuthBridge / HireRight / First Advantage) initiates statutory 90-day audits. Candidate is mandated to upload EPFO UAN, PAN, and Form 26AS."
+      },
+      {
+        day: "Days 65–85",
+        phase: "The Digital Trap Spring (EPFO & 26AS)",
+        icon: "❌",
+        color: "hi",
+        text: "EPFO database lookup reveals zero employer PF contributions for claimed past service, or detects overlapping dual employment. Income Tax Form 26AS shows ₹0 TDS deducted. Discrepancy confirmed."
+      },
+      {
+        day: "Day 90+",
+        phase: "Summary Termination & NASSCOM Blacklist",
+        icon: "🚨",
+        color: "hi",
+        text: "MNC terminates candidate immediately without severance under 'Gross Falsification'. Candidate PAN is permanently logged on the NASSCOM National Skills Registry (NSR) blacklist across 500+ MNCs. Middleman blocks phone."
+      }
+    ],
+    rule: "Golden Rule: MNC recruitment systems are audited digitally against Central Government databases (EPFO / Income Tax). No middleman has the power to tamper with EPFO records."
+  },
+  fake_exp: {
+    title: "Fabricated Experience Certificate & Payslip Racket",
+    fee: "₹1,80,000",
+    loss_rate: "100%",
+    steps: [
+      {
+        day: "Days 1–20",
+        phase: "The Document Fabrication",
+        icon: "📁",
+        color: "md",
+        text: "Consultancy sells shell-company experience letters, forged bank statements, and salary slips with fake company stamps."
+      },
+      {
+        day: "Days 30–50",
+        phase: "Financial & Tax Audit",
+        icon: "🔍",
+        color: "md",
+        text: "Enterprise HR checks Income Tax Form 26AS / AIS (Annual Information Statement). Shell company has no active GSTIN/EPFO registration."
+      },
+      {
+        day: "Days 60–75",
+        phase: "Bank Statement Metadata Forensics",
+        icon: "❌",
+        color: "hi",
+        text: "Automated document forensics flag edited PDF metadata and modified font rasterization in bank statements. Direct bank branch query confirms zero salary deposit."
+      },
+      {
+        day: "Day 80+",
+        phase: "Criminal Forgery FIR & Termination",
+        icon: "🚨",
+        color: "hi",
+        text: "Company issues formal show-cause notice and summary dismissal. Potential criminal complaint for forgery of valuable security under BNS 338. Consultancy changes office location."
+      }
+    ],
+    rule: "Golden Rule: Every rupee of legitimate past salary leaves an immutable trail in EPFO UAN Passbook and Income Tax AIS. Fake experience is detectable in under 5 minutes."
+  },
+  proxy_int: {
+    title: "Proxy Interview & Screen-Sharing Fraud",
+    fee: "₹3,00,000",
+    loss_rate: "100%",
+    steps: [
+      {
+        day: "Days 1–15",
+        phase: "The Proxy Test & Offer",
+        icon: "💻",
+        color: "md",
+        text: "An expert proxy coder uses unauthorized screen-share or audio sync to answer technical coding and client interviews. Offer letter is issued."
+      },
+      {
+        day: "Days 16–35",
+        phase: "Real Sprint & Standup Allocation",
+        icon: "⚙️",
+        color: "md",
+        text: "Candidate joins client project team and is assigned Jira tasks, PR code reviews, and live architectural standups."
+      },
+      {
+        day: "Days 40–60",
+        phase: "Performance Audit & Video Sync Review",
+        icon: "❌",
+        color: "hi",
+        text: "Team lead detects acute inability to write or explain basic code committed under candidate's Git handle. HR audits recorded interview video and notices voice profile discrepancy."
+      },
+      {
+        day: "Day 65+",
+        phase: "Probation Dismissal for Identity Fraud",
+        icon: "🚨",
+        color: "hi",
+        text: "Immediate discharge during probationary period. Agency refuses refund stating 'our obligation ended when interview was cleared'. Total loss of ₹3.0 Lakhs."
+      }
+    ],
+    rule: "Golden Rule: Passing an interview through a proxy only delays the inevitable. Real day-to-day engineering deliverables cannot be faked, leading to swift termination."
+  }
+};
+
+$("btnRunBgv").onclick = ()=>{
+  const scKey = $("bgvScenario").value;
+  const sc = BGV_SCENARIOS[scKey] || BGV_SCENARIOS.mnc_backdoor;
+  $("bgvSimResult").style.display = "block";
+  $("bgvSimResult").innerHTML = `
+    <div style="background:#071217;border:1px solid var(--line);border-radius:8px;padding:16px;animation:in .4s both">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;border-bottom:1px solid var(--line);padding-bottom:10px">
+        <div>
+          <b style="color:var(--ink);font-size:15px">${esc(sc.title)}</b>
+          <small style="display:block;color:var(--mute)">Typical extortion fee: <span style="color:#ff8b7c;font-weight:700">${sc.fee}</span></small>
+        </div>
+        <span class="badge hi">Failure Probability: ${sc.loss_rate}</span>
+      </div>
+
+      <div style="margin:14px 0">
+        ${sc.steps.map(step => `
+          <div class="timeline-step">
+            <div class="timeline-icon ${step.color === 'hi' ? 'badge hi' : 'badge md'}" style="font-size:14px">${step.icon}</div>
+            <div style="flex:1">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px">
+                <b style="font-size:13.5px;color:var(--ink)">${esc(step.phase)}</b>
+                <span class="tag" style="font-size:11.5px;color:var(--acc);font-weight:600">${esc(step.day)}</span>
+              </div>
+              <p style="margin:0;font-size:12.5px;color:#c8d7de;line-height:1.5">${esc(step.text)}</p>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+
+      <div style="background:#2a1215;border:1px solid #ef6f6166;border-radius:6px;padding:12px;margin-top:14px">
+        <b style="color:#ff8b7c;font-size:13px;display:block;margin-bottom:4px">⚠️ Verification Reality:</b>
+        <p style="margin:0;font-size:12.5px;color:#fce4e1;line-height:1.5">${esc(sc.rule)}</p>
+      </div>
+    </div>
+  `;
+};
+
+$("btnDemoIncident").onclick = ()=>{
+  $("bdEntity").value = "Apex Career Consultants (Mr. Rajesh Verma)";
+  $("bdCompany").value = "Tata Consultancy Services (TCS)";
+  $("bdAmount").value = "250000";
+  $("bdMode").value = "IMPS Bank Transfer";
+  $("bdUtr").value = "UTR892019482710";
+  $("bdIfsc").value = "SBIN0004921 / 9876543210@paytm";
+  $("bdRole").value = "Assistant Systems Engineer";
+  $("bdDate").value = "2026-09-18";
+  $("bdDesc").value = "Paid ₹2.5 Lakhs after middleman promised direct backdoor offer letter without technical rounds. Joined company, but was terminated in the 3rd month after third-party BGV flagged fake previous experience certificate. Middleman has now blocked all calls and WhatsApp.";
+};
+
+$("btnLogIncident").onclick = async()=>{
+  const body = {
+    entity_name: $("bdEntity").value.trim(),
+    claimed_company: $("bdCompany").value.trim(),
+    amount: $("bdAmount").value.trim(),
+    payment_mode: $("bdMode").value,
+    utr: $("bdUtr").value.trim(),
+    ifsc_upi: $("bdIfsc").value.trim(),
+    claimed_role: $("bdRole").value.trim(),
+    incident_date: $("bdDate").value,
+    description: $("bdDesc").value.trim()
+  };
+
+  if(!body.entity_name && !body.utr){
+    alert("Please provide at least the Middleman / Consultancy name or the Transaction UTR number.");
+    return;
+  }
+
+  $("btnLogIncident").disabled = true;
+  $("btnLogIncident").textContent = "Saving & Generating Dossier…";
+
+  try {
+    const r = await fetch("/api/backdoor-incident", {
+      method: "POST",
+      headers: getAuthHeaders(),
+      body: JSON.stringify(body)
+    });
+    const d = await r.json();
+    if(!r.ok) throw new Error(d.error || "Failed to log incident.");
+
+    // Show dossier card
+    $("dossierCard").style.display = "block";
+    $("dossierCharges").innerHTML = (d.legal_sections || []).map(s => `
+      <div style="display:flex;gap:8px;align-items:flex-start">
+        <span class="badge hi" style="font-size:11px;white-space:nowrap">${esc(s.code)}</span>
+        <span style="color:#c8d7de;font-size:12px">${esc(s.desc)}</span>
+      </div>
+    `).join("");
+    $("dossierText").value = d.grievance_draft;
+
+    // Scroll smoothly to dossier
+    $("dossierCard").scrollIntoView({behavior: "smooth", block: "start"});
+
+    // Refresh community feed
+    loadBackdoorIncidents();
+  } catch(e) {
+    alert("Error: " + e.message);
+  }
+
+  $("btnLogIncident").disabled = false;
+  $("btnLogIncident").textContent = "🔒 Save Incident & Generate Legal Complaint Dossier";
+};
+
+$("btnCopyDossier").onclick = ()=>{
+  $("dossierText").select();
+  navigator.clipboard.writeText($("dossierText").value);
+  $("btnCopyDossier").textContent = "Copied to Clipboard ✔";
+  setTimeout(()=>{$("btnCopyDossier").textContent = "📋 Copy Full Complaint"}, 2500);
+};
+
+async function loadBackdoorIncidents(){
+  try{
+    const r = await fetch("/api/backdoor-incidents");
+    const d = await r.json();
+    if(!r.ok) throw new Error(d.error || "Failed to load incidents");
+    
+    $("bdTotInc").textContent = d.stats.total_incidents || 0;
+    $("bdTotLoss").textContent = "₹" + Number(d.stats.total_loss_reported || 0).toLocaleString("en-IN");
+    $("bdAvgLoss").textContent = "₹" + Number(d.stats.avg_loss || 0).toLocaleString("en-IN");
+
+    const rows = d.incidents || [];
+    if(!rows.length){
+      $("bdFeed").innerHTML = '<div class="tag">No backdoor incidents reported yet.</div>';
+      return;
+    }
+
+    $("bdFeed").innerHTML = rows.map(item => `
+      <div class="rep" style="padding:12px 0;border-top:1px solid var(--line);font-size:13px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px">
+          <div>
+            <b style="color:var(--ink);font-size:14px">${esc(item.masked_entity)}</b>
+            <span class="tag" style="display:inline-block;margin-left:6px">Claimed: ${esc(item.masked_company)}</span>
+          </div>
+          <span class="badge hi" style="font-size:12px;font-weight:700">₹${Number(item.amount).toLocaleString("en-IN")}</span>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin:4px 0">
+          <span>Role: <b style="color:#d8e6ec">${esc(item.claimed_role || "IT Role")}</b></span>
+          <span>UTR: <code style="color:var(--acc)">${esc(item.masked_utr)}</code></span>
+          <span>Mode: ${esc(item.payment_mode)}</span>
+          <span>Beneficiary: <code>${esc(item.masked_ifsc)}</code></span>
+        </div>
+        ${item.description ? `<p style="margin:6px 0 0;font-size:12px;color:#a9bac2;line-height:1.4">"${esc(item.description)}"</p>` : ""}
+      </div>
+    `).join("");
+  }catch(e){
+    $("bdFeed").innerHTML = `<div class="tag hi">${esc(e.message)}</div>`;
+  }
+}
+
+let selectedDocFile = null;
+const docDrop = $("docDropzone");
+const docFileIn = $("docFileInput");
+
+if(docDrop && docFileIn){
+  docDrop.ondragover = e => { e.preventDefault(); docDrop.classList.add("dragover"); };
+  docDrop.ondragleave = () => docDrop.classList.remove("dragover");
+  docDrop.ondrop = e => {
+    e.preventDefault();
+    docDrop.classList.remove("dragover");
+    if(e.dataTransfer.files && e.dataTransfer.files.length) handleDocSelect(e.dataTransfer.files[0]);
+  };
+  docDrop.onclick = () => docFileIn.click();
+  docFileIn.onchange = () => {
+    if(docFileIn.files && docFileIn.files.length) handleDocSelect(docFileIn.files[0]);
+  };
+}
+
+function handleDocSelect(file){
+  selectedDocFile = file;
+  $("selectedFileName").textContent = `📄 ${file.name} (${Math.round(file.size / 1024)} KB)`;
+  $("selectedFileBadge").style.display = "flex";
+  $("dropzoneLabel").textContent = "File selected. Click 'Scan & Inspect Document' below.";
+}
+
+$("btnRemoveFile").onclick = (e)=>{
+  e.stopPropagation();
+  selectedDocFile = null;
+  docFileIn.value = "";
+  $("selectedFileBadge").style.display = "none";
+  $("dropzoneLabel").textContent = "Drop your offer letter PDF or image here";
+};
+
+$("btnScanDoc").onclick = async()=>{
+  if(!selectedDocFile){
+    alert("Please select or drop an offer letter file first, or click one of the sample buttons.");
+    return;
+  }
+  const fd = new FormData();
+  fd.append("file", selectedDocFile);
+  fd.append("company", $("docCompany").value.trim());
+
+  $("btnScanDoc").disabled = true;
+  $("btnScanDoc").textContent = "Inspecting Document Forensics…";
+  $("docOut").innerHTML = '<div class="empty">Analyzing software provenance, cryptographic signatures & textual clauses…</div>';
+
+  try{
+    const r = await fetch("/api/scan-document", { method: "POST", body: fd });
+    const d = await r.json();
+    if(!r.ok) throw new Error(d.error || "Analysis failed.");
+    renderDocResult(d);
+  }catch(err){
+    $("docOut").innerHTML = `<div class="empty hi">${esc(err.message)}</div>`;
+  }
+  $("btnScanDoc").disabled = false;
+  $("btnScanDoc").textContent = "Scan & Inspect Document";
+};
+
+$("btnDemoFakeDoc").onclick = async()=>{
+  $("docCompany").value = "Global Tech Solutions";
+  $("btnScanDoc").disabled = true;
+  $("docOut").innerHTML = '<div class="empty">Loading sample Canva-generated counterfeit offer letter…</div>';
+  try{
+    const r = await fetch("/api/demo-document?type=fake");
+    const d = await r.json();
+    if(!r.ok) throw new Error(d.error || "Demo failed.");
+    renderDocResult(d);
+  }catch(err){
+    $("docOut").innerHTML = `<div class="empty hi">${esc(err.message)}</div>`;
+  }
+  $("btnScanDoc").disabled = false;
+};
+
+$("btnDemoRealDoc").onclick = async()=>{
+  $("docCompany").value = "Amazon";
+  $("btnScanDoc").disabled = true;
+  $("docOut").innerHTML = '<div class="empty">Loading sample enterprise Workday-generated authentic offer agreement…</div>';
+  try{
+    const r = await fetch("/api/demo-document?type=real");
+    const d = await r.json();
+    if(!r.ok) throw new Error(d.error || "Demo failed.");
+    renderDocResult(d);
+  }catch(err){
+    $("docOut").innerHTML = `<div class="empty hi">${esc(err.message)}</div>`;
+  }
+  $("btnScanDoc").disabled = false;
+};
+
+function renderDocResult(d){
+  const C = 2 * Math.PI * 80 * 0.5;
+  const L = d.level;
+  const sw = d.software_verdict || {};
+  const meta = d.metadata || {};
+
+  const swBadge = sw.status === "suspicious" ? "hi" : sw.status === "legitimate" ? "lo" : "md";
+  const swBg = sw.status === "suspicious" ? "#2a1215" : sw.status === "legitimate" ? "#0a261c" : "#1a2530";
+  const swBorder = sw.status === "suspicious" ? "#ef6f6166" : sw.status === "legitimate" ? "#4cc38a66" : "#5cc8e044";
+
+  let metaRows = "";
+  if(d.file_type === "pdf"){
+    metaRows = `
+      <tr><td>Producer Software</td><td>${esc(meta.producer || "Not Specified")}</td></tr>
+      <tr><td>Creator Application</td><td>${esc(meta.creator || "Not Specified")}</td></tr>
+      <tr><td>Digital Signature Container</td><td>${meta.has_digital_signature ? '<span style="color:var(--ok);font-weight:700">✔ Present (/ByteRange /Sig)</span>' : '<span style="color:var(--bad)">✖ Not Detected</span>'}</td></tr>
+      <tr><td>Document Author</td><td>${esc(meta.author || "Not Specified")}</td></tr>
+      <tr><td>Creation Date</td><td>${esc(meta.creation_date || "Unknown")}</td></tr>
+    `;
+  } else {
+    metaRows = `
+      <tr><td>File Format</td><td>${esc(meta.format || "Image")}</td></tr>
+      <tr><td>Image Dimensions</td><td>${esc(meta.dimensions || "Unknown")}</td></tr>
+      <tr><td>Raster Flattening</td><td><span style="color:var(--bad)">Flat image (No vector digital text)</span></td></tr>
+    `;
+  }
+
+  const chipsHtml = (d.top_words || []).length ? `
+    <h3 style="margin-top:16px">Extracted Keyword Triggers</h3>
+    <div class="chip-group">${d.top_words.map(w => `<span class="chip">🔍 ${esc(typeof w === "object" ? w.word : w)}</span>`).join("")}</div>
+  ` : "";
+
+  const previewHtml = d.extracted_text_preview ? `
+    <h3>Extracted Text Preview</h3>
+    <div class="preview-box">${esc(d.extracted_text_preview)}</div>
+  ` : "";
+
+  const cyberBtnHtml = d.level === "high" ? `
+    <div class="escalation-box" style="margin-top:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <span style="color:#ff8b7c;font-weight:700;font-size:14px">🚨 Counterfeit Appointment Document Detected</span>
+        <span class="badge hi">Red Flag</span>
+      </div>
+      <p style="font-size:13px;color:#c8d7de;margin:0 0 12px;line-height:1.5">
+        This document contains hallmarks of an advance-fee employment scam. Do not transfer any money for laptops, uniform, or verification.
+      </p>
+      <div class="row" style="margin-top:0">
+        <button class="b-danger" id="docBtnCyber" style="padding:8px 14px;font-size:13px">🚨 File Cybercrime Complaint (1-Click Draft)</button>
+        <a href="tel:1930" class="btn-tel">📞 Dial 1930 Helpline</a>
+      </div>
+    </div>
+  ` : "";
+
+  $("docOut").innerHTML = `
+    <div class="gauge">
+      <svg viewBox="0 0 200 120">
+        <path d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="#26404c" stroke-width="14" stroke-linecap="round"/>
+        <path class="arc" id="docArc" d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="${col[L]}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}"/>
+      </svg>
+      <div class="n"><b id="docNum" class="${cls[L]}">0%</b><span>counterfeit risk</span></div>
+    </div>
+
+    <div class="lvl ${cls[L]}">${esc(d.verdict_label)}</div>
+    <div class="sub">
+      <span>Forensics Score: ${d.forensic_score}%</span>
+      ${d.ml_score != null ? `<span>ML Model: ${d.ml_score}%</span>` : `<span>Format: ${esc(d.file_type.toUpperCase())}</span>`}
+    </div>
+
+    ${cyberBtnHtml}
+
+    <div style="background:${swBg};border:1px solid ${swBorder};border-radius:8px;padding:12px 14px;margin:16px 0">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <b style="font-size:13.5px;color:var(--ink)">Software Provenance: ${esc(sw.software || "Unknown")}</b>
+        <span class="badge ${swBadge}">${esc((sw.status || "neutral").toUpperCase())}</span>
+      </div>
+      <p style="margin:0;font-size:12.5px;color:#c8d7de;line-height:1.4">${esc(sw.details || "")}</p>
+    </div>
+
+    <h3 style="margin-bottom:6px">Metadata Inspection (${esc(d.filename)})</h3>
+    <table class="meta-table"><tbody>${metaRows}</tbody></table>
+
+    <h3>Forensic Findings (${d.forensic_flags.length})</h3>
+    <ul>
+      ${d.forensic_flags.length ? d.forensic_flags.map((f, i) => `
+        <li class="r" style="animation-delay:${1 + i * 0.1}s">
+          <div>
+            <b>${esc(f.title)}</b>
+            <small>${esc(f.detail)}</small>
+          </div>
+          <span class="pill ${f.severity === 'high' ? 'hi' : f.severity === 'medium' ? 'md' : 'lo'}">
+            ${f.severity === 'high' ? 'High Risk' : f.severity === 'medium' ? 'Suspicious' : 'Verified'}
+          </span>
+        </li>
+      `).join("") : '<li class="r lo">No anomalous forensic flags found.</li>'}
+    </ul>
+
+    ${chipsHtml}
+    ${previewHtml}
+  `;
+
+  requestAnimationFrame(() => {
+    $("docArc").style.strokeDashoffset = C * (1 - d.score / 100);
+    count($("docNum"), d.score);
+  });
+
+  const docCyber = $("docBtnCyber");
+  if(docCyber){
+    docCyber.onclick = ()=>{
+      activeAnalysis = {
+        result: {score: d.score, level: d.level, indicators: d.forensic_flags, domain: d.filename},
+        input: {company: $("docCompany").value || "Unknown Company", email: d.metadata.author || "", text: d.extracted_text_preview || ""}
+      };
+      openCyberModal();
+    };
+  }
+}
+
+updateAuthUI();
+loadHistory();
+loadReports();
+loadBackdoorIncidents();
+</script></body></html>

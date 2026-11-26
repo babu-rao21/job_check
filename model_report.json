@@ -1,0 +1,137 @@
+{
+  "champion_model": "Logistic Regression",
+  "metrics": {
+    "accuracy": 1.0,
+    "precision_fraud": 1.0,
+    "recall_fraud": 1.0,
+    "f1_fraud": 1.0,
+    "roc_auc": 1.0
+  },
+  "comparison_table": {
+    "Logistic Regression": {
+      "accuracy": 1.0,
+      "precision_fraud": 1.0,
+      "recall_fraud": 1.0,
+      "f1_fraud": 1.0,
+      "roc_auc": 1.0
+    },
+    "LinearSVC (Calibrated)": {
+      "accuracy": 1.0,
+      "precision_fraud": 1.0,
+      "recall_fraud": 1.0,
+      "f1_fraud": 1.0,
+      "roc_auc": 1.0
+    },
+    "RandomForest": {
+      "accuracy": 1.0,
+      "precision_fraud": 1.0,
+      "recall_fraud": 1.0,
+      "f1_fraud": 1.0,
+      "roc_auc": 1.0
+    }
+  },
+  "top_20_fraud_words": [
+    {
+      "rank": 1,
+      "word": "immediate",
+      "coefficient": 2.0046
+    },
+    {
+      "rank": 2,
+      "word": "check",
+      "coefficient": 1.8344
+    },
+    {
+      "rank": 3,
+      "word": "home",
+      "coefficient": 1.7123
+    },
+    {
+      "rank": 4,
+      "word": "apply",
+      "coefficient": 1.6378
+    },
+    {
+      "rank": 5,
+      "word": "immediate opening",
+      "coefficient": 1.6207
+    },
+    {
+      "rank": 6,
+      "word": "opening",
+      "coefficient": 1.6207
+    },
+    {
+      "rank": 7,
+      "word": "earn",
+      "coefficient": 1.6008
+    },
+    {
+      "rank": 8,
+      "word": "send",
+      "coefficient": 1.599
+    },
+    {
+      "rank": 9,
+      "word": "interview",
+      "coefficient": 1.5499
+    },
+    {
+      "rank": 10,
+      "word": "deposit",
+      "coefficient": 1.5223
+    },
+    {
+      "rank": 11,
+      "word": "telegram",
+      "coefficient": 1.4484
+    },
+    {
+      "rank": 12,
+      "word": "apply today",
+      "coefficient": 1.4409
+    },
+    {
+      "rank": 13,
+      "word": "today seats",
+      "coefficient": 1.4409
+    },
+    {
+      "rank": 14,
+      "word": "today",
+      "coefficient": 1.4409
+    },
+    {
+      "rank": 15,
+      "word": "seats",
+      "coefficient": 1.4409
+    },
+    {
+      "rank": 16,
+      "word": "daily",
+      "coefficient": 1.4273
+    },
+    {
+      "rank": 17,
+      "word": "account",
+      "coefficient": 1.4162
+    },
+    {
+      "rank": 18,
+      "word": "whatsapp",
+      "coefficient": 1.3833
+    },
+    {
+      "rank": 19,
+      "word": "bank",
+      "coefficient": 1.3792
+    },
+    {
+      "rank": 20,
+      "word": "000",
+      "coefficient": 1.26
+    }
+  ],
+  "test_set_size": 167,
+  "training_set_size": 664
+}
