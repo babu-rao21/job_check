@@ -12,3 +12,4 @@ pypdf>=5.0
 beautifulsoup4
 python-docx
 Pillow
+matplotlib
