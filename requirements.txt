@@ -1,6 +1,7 @@
 flask>=3.0
 flask-cors
 flask-jwt-extended
+gunicorn>=21.0
 scikit-learn>=1.4
 pandas
 joblib
@@ -10,3 +11,4 @@ python-whois
 pypdf>=5.0
 beautifulsoup4
 python-docx
+Pillow

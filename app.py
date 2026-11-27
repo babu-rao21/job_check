@@ -124,6 +124,14 @@ def ensure_admin():
 def close(_): d = g.pop("db", None); d and d.close()
 @app.get("/")
 def index(): return send_from_directory(app.static_folder, "index.html")
+@app.get("/manifest.json")
+def pwa_manifest():
+    return send_from_directory(app.static_folder, "manifest.json")
+@app.get("/sw.js")
+def pwa_sw():
+    res = send_from_directory(app.static_folder, "sw.js")
+    res.headers["Service-Worker-Allowed"] = "/"
+    return res
 @app.get("/admin")
 def admin_page(): return send_from_directory(app.static_folder, "admin.html")
 @app.get("/api/download-extension")
@@ -494,4 +502,5 @@ def api_fetch_url():
 if __name__=="__main__":
     ensure_admin()
     port = int(os.environ.get("PORT", 5000))
-    app.run(host="127.0.0.1", port=port, debug=True)
+    host = os.environ.get("HOST", "127.0.0.1")
+    app.run(host=host, port=port, debug=True)

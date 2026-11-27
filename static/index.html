@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JobCheck – Fake Job & Internship Detector</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#07161c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JobCheck">
+<link rel="apple-touch-icon" href="/static/icon-192.png">
+<link rel="icon" type="image/png" href="/static/icon-192.png">
 <style>
 :root{--bg:#0d1a21;--card:#152630;--ink:#e8f0f3;--mute:#8fa4ae;--line:#26404c;--ok:#4cc38a;--warn:#e3a94a;--bad:#ef6f61;--acc:#5cc8e0}
 *{box-sizing:border-box}
@@ -96,6 +104,7 @@ mark.hl{background:#ef6f6144;color:#ff9e91;border-bottom:2px solid var(--bad);pa
 <header class="topbar">
   <div class="logo"><b>JobCheck</b><span>Fake Job & Internship Detection System</span></div>
   <div style="display:flex;gap:10px;align-items:center">
+    <button id="btnInstallPwa" class="g" style="display:none;padding:6px 14px;font-size:12.5px;font-weight:700;border-color:#4cc38a;color:#4cc38a;align-items:center;gap:6px">📱 Install App</button>
     <button class="g" id="btnExtModal" style="padding:6px 14px;font-size:12.5px;display:inline-flex;align-items:center;gap:6px">🧩 Chrome Extension</button>
     <div class="auth-box" id="authBox">
       <button class="g" id="signInBtn" style="padding:6px 16px;font-size:13px">Sign In</button>
@@ -1518,4 +1527,33 @@ updateAuthUI();
 loadHistory();
 loadReports();
 loadBackdoorIncidents();
+
+// Register Service Worker for PWA
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch(()=>{});
+}
+
+// Handle PWA Install Prompt
+let deferredPrompt;
+const installBtn = $("btnInstallPwa");
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  if (installBtn) installBtn.style.display = "inline-flex";
+});
+
+if (installBtn) {
+  installBtn.onclick = async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const choice = await deferredPrompt.userChoice;
+      if (choice && choice.outcome === 'accepted') {
+        installBtn.style.display = "none";
+      }
+      deferredPrompt = null;
+    } else {
+      alert("To install on iOS / Safari: Tap the Share button in Safari and select 'Add to Home Screen'.");
+    }
+  };
+}
 </script></body></html>
