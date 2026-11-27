@@ -135,7 +135,7 @@ mark.hl{background:#ef6f6144;color:#ff9e91;border-bottom:2px solid var(--bad);pa
      <div id="fetchStatus" style="display:none;margin-bottom:12px;font-size:12px;padding:6px 10px;border-radius:4px"></div>
      <label for="txt">Job description</label>
      <div class="tw" id="tw"><textarea id="txt" placeholder="Paste the full posting here"></textarea><div class="scan"></div></div>
-     <div class="row"><button id="go">Analyse posting</button><button class="g" id="demo">Try a sample scam</button></div>
+     <div class="row"><button id="go">Analyse posting</button><button class="g" id="demo">Try a sample scam</button><button class="g" id="demoAiScam" style="border-color:#a855f7;color:#d8b4fe">🤖 Try ChatGPT-Cloaked Scam</button></div>
     </section>
     <section class="card" id="out" aria-live="polite"><div class="empty">Your result will appear here.</div></section>
   </div>
@@ -775,11 +775,40 @@ function show(d,b){
    `;
  }
 
+ let aiCloakHtml = '';
+ if(d.ai_cloaking && d.ai_cloaking.detected){
+   const isCloaked = d.ai_cloaking.is_cloaked_scam;
+   const boxBg = isCloaked ? "#221128" : "#1a162b";
+   const boxBorder = isCloaked ? "#c084fc77" : "#8b5cf655";
+   const badgeClass = isCloaked ? "hi" : "lo";
+   aiCloakHtml = `
+     <div style="background:${boxBg};border:1px solid ${boxBorder};border-radius:8px;padding:14px 16px;margin:14px 0;animation:in .3s both">
+       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+         <div style="display:flex;align-items:center;gap:6px">
+           <span style="font-size:16px">🤖</span>
+           <b style="font-size:14px;color:#d8b4fe">${esc(d.ai_cloaking.verdict)}</b>
+         </div>
+         <span class="badge ${badgeClass}" style="background:#581c87;color:#f3e8ff;border:1px solid #9333ea">${esc(d.ai_cloaking.ai_probability)}% AI Synthetic Probability</span>
+       </div>
+       <p style="margin:0 0 10px;font-size:12.5px;color:#e9d5ff;line-height:1.45">${esc(d.ai_cloaking.explanation)}</p>
+       ${d.ai_cloaking.markers_found && d.ai_cloaking.markers_found.length ? `
+         <div style="background:rgba(0,0,0,0.3);border-radius:6px;padding:8px 10px;font-size:11.5px">
+           <small style="color:#c084fc;font-weight:700;display:block;margin-bottom:4px">DETECTED LLM RHETORIC MARKERS (${d.ai_cloaking.total_markers}):</small>
+           <div style="display:flex;gap:6px;flex-wrap:wrap">
+             ${d.ai_cloaking.markers_found.map(m => `<span style="background:#3b0764;color:#f5d0fe;padding:2px 8px;border-radius:4px;border:1px solid #7e22ce">"${esc(m)}"</span>`).join("")}
+           </div>
+         </div>
+       ` : ""}
+     </div>
+   `;
+ }
+
  $("out").innerHTML=`<div class="gauge"><svg viewBox="0 0 200 120"><path d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="#26404c" stroke-width="14" stroke-linecap="round"/><path class="arc" id="arc" d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="${col[L]}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><div class="n"><b id="num" class="${cls[L]}">0%</b><span>scam probability</span></div></div>
  <div class="lvl ${cls[L]}">${lab[L]} ${savedMsg}</div>
  <div class="sub">${d.ml_score!=null?`<span>ML model ${d.ml_score}%</span>`:`<span>ML model not trained</span>`}<span>Rules + company ${d.rule_score}%</span></div>
  ${escHtml}
  ${econHtml}
+ ${aiCloakHtml}
  ${chipsHtml}
  ${previewHtml}
  <h3>Risk indicators (${d.indicators.length})</h3><ul>${d.indicators.length?d.indicators.map((h,i)=>`<li class="r" style="animation-delay:${1+i*.12}s"><div>${esc(h.title)}<small>${esc(h.detail)}</small></div><span class="pill ${h.severity=="high"?"hi":"md"}">${h.severity=="high"?"High":"Medium"}</span></li>`).join(""):'<li class="r lo">No indicators found.</li>'}</ul>
@@ -1075,6 +1104,14 @@ $("demo").onclick=()=>{
   $("url").value="https://bit.ly/apply-now";
   $("txt").value="Urgent hiring! Work from home, simple typing job, no experience required. Earn ₹5000 per day. Direct selection, no interview. Pay a refundable registration fee of Rs 1500 to confirm your slot. Send Aadhaar and bank details on WhatsApp. Apply now, limited seats!";
   $("out").innerHTML='<div class="empty">Sample loaded into form. Click <b>Analyse posting</b> to scan.</div>';
+};
+
+$("demoAiScam").onclick=()=>{
+  $("co").value="Apex Global Dynamics";
+  $("em").value="talent-acquisition@apex-dynamics.org";
+  $("url").value="https://apex-dynamics.org/careers/sde-associate";
+  $("txt").value="In today's fast-paced landscape, our esteemed organization is poised to spearhead transformative initiatives across the technological ecosystem. We invite ambitious candidates to delve into cutting-edge solutions and seamlessly collaborate with our distinguished engineering leadership. As a testament to our unwavering commitment to candidate onboarding excellence, a refundable equipment facilitation fee of ₹2,500 is required for pre-employment background clearance and enterprise laptop dispatch. Successful applicants will embark on this rewarding journey immediately. Connect with our talent acquisition director on Telegram to finalize your candidate dossier.";
+  $("out").innerHTML='<div class="empty">ChatGPT-Cloaked Scam loaded into form. Click <b>Analyse posting</b> to scan.</div>';
 };
 const BGV_SCENARIOS = {
   mnc_backdoor: {

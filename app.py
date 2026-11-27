@@ -204,7 +204,7 @@ def analyze():
     j = request.get_json(force=True)
     text, co, em, url = j.get("text","")[:20000], j.get("company",""), j.get("email",""), j.get("url","")
     if len(text.strip())<20 and not em and not url: return jsonify(error="Provide a description, email or link."),400
-    z, hits, _, comp_anomaly = run_rules(text, co, em, url)
+    z, hits, _, comp_anomaly, ai_cloaking = run_rules(text, co, em, url)
     checks, pen, dom = verify_company(co, em, url)
     rule_p = 1/(1+math.exp(-(z+pen-2.6)))
     m = get_model()
@@ -257,7 +257,7 @@ def analyze():
                    ml_score=None if ml_p is None else round(ml_p*100), rule_score=round(rule_p*100),
                    indicators=hits, checks=checks, domain=dom, model_loaded=m is not None,
                    top_words=top_words, saved_to_history=saved, verified_reports=verified_count,
-                   comp_anomaly=comp_anomaly)
+                   comp_anomaly=comp_anomaly, ai_cloaking=ai_cloaking)
 @app.post("/api/report")
 def report():
     j = request.get_json(force=True)

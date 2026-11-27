@@ -238,6 +238,10 @@ Enables 1-click **Auto-Fetch & Fill** from live job URLs:
 **Answer**:
 > *"Rather than confronting suspected scammers aggressively, the **3-Question Corporate Challenge** provides candidates with an aligned, professional verification counter-response requesting three standard corporate artifacts: (1) Official Job Requisition ID on the corporate portal, (2) Invitation dispatched exclusively from an authorized company email domain, and (3) Explicit written confirmation of zero-fee policy. Legitimate corporate talent acquisition teams comply effortlessly; fraudulent syndicates invariably make excuses, display unwarranted urgency, or terminate communication, neutralizing the threat before any candidate data is compromised."*
 
+### Q8: How does JobCheck detect AI/ChatGPT-cloaked job scams that lack traditional grammar errors?
+**Answer**:
+> *"Modern cybercrime syndicates increasingly utilize Large Language Models (LLMs like ChatGPT) to draft syntactically flawless corporate job advertisements to evade legacy rule engines that rely on spelling and grammar errors. JobCheck counters this with an **AI-Synthesized Text & Cloaking Detector**. It extracts linguistic transition hallmarks and uniform syntactic rhythms characteristic of Generative AI (e.g., 'delve into', 'in today's fast-paced landscape', 'testament to', 'seamlessly collaborate') and cross-references this high synthetic polish with underlying behavioral traps (advance-fee bait or off-platform Telegram redirection). When high-polish AI rhetoric is used to mask an upfront equipment or screening charge, JobCheck flags it as an **AI-Synthesized Cloaked Scam**, neutralizing modern Generative AI manipulation."*
+
 ---
 
 ## 7. Conclusion & Production Readiness
