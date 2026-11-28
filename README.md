@@ -5,8 +5,8 @@
   <p>Engineered with Machine Learning (TF-IDF + Calibrated Logistic Regression), Economic Reality Engine, AI Scam Cloaking Detection, and Digital Offer Letter Forensics.</p>
 
   <p>
-    <a href="https://job-check-app.onrender.com" target="_blank">
-      <img src="https://img.shields.io/badge/🚀_LAUNCH_LIVE_APP-job--check--app.onrender.com-00f0ff?style=for-the-badge&logo=render&logoColor=white&labelColor=0a0e17" alt="Launch Live App" />
+    <a href="https://job-check-ai.onrender.com" target="_blank">
+      <img src="https://img.shields.io/badge/🚀_LAUNCH_LIVE_APP-job--check--ai.onrender.com-00f0ff?style=for-the-badge&logo=render&logoColor=white&labelColor=0a0e17" alt="Launch Live App" />
     </a>
   </p>
 
@@ -70,7 +70,7 @@ Modern recruitment fraud has evolved from rudimentary spam into sophisticated, A
 
 ## 🚀 Live Demo & Installation
 
-- **Live Cloud Web App:** [https://job-check-app.onrender.com](https://job-check-app.onrender.com)
+- **Live Cloud Web App:** [https://job-check-ai.onrender.com](https://job-check-ai.onrender.com)
 - **Local Development:**
   ```bash
   # 1. Clone the repository
