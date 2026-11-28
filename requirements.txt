@@ -3,14 +3,10 @@ flask-cors
 flask-jwt-extended
 gunicorn>=21.0
 scikit-learn>=1.4
-pandas
 joblib
 requests
 dnspython
 python-whois
 pypdf>=5.0
-pdfplumber
 beautifulsoup4
-python-docx
 Pillow
-matplotlib
