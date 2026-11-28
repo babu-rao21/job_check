@@ -9,6 +9,7 @@ requests
 dnspython
 python-whois
 pypdf>=5.0
+pdfplumber
 beautifulsoup4
 python-docx
 Pillow

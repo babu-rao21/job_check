@@ -1,7 +1,10 @@
 import os, io, re
 from datetime import datetime
 import pypdf
-import pdfplumber
+try:
+    import pdfplumber
+except ImportError:
+    pdfplumber = None
 from PIL import Image
 
 SUSPICIOUS_SOFTWARE = {
@@ -84,14 +87,25 @@ def analyze_pdf(file_bytes, claimed_company=""):
         pass
 
     extracted_text = ""
-    try:
-        with pdfplumber.open(io.BytesIO(file_bytes)) as pdf:
-            for page in pdf.pages[:8]:
+    if pdfplumber is not None:
+        try:
+            with pdfplumber.open(io.BytesIO(file_bytes)) as pdf:
+                for page in pdf.pages[:8]:
+                    txt = page.extract_text()
+                    if txt:
+                        extracted_text += txt + "\n"
+        except Exception:
+            pass
+
+    if not extracted_text.strip():
+        try:
+            reader = pypdf.PdfReader(io.BytesIO(file_bytes))
+            for page in reader.pages[:8]:
                 txt = page.extract_text()
                 if txt:
                     extracted_text += txt + "\n"
-    except Exception:
-        pass
+        except Exception:
+            pass
 
     producer = metadata.get("producer", "").strip()
     creator = metadata.get("creator", "").strip()

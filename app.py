@@ -499,8 +499,13 @@ def api_fetch_url():
         return jsonify(error=res["error"]), 400
     return jsonify(res)
 
+with app.app_context():
+    try:
+        ensure_admin()
+    except Exception as e:
+        print("Initial admin setup notice:", e)
+
 if __name__=="__main__":
-    ensure_admin()
     port = int(os.environ.get("PORT", 5000))
     host = os.environ.get("HOST", "127.0.0.1")
     app.run(host=host, port=port, debug=True)
