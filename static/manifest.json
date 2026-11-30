@@ -1,11 +1,11 @@
 {
-  "name": "JobCheck - Fake Job & Internship Shield",
+  "name": "JobCheck — Employment Verification",
   "short_name": "JobCheck",
-  "description": "AI-powered fraud detection system for fake job postings, recruiter outreach, and counterfeit offer letters.",
+  "description": "Verify job postings, recruiter outreach, and offer letters against documented fraud indicators.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#07161c",
-  "theme_color": "#07161c",
+  "background_color": "#0B0F14",
+  "theme_color": "#0B0F14",
   "orientation": "portrait-primary",
   "icons": [
     {

@@ -115,7 +115,7 @@ def verify_recruiter_outreach(company="", job_title="", email="", phone="", mess
             checks.append({
                 "name": "Overseas Virtual Number",
                 "status": "bad",
-                "detail": f"High Risk: Overseas country code ({clean_phone[:4]}). Foreign numbers hiring for domestic Indian jobs is a known cybercrime syndicate pattern."
+                "detail": f"High Risk: Overseas country code ({clean_phone[:4]}). Foreign numbers hiring for domestic Indian jobs is a common pattern in fraudulent remote recruitment."
             })
             points -= 45
             scam_triggers += 2
@@ -317,9 +317,9 @@ def verify_recruiter_outreach(company="", job_title="", email="", phone="", mess
 
     if has_fee:
         smart_tip = {
-            "title": "🚨 Illegal Advance Fee Demand Detected",
+            "title": "Advance Fee Demand Detected",
             "type": "danger",
-            "text": f"The sender is asking for an upfront payment (registration, training fee, or kit deposit). Real employers and verified recruitment agencies NEVER charge job seekers. Under Indian labor regulations and Supreme Court rulings, charging candidates for employment is illegal."
+            "text": f"The sender is asking for an upfront payment (registration, training fee, or kit deposit). Real employers and verified recruitment agencies never charge candidates for employment."
         }
         action_steps = [
             "Do NOT transfer any money via UPI, QR code, netbanking, or payment links.",
@@ -331,9 +331,9 @@ def verify_recruiter_outreach(company="", job_title="", email="", phone="", mess
 
     elif has_id_theft:
         smart_tip = {
-            "title": "🛡️ Critical Warning: Pre-Interview Identity Theft Risk",
+            "title": "Pre-Interview Identity Document Risk",
             "type": "danger",
-            "text": "The sender is asking for sensitive identity documents (Aadhaar, PAN card, or bank passbook photos) over WhatsApp before conducting any formal interview. Cyber fraud syndicates use leaked unmasked documents to open fraudulent 'mule' bank accounts and SIM cards in victims' names."
+            "text": "The sender is asking for sensitive identity documents (Aadhaar, PAN card, or bank passbook photos) over WhatsApp before any formal interview. Unmasked ID copies can be misused to open fraudulent bank accounts or SIM cards."
         }
         action_steps = [
             "Never send photocopies of your unmasked Aadhaar card or PAN card over WhatsApp.",
@@ -345,9 +345,9 @@ def verify_recruiter_outreach(company="", job_title="", email="", phone="", mess
 
     elif has_voip:
         smart_tip = {
-            "title": "🌐 Overseas Virtual VoIP Number Alert",
+            "title": "Overseas Virtual Number Warning",
             "type": "danger",
-            "text": f"The sender is contacting you from an overseas virtual number ({phone[:4] or 'foreign number'}) for a domestic position. Scammers purchase cheap online virtual numbers (+1 US/Canada, +234, +84) to conceal their true location while claiming to be local HRs in India."
+            "text": f"The sender is contacting you from an overseas virtual number ({phone[:4] or 'foreign number'}) for a domestic position. Virtual numbers (+1, +234, +84) are frequently used to mask the caller's location."
         }
         action_steps = [
             "Ask why an Indian recruiter is operating from an international virtual VoIP number.",
@@ -359,9 +359,9 @@ def verify_recruiter_outreach(company="", job_title="", email="", phone="", mess
 
     elif is_free_impersonator:
         smart_tip = {
-            "title": "⚠️ Corporate Impersonation Alert",
+            "title": "Corporate Domain Mismatch",
             "type": "danger",
-            "text": f"The sender claims to represent {company.title()}, but contacted you using a free webmail address (@{recruiter_domain}). Real talent acquisition teams at major multinational corporations are strictly prohibited from using personal Gmail/Yahoo accounts for recruitment."
+            "text": f"The sender claims to represent {company.title()}, but contacted you using a free webmail address (@{recruiter_domain}). Talent acquisition teams at major employers do not recruit from personal webmail accounts."
         }
         action_steps = [
             f"Never accept an offer letter or job proposal sent from a free @{recruiter_domain} address claiming to be {company.title()}.",
@@ -373,9 +373,9 @@ def verify_recruiter_outreach(company="", job_title="", email="", phone="", mess
 
     elif has_instant_selection:
         smart_tip = {
-            "title": "⚠️ Zero-Screening / Instant Selection Warning",
+            "title": "No-Interview Selection Warning",
             "type": "warning",
-            "text": "The outreach claims you are 'directly selected' without any technical evaluation, screening call, or interview. Legitimate companies never hire candidates without an interview. This tactic is used to build false excitement before springing a training or kit fee."
+            "text": "The outreach claims you are directly selected without any screening call or interview. Legitimate employers do not issue offers without formal evaluation."
         }
         action_steps = [
             "Ask what the formal evaluation process involves before celebrating any offer.",
@@ -387,9 +387,9 @@ def verify_recruiter_outreach(company="", job_title="", email="", phone="", mess
 
     elif is_whatsapp_mode:
         smart_tip = {
-            "title": "💡 Safe Preliminary Inquiry (The WhatsApp-to-Email Challenge)",
+            "title": "Preliminary WhatsApp Inquiry",
             "type": "info",
-            "text": f"The recruiter contacted you on WhatsApp from a domestic number and only asked for your resume/CV (no fees or Aadhaar requested). This is common for local Indian placement agencies or startup coordinators. Because WhatsApp has no corporate domain, verify their employer using the challenge below."
+            "text": f"The recruiter contacted you on WhatsApp from a domestic number and only asked for your resume/CV. Request confirmation from an official corporate email domain before sharing personal details."
         }
         action_steps = [
             "It is generally safe to share your standard resume, but ensure your CV does NOT list your Aadhaar number, PAN card, date of birth, or home address (only Name, Email, Phone, and LinkedIn).",
@@ -401,9 +401,9 @@ def verify_recruiter_outreach(company="", job_title="", email="", phone="", mess
 
     elif is_corporate_email:
         smart_tip = {
-            "title": "🟢 Verified Corporate Recruiter Outreach",
+            "title": "Verified Corporate Domain",
             "type": "success",
-            "text": f"The sender's domain (@{recruiter_domain}) matches the official corporate domain for {company.title()}. The outreach format is professional and aligns with legitimate talent acquisition practices."
+            "text": f"The sender's domain (@{recruiter_domain}) matches the official corporate domain for {company.title()}."
         }
         action_steps = [
             "It is safe to reply with your resume and discuss the opportunity.",
@@ -415,9 +415,9 @@ def verify_recruiter_outreach(company="", job_title="", email="", phone="", mess
 
     else:
         smart_tip = {
-            "title": "🔍 Unverified Outreach (Verification Recommended)",
+            "title": "Unverified Outreach",
             "type": "warning",
-            "text": "This could be an external placement agency or startup recruiter, but there are unverified details. Before sharing sensitive information or scheduling calls, request an official Job Requisition ID and corporate email."
+            "text": "This could be an external placement agency or startup recruiter, but there are unverified details. Request an official Job Requisition ID and corporate email before proceeding."
         }
         action_steps = [
             "Ask for the company's official careers portal link and Job Requisition ID.",
@@ -428,8 +428,8 @@ def verify_recruiter_outreach(company="", job_title="", email="", phone="", mess
         summary = "Unverified Outreach: Request formal corporate email confirmation before proceeding."
 
     corporate_challenge = {
-        "title": "3-Question Corporate Challenge",
-        "explanation": "Paste this polite, professional verification response back to the recruiter on WhatsApp, Telegram, or LinkedIn. Legitimate talent scouts will readily comply; fraudulent scammers will make excuses, display urgency, or block you.",
+        "title": "Verification Follow-Up Questions",
+        "explanation": "Send this message to request standard corporate confirmation. Legitimate recruiters will provide a requisition ID and corporate email.",
         "questions": [
             f"1. Official Requisition ID: What is the formal Job Requisition ID on the {company_display} career portal so I can review the detailed requirements?",
             f"2. Corporate Email Verification: Could you please send the formal interview/assessment invitation to my email from your official @{company.lower().replace(' ', '') if company else 'company'}.com corporate domain?",

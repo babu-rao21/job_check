@@ -1,58 +1,75 @@
 #jobcheck-floating-pill {
   position: fixed;
-  bottom: 24px;
-  right: 24px;
+  bottom: 20px;
+  right: 20px;
   z-index: 999999;
-  background: #07161c;
-  color: #5cc8e0;
-  border: 1.5px solid #5cc8e0;
-  border-radius: 28px;
-  padding: 10px 18px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 13.5px;
-  font-weight: 700;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  background: #0d1320;
+  color: #dde2f5;
+  border: 1px solid rgba(134, 148, 138, 0.32);
+  border-radius: 9999px;
+  padding: 9px 14px;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
   cursor: pointer;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
-  transition: transform .2s, box-shadow .2s;
+  transition: background-color 150ms ease, border-color 150ms ease;
 }
 
 #jobcheck-floating-pill:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(92, 200, 224, 0.35);
-  background: #0c232d;
+  background: #1a1f2d;
+  border-color: #3b82f6;
+}
+
+#jobcheck-floating-pill:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
 }
 
 #jobcheck-slideover-card {
   position: fixed;
-  bottom: 80px;
-  right: 24px;
-  width: 340px;
-  background: #07161c;
-  border: 1px solid #18333e;
-  border-radius: 12px;
+  bottom: 72px;
+  right: 20px;
+  width: 348px;
+  background: #161b29;
+  border: 1px solid rgba(134, 148, 138, 0.32);
+  border-radius: 10px;
   padding: 18px;
   z-index: 999999;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  color: #eaf1f4;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #bbcabf;
   font-size: 13px;
-  animation: jc-slide .25s ease-out;
+  animation: jc-slide 160ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes jc-slide {
-  from { opacity: 0; transform: translateY(14px); }
+  from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 .jc-close-btn {
   background: transparent;
   border: none;
-  color: #7d96a1;
-  font-size: 16px;
+  color: #9CA3AF;
+  font-size: 15px;
+  line-height: 1;
   cursor: pointer;
-  padding: 2px 6px;
+  padding: 4px 6px;
+  border-radius: 4px;
 }
-.jc-close-btn:hover { color: #fff; }
+.jc-close-btn:hover {
+  color: #FFFFFF;
+  background: #1E293B;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #jobcheck-floating-pill,
+  #jobcheck-slideover-card {
+    animation: none !important;
+    transition: none !important;
+  }
+}

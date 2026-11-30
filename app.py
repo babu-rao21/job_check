@@ -3,9 +3,9 @@ from flask import Flask, request, jsonify, send_from_directory, g
 from flask_cors import CORS
 from flask_jwt_extended import JWTManager, create_access_token, jwt_required, get_jwt_identity, verify_jwt_in_request
 from werkzeug.security import generate_password_hash, check_password_hash
-from rules import run_rules
+from rules import run_rules, FREE
 from verify import verify_company
-from recruiter_verify import verify_recruiter_outreach
+from recruiter_verify import verify_recruiter_outreach, identify_known_brand, extract_email_domain
 from document_forensics import evaluate_document
 from scraper import fetch_job_url
 
@@ -199,6 +199,90 @@ def verify_recruiter():
     res = verify_recruiter_outreach(company=co, job_title=title, email=email, phone=phone, message=msg, whatsapp_only=wa_only)
     return jsonify(res)
 
+def _count_verified_reports(co, dom):
+    verified_count = 0
+    if co and co.strip():
+        r_co = db().execute(
+            "SELECT COUNT(*) c FROM reports WHERE status = 'verified scam' AND LOWER(TRIM(company)) = LOWER(TRIM(?))",
+            (co.strip(),)
+        ).fetchone()
+        verified_count += (r_co["c"] if r_co else 0)
+    if dom and dom.strip():
+        r_dom = db().execute(
+            "SELECT COUNT(*) c FROM reports WHERE status = 'verified scam' AND LOWER(ref) LIKE LOWER(?)",
+            (f"%{dom.strip()}%",)
+        ).fetchone()
+        verified_count += (r_dom["c"] if r_dom else 0)
+    return verified_count
+
+@app.post("/api/verify-company")
+def api_verify_company():
+    j = request.get_json(force=True)
+    co = (j.get("company") or "").strip()
+    em = (j.get("email") or "").strip()
+    url = (j.get("url") or "").strip()
+    if not co and not em and not url:
+        return jsonify(error="Provide a company name, website URL, or HR email address."), 400
+
+    checks, pen, dom = verify_company(co, em, url)
+    findings = []
+    score = 15 + round(pen * 18)
+
+    email_dom = extract_email_domain(em)
+    if email_dom and email_dom in FREE:
+        score += 30
+        findings.append({
+            "title": "Free webmail address used for hiring",
+            "detail": f"@{email_dom} is a consumer email provider rather than an official corporate domain.",
+            "severity": "high"
+        })
+
+    known_brand, valid_domains = identify_known_brand(co)
+    if known_brand and email_dom and email_dom not in valid_domains and email_dom not in FREE:
+        score += 25
+        findings.append({
+            "title": "Domain does not match official employer",
+            "detail": f"@{email_dom} does not match known domains for {co} ({', '.join(valid_domains)}).",
+            "severity": "high"
+        })
+    elif known_brand and email_dom in valid_domains:
+        score = max(5, score - 15)
+
+    for c in checks:
+        if c["status"] == "bad":
+            findings.append({"title": c["name"], "detail": c["detail"], "severity": "high"})
+        elif c["status"] == "warn":
+            findings.append({"title": c["name"], "detail": c["detail"], "severity": "medium"})
+
+    verified_count = _count_verified_reports(co, dom)
+    if verified_count > 0:
+        score = min(100, score + (30 if verified_count >= 3 else 15))
+        findings.insert(0, {
+            "title": "Reported by community users",
+            "detail": f"{verified_count} verified fraud report(s) match this company or domain.",
+            "severity": "high"
+        })
+
+    score = max(5, min(98, score))
+    level = "high" if score >= 70 else "medium" if score >= 40 else "low"
+    if level == "high":
+        recommendation = "Do not proceed or share personal documents until you independently confirm this company's registration and official careers portal."
+    elif level == "medium":
+        recommendation = "Verify the company through its official website, business registry, or LinkedIn company page before scheduling interviews."
+    else:
+        recommendation = "Domain and website checks passed. Still confirm the specific job opening on the company's official careers page."
+
+    return jsonify(
+        company=co or "(unnamed)",
+        domain=dom,
+        score=score,
+        level=level,
+        checks=checks,
+        findings=findings,
+        verified_reports=verified_count,
+        recommendation=recommendation
+    )
+
 @app.post("/api/analyze")
 def analyze():
     j = request.get_json(force=True)
@@ -213,20 +297,7 @@ def analyze():
     score = round(p*100)
     top_words = explain_ml(m, f"{co} {text}".strip()) if m and len(text)>40 else []
 
-    # Check verified reports in database
-    verified_count = 0
-    if co and co.strip():
-        r_co = db().execute(
-            "SELECT COUNT(*) c FROM reports WHERE status = 'verified scam' AND LOWER(TRIM(company)) = LOWER(TRIM(?))",
-            (co.strip(),)
-        ).fetchone()
-        verified_count += (r_co["c"] if r_co else 0)
-    if dom and dom.strip():
-        r_dom = db().execute(
-            "SELECT COUNT(*) c FROM reports WHERE status = 'verified scam' AND LOWER(ref) LIKE LOWER(?)",
-            (f"%{dom.strip()}%",)
-        ).fetchone()
-        verified_count += (r_dom["c"] if r_dom else 0)
+    verified_count = _count_verified_reports(co, dom)
 
     if verified_count >= 3:
         score = min(100, score + 30)

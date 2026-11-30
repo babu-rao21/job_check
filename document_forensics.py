@@ -298,19 +298,19 @@ def evaluate_document(file_bytes, filename, claimed_company="", model=None, expl
 
     if final_score >= 70:
         level = "high"
-        verdict_label = "🚨 Counterfeit / High-Risk Document"
+        verdict_label = "High Risk — Potential Counterfeit Document"
         verdict_color = "hi"
-        summary = "Critical forensic red flags identified. The document exhibits indicators of amateur desktop creation, advance fee solicitation, or forged letterheads."
+        summary = "High-risk forensic indicators found, including consumer design software metadata, fee requests, or unverified contact details."
     elif final_score >= 40:
         level = "medium"
-        verdict_label = "⚠️ Suspicious Document (Manual Verification Needed)"
+        verdict_label = "Review Recommended"
         verdict_color = "md"
-        summary = "Anomalies detected in document provenance or terminology. Cross-check directly with the employer's official career portal before responding."
+        summary = "Anomalies detected in document provenance or terminology. Verify directly through the employer's official careers portal."
     else:
         level = "low"
-        verdict_label = "✔ Likely Authentic Enterprise Document"
+        verdict_label = "Consistent with Standard Enterprise Documents"
         verdict_color = "lo"
-        summary = "The document exhibits professional corporate structural patterns and enterprise metadata consistent with legitimate enterprise HR generation."
+        summary = "Document metadata and wording align with standard corporate offer letters."
 
     return {
         "filename": filename,

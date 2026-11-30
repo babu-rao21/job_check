@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 36" fill="none">
+  <rect x="2" y="2" width="32" height="32" rx="8" fill="#3B82F6"/>
+  <path d="M11.5 13.5V19.5L15.5 23.5L24.5 13" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="44" y="24.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" letter-spacing="-0.4" fill="#FFFFFF">
+    <tspan font-weight="700">Job</tspan><tspan font-weight="500" fill="#D1D5DB">Check</tspan>
+  </text>
+</svg>

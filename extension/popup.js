@@ -1,13 +1,26 @@
 const API_URL = "http://127.0.0.1:5000/api/analyze";
 
+function showPopError(msg) {
+  const errEl = document.getElementById("popError");
+  errEl.textContent = msg;
+  errEl.style.display = "block";
+}
+
+function clearPopError() {
+  const errEl = document.getElementById("popError");
+  errEl.textContent = "";
+  errEl.style.display = "none";
+}
+
 document.getElementById("btnScanTab").onclick = async () => {
+  clearPopError();
   const btn = document.getElementById("btnScanTab");
   btn.disabled = true;
-  btn.textContent = "Scanning active tab…";
+  btn.textContent = "Checking active tab…";
 
   try {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    if (!tab || !tab.id) throw new Error("No active tab found.");
+    if (!tab || !tab.id) throw new Error("No active browser tab found.");
 
     const results = await chrome.scripting.executeScript({
       target: { tabId: tab.id },
@@ -16,23 +29,24 @@ document.getElementById("btnScanTab").onclick = async () => {
 
     const jobData = results && results[0] && results[0].result ? results[0].result : null;
     if (!jobData || (!jobData.text && !jobData.title)) {
-      throw new Error("Could not detect a job posting on this page. Try pasting text below.");
+      throw new Error("Could not detect job details on this page. Paste the text below instead.");
     }
 
     await analyzeJob(jobData.text, jobData.company, tab.url);
   } catch (err) {
-    alert(err.message);
+    showPopError(err.message);
   } finally {
     btn.disabled = false;
-    btn.textContent = "🔍 Scan Current Job Page";
+    btn.textContent = "Scan Current Tab";
   }
 };
 
 document.getElementById("btnScanManual").onclick = async () => {
+  clearPopError();
   const text = document.getElementById("popText").value.trim();
   const company = document.getElementById("popCompany").value.trim();
   if (!text) {
-    alert("Please paste some job text first.");
+    showPopError("Paste a job description or recruiter message before analyzing.");
     return;
   }
   const btn = document.getElementById("btnScanManual");
@@ -41,10 +55,10 @@ document.getElementById("btnScanManual").onclick = async () => {
   try {
     await analyzeJob(text, company, "");
   } catch (err) {
-    alert(err.message);
+    showPopError(err.message);
   } finally {
     btn.disabled = false;
-    btn.textContent = "Analyze Pasted Text";
+    btn.textContent = "Analyze Text";
   }
 };
 
@@ -53,7 +67,6 @@ function extractJobFromDOM() {
   let title = "";
   let text = "";
 
-  // LinkedIn
   const liDesc = document.querySelector(".jobs-description__content") || document.querySelector(".jobs-box__html-content") || document.querySelector("#job-details");
   if (liDesc) {
     text = liDesc.innerText;
@@ -63,7 +76,6 @@ function extractJobFromDOM() {
     if (tEl) title = tEl.innerText.trim();
   }
 
-  // Indeed
   if (!text) {
     const indDesc = document.querySelector("#jobDescriptionText");
     if (indDesc) {
@@ -75,7 +87,6 @@ function extractJobFromDOM() {
     }
   }
 
-  // Naukri
   if (!text) {
     const nkDesc = document.querySelector(".job-desc") || document.querySelector(".styles_JDC__dang-inner-html__h0K4t");
     if (nkDesc) {
@@ -87,7 +98,6 @@ function extractJobFromDOM() {
     }
   }
 
-  // Fallback: Selected text or document body text snippet
   if (!text) {
     const sel = window.getSelection().toString().trim();
     if (sel.length > 30) {
@@ -117,53 +127,47 @@ function renderResult(d, company) {
   resDiv.style.display = "block";
 
   const L = d.level;
-  const col = { high: "var(--bad)", medium: "var(--warn)", low: "var(--ok)" };
+  const col = { high: "var(--danger)", medium: "var(--warning)", low: "var(--success)" };
   const cls = { high: "hi", medium: "md", low: "lo" };
-  const lab = { high: "High Risk Scam", medium: "Suspicious", low: "Low Risk (Likely Safe)" };
-  const C = 2 * Math.PI * 55 * 0.5;
-
+  const lab = { high: "High Risk", medium: "Moderate Risk", low: "Low Risk" };
   const topHits = (d.indicators || []).slice(0, 3);
 
   resDiv.innerHTML = `
-    <div style="background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:10px">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-        <b style="font-size:13px;color:var(--ink)">${company ? escapeHtml(company) : "Job Posting Result"}</b>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+        <b style="font-size:13px;color:var(--text)">${company ? escapeHtml(company) : "Verification Results"}</b>
         <span class="badge ${cls[L]}">${lab[L]}</span>
       </div>
 
-      <div class="gauge">
-        <svg viewBox="0 0 140 80">
-          <path d="M15 70A55 55 0 0 1 125 70" fill="none" stroke="#18333e" stroke-width="10" stroke-linecap="round"/>
-          <path d="M15 70A55 55 0 0 1 125 70" fill="none" stroke="${col[L]}" stroke-width="10" stroke-linecap="round"
-                stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - d.score / 100)}"/>
-        </svg>
-        <div class="n">
-          <b class="${cls[L]}">${d.score}%</b>
-          <span>Scam Risk</span>
-        </div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline">
+        <span style="font-size:12px;color:var(--text-muted)">Risk Score</span>
+        <span style="font-size:18px;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums">${d.score}<span style="font-size:12px;color:var(--text-muted);font-weight:400">/100</span></span>
+      </div>
+      <div class="meter-track">
+        <div class="meter-fill" style="width:${d.score}%;background:${col[L]}"></div>
       </div>
 
-      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:4px">
-        <span>ML Model: ${d.ml_score != null ? d.ml_score + "%" : "N/A"}</span>
-        <span>Rules: ${d.rule_score}%</span>
+      <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-muted);margin-top:6px;font-variant-numeric:tabular-nums">
+        <span>Text Analysis: ${d.ml_score != null ? d.ml_score + "%" : "N/A"}</span>
+        <span>Rules & Domain: ${d.rule_score}%</span>
       </div>
     </div>
 
-    <div style="font-size:11.5px;font-weight:700;color:var(--mute);margin-bottom:4px">KEY RISK INDICATORS (${d.indicators.length})</div>
+    <div style="font-size:11px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--text-muted)">Findings (${d.indicators.length})</div>
     <ul>
-      ${topHits.length ? topHits.map(h => `
+      ${topHits.length ? topHits.map((h) => `
         <li>
           <div>
             <b>${escapeHtml(h.title)}</b>
             <small>${escapeHtml(h.detail)}</small>
           </div>
-          <span class="badge ${h.severity === 'high' ? 'hi' : 'md'}">${h.severity}</span>
+          <span class="badge ${h.severity === "high" ? "hi" : "md"}">${escapeHtml(h.severity)}</span>
         </li>
-      `).join("") : '<li>No obvious red flags detected.</li>'}
+      `).join("") : "<li><span>No risk indicators found.</span></li>"}
     </ul>
   `;
 }
 
 function escapeHtml(s) {
-  return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 }

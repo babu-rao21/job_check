@@ -1,260 +1,420 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JobCheck Admin – Scam Reports Management</title>
-<style>
-:root{--bg:#0d1a21;--card:#152630;--ink:#e8f0f3;--mute:#8fa4ae;--line:#26404c;--ok:#4cc38a;--warn:#e3a94a;--bad:#ef6f61;--acc:#5cc8e0}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "IBM Plex Sans",system-ui,sans-serif}
-main{max-width:1160px;margin:auto;padding:24px 20px 80px}
-.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 0 20px;border-bottom:1px solid var(--line);margin-bottom:24px}
-.logo b{font-size:22px;letter-spacing:-.02em;color:var(--acc)}
-.logo span{display:block;font-size:12px;color:var(--mute)}
-.auth-info{display:flex;gap:12px;align-items:center}
-button{font:600 14px inherit;padding:8px 14px;border-radius:6px;border:1px solid var(--acc);background:var(--acc);color:#07161c;cursor:pointer;transition:transform .15s,box-shadow .2s}
-button:hover{transform:translateY(-1px);box-shadow:0 4px 12px #5cc8e033}
-button.g{background:transparent;color:var(--acc)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;margin-bottom:24px}
-.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:24px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
-.kpi small{color:var(--mute);font-size:13px;display:block}
-.kpi b{font-size:32px;line-height:1.2;display:block;margin-top:4px}
-.kpi.bad b{color:var(--bad)}.kpi.warn b{color:var(--warn)}.kpi.ok b{color:var(--ok)}
-.chart-box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;margin-bottom:24px}
-.bar-row{margin-bottom:14px}
-.bar-header{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:4px}
-.bar-track{background:#0d1a21;border:1px solid var(--line);border-radius:20px;height:18px;overflow:hidden;position:relative}
-.bar-fill{height:100%;border-radius:20px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
-.b-money{background:linear-gradient(90deg,#ef6f61,#f43f5e)}
-.b-fake{background:linear-gradient(90deg,#f59e0b,#eab308)}
-.b-phish{background:linear-gradient(90deg,#8b5cf6,#a855f7)}
-.b-other{background:linear-gradient(90deg,#06b6d4,#3b82f6)}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th{text-align:left;color:var(--mute);padding:10px 12px;border-bottom:1px solid var(--line);font-size:12px;text-transform:uppercase}
-td{padding:12px;border-bottom:1px solid #1c323e;vertical-align:top}
-tr:hover td{background:#162a36}
-.badge{display:inline-block;padding:3px 9px;border-radius:12px;font-size:12px;font-weight:700;text-transform:capitalize}
-.badge.hi{background:#ef6f6125;color:var(--bad);border:1px solid #ef6f6166}
-.badge.md{background:#e3a94a25;color:var(--warn);border:1px solid #e3a94a66}
-.badge.lo{background:#4cc38a25;color:var(--ok);border:1px solid #4cc38a66}
-.badge.pending{background:#e3a94a20;color:var(--warn);border:1px solid #e3a94a66}
-.badge.verified{background:#ef6f6125;color:var(--bad);border:1px solid #ef6f6188}
-.badge.dismissed{background:#8fa4ae20;color:var(--mute);border:1px solid #8fa4ae44}
-select{background:#0d1a21;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font:inherit;font-size:13px}
-select:focus{outline:none;border-color:var(--acc)}
-.tag{font-size:12px;color:var(--mute)}
-.login-box{max-width:400px;margin:80px auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:26px}
-input{width:100%;background:#0d1a21;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px;font:inherit;margin:6px 0 14px}
-input:focus{outline:none;border-color:var(--acc)}
-.err{background:#ef6f6120;border:1px solid #ef6f6166;color:#ff8b7c;padding:8px 12px;border-radius:6px;font-size:13px;margin-bottom:14px}
-</style></head><body>
-<main>
-<header class="topbar">
-  <div class="logo" style="display:flex;align-items:center;gap:12px">
-    <img src="/static/logo.png" style="width:40px;height:40px;border-radius:8px;box-shadow:0 0 10px rgba(92,200,224,0.3)">
-    <div><b>JobCheck Admin</b><span>Community Scam Reports Review & Governance</span></div>
-  </div>
-  <div class="auth-info" id="authArea">
-    <a href="/" style="color:var(--acc);text-decoration:none;font-weight:600;font-size:13px;margin-right:12px">← Back to Scanner</a>
-    <button class="g" id="logoutBtn" style="padding:6px 12px;font-size:13px;display:none">Log Out</button>
-  </div>
-</header>
-
-<div id="loginView" class="login-box" style="display:none">
-  <h2 style="margin:0 0 8px">Admin Login</h2>
-  <p class="tag" style="margin-bottom:16px">Enter admin credentials to manage reports and status.</p>
-  <div id="loginErr" class="err" style="display:none"></div>
-  <label for="admUser">Username</label>
-  <input id="admUser" value="admin" autocomplete="username">
-  <label for="admPass">Password</label>
-  <input id="admPass" type="password" value="admin123" autocomplete="current-password">
-  <button id="admSubmit" style="width:100%">Sign In as Admin</button>
-</div>
-
-<div id="adminView" style="display:none">
-  <div class="stats-grid">
-    <div class="kpi"><small>Total Reports</small><b id="kpiTotal">0</b></div>
-    <div class="kpi warn"><small>Pending Review</small><b id="kpiPending">0</b></div>
-    <div class="kpi bad"><small>Verified Scams</small><b id="kpiVerified">0</b></div>
-    <div class="kpi ok"><small>Dismissed</small><b id="kpiDismissed">0</b></div>
-  </div>
-
-  <div class="chart-box">
-    <h3 style="margin:0 0 16px">Reports by Scam Reason (Distribution)</h3>
-    <div id="chartBars"></div>
-  </div>
-
-  <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
-      <h3 style="margin:0">Submitted Reports</h3>
-      <button class="g" id="refreshBtn" style="padding:5px 12px;font-size:12px">↻ Refresh Reports</button>
-    </div>
-    <div style="overflow-x:auto">
-      <table id="repTable">
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Company & Link</th>
-            <th>Score</th>
-            <th>Reason</th>
-            <th>Note</th>
-            <th>Submitted</th>
-            <th>Status (Change)</th>
-          </tr>
-        </thead>
-        <tbody id="tableBody"></tbody>
-      </table>
-    </div>
-  </div>
-</div>
-</main>
-
-<script>
-const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const REASON_LABELS = {
-  "asked for money": "Asked for Money / Deposit",
-  "fake company": "Fake / Shell Company",
-  "phishing link": "Phishing Link / Credential Theft",
-  "other": "Other Suspicious Activity"
-};
-const REASON_CLASSES = {
-  "asked for money": "b-money",
-  "fake company": "b-fake",
-  "phishing link": "b-phish",
-  "other": "b-other"
-};
-
-function getHeaders(){
-  const t = localStorage.getItem("jc_token");
-  return {"Content-Type":"application/json", "Authorization": "Bearer " + (t || "")};
-}
-
-async function checkAdminAuth(){
-  const t = localStorage.getItem("jc_token");
-  if(!t){ showLogin(); return; }
-  try{
-    const r = await fetch("/api/admin/reports", {headers: getHeaders()});
-    if(r.status === 401 || r.status === 403){ showLogin(); return; }
-    const d = await r.json();
-    renderDashboard(d);
-  }catch(e){ showLogin(); }
-}
-
-function showLogin(){
-  $("loginView").style.display = "block";
-  $("adminView").style.display = "none";
-  $("logoutBtn").style.display = "none";
-}
-
-$("admSubmit").onclick = async()=>{
-  const username = $("admUser").value.trim();
-  const password = $("admPass").value.trim();
-  $("loginErr").style.display = "none";
-  try{
-    const r = await fetch("/api/login", {
-      method: "POST",
-      headers: {"Content-Type":"application/json"},
-      body: JSON.stringify({username, password})
-    });
-    const d = await r.json();
-    if(!r.ok) throw new Error(d.error || "Login failed.");
-    if(d.role !== "admin") throw new Error("This account does not have Admin privileges.");
-    localStorage.setItem("jc_token", d.access_token);
-    localStorage.setItem("jc_user", d.username);
-    checkAdminAuth();
-  }catch(err){
-    $("loginErr").textContent = err.message;
-    $("loginErr").style.display = "block";
-  }
-};
-
-$("logoutBtn").onclick = ()=>{
-  localStorage.removeItem("jc_token");
-  localStorage.removeItem("jc_user");
-  showLogin();
-};
-
-function renderDashboard(data){
-  $("loginView").style.display = "none";
-  $("adminView").style.display = "block";
-  $("logoutBtn").style.display = "inline-block";
-
-  // KPIs
-  const s = data.stats || {};
-  $("kpiTotal").textContent = s.total || 0;
-  $("kpiPending").textContent = s.pending || 0;
-  $("kpiVerified").textContent = s.verified || 0;
-  $("kpiDismissed").textContent = s.dismissed || 0;
-
-  // Bar Chart of Reports per Reason
-  const total = s.total || 1;
-  const reasons = data.reasons || {};
-  const reasonKeys = ["asked for money", "fake company", "phishing link", "other"];
-  $("chartBars").innerHTML = reasonKeys.map(k=>{
-    const cnt = reasons[k] || 0;
-    const pct = s.total ? Math.round((cnt / s.total) * 100) : 0;
-    return `
-      <div class="bar-row">
-        <div class="bar-header">
-          <span>${esc(REASON_LABELS[k] || k)}</span>
-          <span><b>${cnt}</b> reports (${pct}%)</span>
-        </div>
-        <div class="bar-track">
-          <div class="bar-fill ${REASON_CLASSES[k]||'b-other'}" style="width:${pct}%"></div>
-        </div>
-      </div>
-    `;
-  }).join("");
-
-  // Reports Table
-  const rows = data.reports || [];
-  if(!rows.length){
-    $("tableBody").innerHTML = '<tr><td colspan="7" class="tag" style="text-align:center;padding:24px">No reports recorded yet.</td></tr>';
-    return;
-  }
-  $("tableBody").innerHTML = rows.map(r=>`
-    <tr>
-      <td><b>#${r.id}</b></td>
-      <td>
-        <b>${esc(r.company || "(unnamed)")}</b>
-        ${r.ref ? `<small class="tag" style="display:block">${esc(r.ref)}</small>` : ""}
-      </td>
-      <td>
-        <span class="badge ${r.score>=70?'hi':r.score>=40?'md':'lo'}">${r.score}%</span>
-      </td>
-      <td>
-        <span class="badge ${r.reason==='asked for money'?'hi':r.reason==='phishing link'?'md':'lo'}">
-          ${esc(REASON_LABELS[r.reason] || r.reason || "Other")}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JobCheck Admin — Report Governance</title>
+  <meta name="theme-color" content="#0d1320" id="themeColorMeta">
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/static/favicon-16.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script>
+    (function(){
+      var t = localStorage.getItem("jc_theme") || "dark";
+      document.documentElement.setAttribute("data-theme", t);
+      var m = document.getElementById("themeColorMeta");
+      if (m) m.setAttribute("content", t === "light" ? "#f8fafc" : "#0d1320");
+    })();
+  </script>
+  <style>
+    .login-box { max-width: 420px; width: 100%; margin: 48px auto; }
+    .bar-row { margin-bottom: 14px; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-header { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; color: var(--text-secondary); gap: 8px; }
+    .bar-track { background: var(--bg-lowest); border: 1px solid var(--border); border-radius: 9999px; height: 8px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 9999px; background: var(--primary); transition: width var(--t-bar) var(--ease); }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+    .toolbar-filters { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; max-width: 100%; }
+    .toolbar-filters input { width: 220px; max-width: 100%; }
+    .toolbar-filters select { width: 165px; max-width: 100%; }
+    .note-cell { max-width: 260px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--text-muted); font-size: 12.5px; }
+    .status-select { width: auto; min-width: 144px; padding: 6px 10px; font-size: 12.5px; }
+    @media (max-width: 840px) {
+      #repTable { min-width: 0 !important; }
+      #repTable thead { display: none; }
+      #repTable tbody, #repTable tr, #repTable td { display: block; width: 100%; }
+      #repTable tr {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 12px;
+        margin-bottom: 12px;
+        background: var(--bg-lowest);
+      }
+      #repTable td {
+        border-bottom: none;
+        padding: 6px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        text-align: right;
+      }
+      #repTable td::before {
+        content: attr(data-label);
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--text-muted);
+        flex-shrink: 0;
+        text-align: left;
+      }
+      #repTable td > div { text-align: right; min-width: 0; overflow-wrap: anywhere; }
+      .note-cell { max-width: 100%; text-align: right; }
+      .status-select { width: 100%; min-width: 0; }
+    }
+    @media (max-width: 680px) {
+      .login-box { margin: 24px auto; }
+      .toolbar-filters { width: 100%; }
+      .toolbar-filters input, .toolbar-filters select, .toolbar-filters button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner" style="max-width:1400px">
+      <a href="/" class="brand" id="adminBrandHome" aria-label="JobCheck Admin home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 32 32" fill="none">
+            <path d="M9.5 11.5V17.5L13.5 21.5L22.5 11" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
         </span>
-      </td>
-      <td><small>${esc(r.note || "—")}</small></td>
-      <td><span class="tag">${esc(r.created)}</span></td>
-      <td>
-        <select onchange="updateReportStatus(${r.id}, this.value)">
-          <option value="pending" ${r.status==='pending'?'selected':''}>⏳ Pending</option>
-          <option value="verified scam" ${r.status==='verified scam'?'selected':''}>🚨 Verified Scam</option>
-          <option value="dismissed" ${r.status==='dismissed'?'selected':''}>✔ Dismissed</option>
-        </select>
-      </td>
-    </tr>
-  `).join("");
-}
+        <span class="brand-wordmark"><span class="brand-job">Job</span><span class="brand-check">Check</span><span style="color:var(--text-muted);font-weight:400;margin-left:6px">/ Admin</span></span>
+      </a>
+      <div class="header-actions">
+        <button id="themeToggle" class="btn-ghost btn-sm" type="button" aria-label="Switch to light theme" aria-pressed="false"></button>
+        <a href="/" class="btn btn-ghost btn-sm">Back to Scanner</a>
+        <button class="btn btn-secondary btn-sm" id="logoutBtn" style="display:none" type="button">Sign Out</button>
+      </div>
+    </div>
+  </header>
 
-window.updateReportStatus = async function(id, newStatus){
-  try{
-    const r = await fetch(`/api/admin/reports/${id}/status`, {
-      method: "POST",
-      headers: getHeaders(),
-      body: JSON.stringify({status: newStatus})
+  <main class="page-shell">
+    <div id="loadingView" class="card" style="max-width:440px;margin:72px auto">
+      <div class="skeleton-stack">
+        <div class="skeleton-bar" style="width:45%"></div>
+        <div class="skeleton-bar" style="width:85%"></div>
+        <div class="skeleton-bar" style="width:65%"></div>
+      </div>
+    </div>
+
+    <section id="loginView" class="card login-box" style="display:none" aria-labelledby="adminLoginHeading">
+      <div class="eyebrow"><span class="eyebrow-dot"></span><span>Administration</span></div>
+      <h1 id="adminLoginHeading" class="page-title" style="font-size:24px;margin:6px 0 8px">Admin sign in</h1>
+      <p class="page-subtitle" style="margin-bottom:20px">Enter administrator credentials to review community fraud reports.</p>
+      <div id="loginErr" class="inline-alert err" role="alert" style="display:none"></div>
+      <div class="field">
+        <label for="admUser">Username</label>
+        <input id="admUser" autocomplete="username" placeholder="Admin username">
+      </div>
+      <div class="field">
+        <label for="admPass">Password</label>
+        <input id="admPass" type="password" autocomplete="current-password" placeholder="Password">
+      </div>
+      <div class="btn-row">
+        <button id="admSubmit" class="btn-primary" style="width:100%" type="button">Sign In</button>
+      </div>
+    </section>
+
+    <div id="adminView" style="display:none">
+      <div class="page-header">
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span>Report Governance</span></div>
+        <h1 class="page-title">Submitted reports</h1>
+        <p class="page-subtitle">Review user-submitted listings, verify fraudulent employers, and manage moderation status.</p>
+      </div>
+
+      <div id="adminNotice" class="inline-alert" role="status" aria-live="polite" style="display:none"></div>
+
+      <div class="bento-kpis">
+        <div class="kpi-card"><span class="kpi-label">Total Reports</span><div class="kpi-val" id="kpiTotal">0</div></div>
+        <div class="kpi-card"><span class="kpi-label">Pending Review</span><div class="kpi-val md" id="kpiPending">0</div></div>
+        <div class="kpi-card"><span class="kpi-label">Verified Fraud</span><div class="kpi-val hi" id="kpiVerified">0</div></div>
+        <div class="kpi-card"><span class="kpi-label">Dismissed</span><div class="kpi-val lo" id="kpiDismissed">0</div></div>
+      </div>
+
+      <section class="card" style="margin-bottom:20px">
+        <div class="card-header">
+          <h2 class="card-title">Reports by Category</h2>
+          <span class="card-meta">Distribution across all submissions</span>
+        </div>
+        <div id="chartBars"></div>
+      </section>
+
+      <section class="card">
+        <div class="toolbar">
+          <h2 class="card-title">Report Queue</h2>
+          <div class="toolbar-filters">
+            <label for="repSearch" class="sr-only">Filter by company or reference</label>
+            <input id="repSearch" type="search" placeholder="Filter company or domain…">
+            <label for="repFilterStatus" class="sr-only">Filter by status</label>
+            <select id="repFilterStatus">
+              <option value="all">All statuses</option>
+              <option value="pending">Pending</option>
+              <option value="verified scam">Verified Fraud</option>
+              <option value="dismissed">Dismissed</option>
+            </select>
+            <button class="btn-secondary btn-sm" id="refreshBtn" type="button">Refresh</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="repTable" style="min-width:720px">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Company &amp; Reference</th>
+                <th>Risk Score</th>
+                <th>Category</th>
+                <th>Details</th>
+                <th>Submitted</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+    const REASON_LABELS = {
+      "asked for money": "Fee / Deposit Request",
+      "fake company": "Unverified / Shell Company",
+      "phishing link": "Phishing / ID Theft",
+      "other": "Other Suspicious Activity"
+    };
+
+    let allReports = [];
+
+    function getHeaders() {
+      const t = localStorage.getItem("jc_token");
+      return { "Content-Type": "application/json", "Authorization": "Bearer " + (t || "") };
+    }
+
+    function showNotice(msg, type = "ok") {
+      const el = $("adminNotice");
+      el.className = "inline-alert " + type;
+      el.textContent = msg;
+      el.style.display = "block";
+      setTimeout(() => { el.style.display = "none"; }, 3500);
+      const box = $("toastContainer");
+      if (box) {
+        const t = document.createElement("div");
+        t.className = "toast";
+        const icon = type === "err"
+          ? '<span class="hi"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>'
+          : '<svg class="check-draw lo" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+        t.innerHTML = `${icon}<span>${esc(msg)}</span>`;
+        box.appendChild(t);
+        setTimeout(() => { t.classList.add("toast-out"); setTimeout(() => t.remove(), 180); }, 2800);
+      }
+    }
+
+    async function checkAdminAuth() {
+      const t = localStorage.getItem("jc_token");
+      if (!t) { showLogin(); return; }
+      try {
+        const r = await fetch("/api/admin/reports", { headers: getHeaders() });
+        if (r.status === 401 || r.status === 403) { showLogin(); return; }
+        const d = await r.json();
+        renderDashboard(d);
+      } catch (e) {
+        showLogin();
+      }
+    }
+
+    function showLogin() {
+      $("loadingView").style.display = "none";
+      $("loginView").style.display = "block";
+      $("adminView").style.display = "none";
+      $("logoutBtn").style.display = "none";
+    }
+
+    async function submitAdminLogin() {
+      const username = $("admUser").value.trim();
+      const password = $("admPass").value.trim();
+      $("loginErr").style.display = "none";
+      if (!username || !password) {
+        $("loginErr").textContent = "Enter both username and password.";
+        $("loginErr").style.display = "block";
+        return;
+      }
+      $("admSubmit").disabled = true;
+      $("admSubmit").textContent = "Signing in…";
+      try {
+        const r = await fetch("/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password })
+        });
+        const d = await r.json();
+        if (!r.ok) throw new Error(d.error || "Sign in failed.");
+        if (d.role !== "admin") throw new Error("Administrator privileges are required.");
+        localStorage.setItem("jc_token", d.access_token);
+        localStorage.setItem("jc_user", d.username);
+        localStorage.setItem("jc_role", d.role);
+        checkAdminAuth();
+      } catch (err) {
+        $("loginErr").textContent = err.message;
+        $("loginErr").style.display = "block";
+      } finally {
+        $("admSubmit").disabled = false;
+        $("admSubmit").textContent = "Sign In";
+      }
+    }
+
+    $("admSubmit").onclick = submitAdminLogin;
+    $("admPass").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") submitAdminLogin();
     });
-    const d = await r.json();
-    if(!r.ok) throw new Error(d.error || "Failed to update status.");
-    checkAdminAuth();
-  }catch(err){
-    alert("Error updating status: " + err.message);
-  }
-};
 
-$("refreshBtn").onclick = checkAdminAuth;
-checkAdminAuth();
-</script>
-</body></html>
+    $("logoutBtn").onclick = () => {
+      localStorage.removeItem("jc_token");
+      localStorage.removeItem("jc_user");
+      localStorage.removeItem("jc_role");
+      showLogin();
+    };
+
+    function renderDashboard(data) {
+      $("loadingView").style.display = "none";
+      $("loginView").style.display = "none";
+      $("adminView").style.display = "block";
+      $("logoutBtn").style.display = "inline-flex";
+
+      const s = data.stats || {};
+      $("kpiTotal").textContent = s.total || 0;
+      $("kpiPending").textContent = s.pending || 0;
+      $("kpiVerified").textContent = s.verified || 0;
+      $("kpiDismissed").textContent = s.dismissed || 0;
+
+      const reasons = data.reasons || {};
+      const reasonKeys = ["asked for money", "fake company", "phishing link", "other"];
+      const chartAnimated = $("chartBars").dataset.animated === "1";
+      $("chartBars").innerHTML = reasonKeys.map((k) => {
+        const cnt = reasons[k] || 0;
+        const pct = s.total ? Math.round((cnt / s.total) * 100) : 0;
+        return `
+          <div class="bar-row">
+            <div class="bar-header">
+              <span>${esc(REASON_LABELS[k] || k)}</span>
+              <span class="num"><b style="color:var(--text-strong)">${cnt}</b> (${pct}%)</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" data-width="${pct}" style="width:${chartAnimated ? pct : 0}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+      if (!chartAnimated) {
+        $("chartBars").dataset.animated = "1";
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            $("chartBars").querySelectorAll(".bar-fill").forEach((b) => { b.style.width = b.getAttribute("data-width") + "%"; });
+          });
+        });
+      }
+
+      allReports = data.reports || [];
+      renderTable();
+    }
+
+    function renderTable() {
+      const q = $("repSearch").value.trim().toLowerCase();
+      const statusFilter = $("repFilterStatus").value;
+      const rows = allReports.filter((r) => {
+        const matchesStatus = statusFilter === "all" || r.status === statusFilter;
+        const matchesQuery = !q ||
+          (r.company || "").toLowerCase().includes(q) ||
+          (r.ref || "").toLowerCase().includes(q) ||
+          (r.note || "").toLowerCase().includes(q);
+        return matchesStatus && matchesQuery;
+      });
+
+      if (!rows.length) {
+        $("tableBody").innerHTML = '<tr><td colspan="7" style="text-align:center;padding:28px;color:var(--text-muted)">No matching reports found.</td></tr>';
+        return;
+      }
+
+      $("tableBody").innerHTML = rows.map((r) => `
+        <tr>
+          <td class="mono num" data-label="ID">#${r.id}</td>
+          <td data-label="Company">
+            <div>
+              <b style="color:var(--text-strong);font-weight:500">${esc(r.company || "(unnamed)")}</b>
+              ${r.ref ? `<span class="mono" style="display:block;font-size:11.5px;color:var(--text-muted);margin-top:2px;overflow-wrap:anywhere">${esc(r.ref)}</span>` : ""}
+            </div>
+          </td>
+          <td class="num" data-label="Risk Score">
+            <span class="badge ${r.score >= 70 ? "badge-hi" : r.score >= 40 ? "badge-md" : "badge-lo"}">${r.score}/100</span>
+          </td>
+          <td data-label="Category">
+            <span class="badge badge-neutral">${esc(REASON_LABELS[r.reason] || r.reason || "Other")}</span>
+          </td>
+          <td data-label="Details"><div class="note-cell" title="${esc(r.note || "")}">${esc(r.note || "—")}</div></td>
+          <td class="num" data-label="Submitted" style="color:var(--text-muted);font-size:12.5px;white-space:nowrap">${esc(r.created)}</td>
+          <td data-label="Status">
+            <select class="status-select" aria-label="Moderation status for report ${r.id}" onchange="updateReportStatus(${r.id}, this.value)">
+              <option value="pending" ${r.status === "pending" ? "selected" : ""}>Pending</option>
+              <option value="verified scam" ${r.status === "verified scam" ? "selected" : ""}>Verified Fraud</option>
+              <option value="dismissed" ${r.status === "dismissed" ? "selected" : ""}>Dismissed</option>
+            </select>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    $("repSearch").addEventListener("input", renderTable);
+    $("repFilterStatus").addEventListener("change", renderTable);
+
+    window.updateReportStatus = async function (id, newStatus) {
+      try {
+        const r = await fetch(`/api/admin/reports/${id}/status`, {
+          method: "POST",
+          headers: getHeaders(),
+          body: JSON.stringify({ status: newStatus })
+        });
+        const d = await r.json();
+        if (!r.ok) throw new Error(d.error || "Failed to update status.");
+        showNotice(`Report #${id} updated to "${newStatus}".`, "ok");
+        checkAdminAuth();
+      } catch (err) {
+        showNotice("Error updating report status: " + err.message, "err");
+      }
+    };
+
+    const ICON_SUN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+    const ICON_MOON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("jc_theme", theme);
+      const meta = $("themeColorMeta");
+      if (meta) meta.setAttribute("content", theme === "light" ? "#f8fafc" : "#0d1320");
+      const btn = $("themeToggle");
+      if (btn) {
+        const isLight = theme === "light";
+        btn.innerHTML = isLight ? `${ICON_MOON}<span>Dark</span>` : `${ICON_SUN}<span>Light</span>`;
+        btn.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
+        btn.setAttribute("aria-pressed", isLight ? "true" : "false");
+      }
+    }
+
+    applyTheme(localStorage.getItem("jc_theme") || "dark");
+    $("themeToggle").onclick = () => {
+      const cur = document.documentElement.getAttribute("data-theme") || "dark";
+      applyTheme(cur === "dark" ? "light" : "dark");
+    };
+
+    $("refreshBtn").onclick = checkAdminAuth;
+    checkAdminAuth();
+  </script>
+</body>
+</html>

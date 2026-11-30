@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_dashboard" name="shell-type"/>
+<title>JobCheck AI — Forensic ML Job Inspection Platform</title>
+<!-- High-craft Typography -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "obsidian": "#03070d",
+            "obsidian-surface": "#070e19",
+            "obsidian-elevated": "#0c1726",
+            "primary": "#34d399",
+            "primary-glow": "rgba(52, 211, 153, 0.45)",
+            "secondary": "#38bdf8",
+            "danger-rose": "#f43f5e",
+            "danger-glow": "rgba(244, 63, 94, 0.35)",
+            "warning-amber": "#fbbf24",
+            "glass-stroke": "rgba(255, 255, 255, 0.08)",
+            "glass-specular": "rgba(255, 255, 255, 0.14)",
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          borderRadius: {
+            '2xl': '1rem',
+            '3xl': '1.5rem',
+            '4xl': '2rem',
+          },
+          boxShadow: {
+            'glass': '0 20px 40px -15px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12)',
+            'glass-subtle': '0 10px 30px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08)',
+            'glow-danger': '0 0 45px -8px rgba(244, 63, 94, 0.45)',
+            'glow-primary': '0 0 35px -5px rgba(52, 211, 153, 0.4)',
+            'button-shine': '0 0 25px rgba(52, 211, 153, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.4)',
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #03070d;
+        color: #e2e8f0;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      ::-webkit-scrollbar { display: none; }
+    }
+
+    /* Ambient Spotlight Backgrounds */
+    .bg-mesh-dark {
+      background: 
+        radial-gradient(ellipse 65% 50% at 75% 0%, rgba(244, 63, 94, 0.10) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 45% at 20% 10%, rgba(56, 189, 248, 0.08) 0%, transparent 65%),
+        radial-gradient(ellipse 80% 60% at 50% 90%, rgba(52, 211, 153, 0.05) 0%, transparent 70%),
+        #03070d;
+    }
+
+    /* Pro-Grade Apple Glassmorphism */
+    .glass-panel {
+      background: linear-gradient(135deg, rgba(14, 23, 38, 0.72) 0%, rgba(8, 15, 26, 0.82) 100%);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+    }
+
+    .glass-subcard {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.015) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(16px);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glass-subcard:hover {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.03) 100%);
+      border-color: rgba(255, 255, 255, 0.12);
+      transform: translateY(-1px);
+    }
+
+    /* Interactive Lexical Highlights (Apple Notes / Xcode style) */
+    .mark-fee {
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.2) 0%, rgba(244, 63, 94, 0.1) 100%);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      color: #fda4af;
+      padding: 2px 7px;
+      border-radius: 6px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      display: inline-block;
+      cursor: pointer;
+    }
+    .mark-fee:hover {
+      background: rgba(244, 63, 94, 0.35);
+      border-color: rgba(244, 63, 94, 0.65);
+      box-shadow: 0 0 14px rgba(244, 63, 94, 0.4);
+      transform: scale(1.02);
+    }
+
+    .mark-channel {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.18) 0%, rgba(251, 191, 36, 0.08) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+      padding: 2px 7px;
+      border-radius: 6px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      display: inline-block;
+      cursor: pointer;
+    }
+    .mark-channel:hover {
+      background: rgba(251, 191, 36, 0.32);
+      border-color: rgba(251, 191, 36, 0.65);
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.35);
+      transform: scale(1.02);
+    }
+
+    .mark-anomaly {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16) 0%, rgba(56, 189, 248, 0.06) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #bae6fd;
+      padding: 2px 7px;
+      border-radius: 6px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      display: inline-block;
+      cursor: pointer;
+    }
+    .mark-anomaly:hover {
+      background: rgba(56, 189, 248, 0.3);
+      border-color: rgba(56, 189, 248, 0.6);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+      transform: scale(1.02);
+    }
+
+    /* Button Shimmer Effect */
+    .apple-shine-btn {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .apple-shine-btn::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 40%;
+      height: 200%;
+      background: linear-gradient(
+        60deg, 
+        rgba(255, 255, 255, 0) 20%, 
+        rgba(255, 255, 255, 0.25) 50%, 
+        rgba(255, 255, 255, 0) 80%
+      );
+      transform: rotate(25deg);
+      transition: all 0.75s ease;
+    }
+    .apple-shine-btn:hover::after {
+      left: 140%;
+    }
+    .apple-shine-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px -6px rgba(52, 211, 153, 0.45);
+    }
+
+    /* Conic Gauge SVG animation */
+    .gauge-circle {
+      stroke-dasharray: 440;
+      stroke-dashoffset: 52; /* 88% filled out of 440 */
+      transition: stroke-dashoffset 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="bg-mesh-dark text-slate-200 min-h-screen selection:bg-primary/20 selection:text-primary">
+<!-- Fixed Pro Navigation Sidebar -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-obsidian/75 backdrop-blur-2xl border-r border-white/[0.07] z-50 flex flex-col justify-between py-6 px-4">
+<div class="flex flex-col gap-6">
+<!-- Brand Pro Header -->
+<div class="flex items-center gap-3 px-2 pt-1">
+<div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-500/20 via-teal-500/30 to-emerald-400 p-[1px] shadow-glow-primary">
+<div class="w-full h-full bg-obsidian-surface rounded-[15px] flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[22px]">security</span>
+</div>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-bold tracking-tight text-white text-base leading-none">JobCheck</span>
+<span class="text-[9px] font-mono font-bold bg-white/10 text-emerald-300 px-1.5 py-0.5 rounded-full uppercase tracking-wider">PRO</span>
+</div>
+<span class="text-[11px] font-mono text-slate-400 tracking-wider">Neural Shield v3.1</span>
+</div>
+</div>
+<!-- Engine Live Micro-Status Widget -->
+<div class="glass-subcard p-3 rounded-2xl flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+</span>
+<div class="flex flex-col">
+<span class="text-[11px] font-medium text-white leading-tight">Forensic Core</span>
+<span class="text-[9px] font-mono text-slate-400">TF-IDF • AST Rules</span>
+</div>
+</div>
+<span class="font-mono text-[10px] text-cyan-300 bg-cyan-950/60 border border-cyan-500/20 px-2 py-0.5 rounded-full font-semibold">Active</span>
+</div>
+<!-- Primary Sidebar Navigation Menu -->
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-white/[0.04] transition-all font-medium text-sm group" href="#">
+<span class="material-symbols-outlined text-[20px] text-slate-400 group-hover:text-cyan-400 transition-colors">grid_view</span>
+<span>Overview</span>
+</a>
+<a aria-current="page" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-emerald-500/15 via-emerald-500/10 to-transparent text-emerald-400 border border-emerald-500/25 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-emerald-400">radar</span>
+<span>Job Scanner</span>
+</div>
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-white/[0.04] transition-all font-medium text-sm group" href="#">
+<span class="material-symbols-outlined text-[20px] text-slate-400 group-hover:text-cyan-400 transition-colors">verified_user</span>
+<span>Recruiter &amp; Company</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-white/[0.04] transition-all font-medium text-sm group" href="#">
+<span class="material-symbols-outlined text-[20px] text-slate-400 group-hover:text-cyan-400 transition-colors">fingerprint</span>
+<span>Offer Forensics</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-white/[0.04] transition-all font-medium text-sm group" href="#">
+<span class="material-symbols-outlined text-[20px] text-slate-400 group-hover:text-rose-400 transition-colors">warning</span>
+<span>Scam Registry</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-white/[0.04] transition-all font-medium text-sm group" href="#">
+<span class="material-symbols-outlined text-[20px] text-slate-400 group-hover:text-cyan-400 transition-colors">terminal</span>
+<span>Security API</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer Telemetry -->
+<div class="flex flex-col gap-3">
+<div class="glass-subcard p-3.5 rounded-2xl flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Threat Ingestion</span>
+<span class="text-[10px] font-mono text-emerald-400 font-semibold">&lt; 0.04% FP</span>
+</div>
+<div class="w-full bg-white/5 h-1.5 rounded-full overflow-hidden p-[1px]">
+<div class="bg-gradient-to-r from-emerald-400 to-cyan-400 h-full w-[84%] rounded-full shadow-[0_0_8px_rgba(52,211,153,0.5)]"></div>
+</div>
+<div class="flex justify-between items-center text-[10px] font-mono text-slate-500 pt-0.5">
+<span>ML CLASSIFIER</span>
+<span class="text-slate-300">99.96% SLA</span>
+</div>
+</div>
+<!-- User profile token -->
+<div class="flex items-center justify-between px-2 pt-1 border-t border-white/[0.06]">
+<div class="flex items-center gap-2.5">
+<img alt="Sarah Lin" class="w-7 h-7 rounded-full object-cover ring-1 ring-white/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpcCXJPgHOOJlkqXgGHHB3peEyQWUUwRHOrxpGtikUTAerDvig-fk8G4FLn6T_bAWp2FvSwP9IBTilfcaxtUf4-OmqwyyrcNEgPe8NTLNziasPnSXincXO5t7i7onVlNBKb0oyRosi9UGGDcu2x708JO3yZ6qh_QP7hDy3OuPj_qUk2WYqeHhdsIk_D0lp21rlMHUDCH2zj4LeRr7VSyr7ZCu6BLTelE-_7q_XhZKq"/>
+<div class="flex flex-col">
+<span class="text-xs font-semibold text-white leading-tight">Sarah Lin</span>
+<span class="text-[10px] font-mono text-slate-400">SOC Investigator</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[16px] text-slate-400 hover:text-white cursor-pointer transition-colors">expand_more</span>
+</div>
+</div>
+</aside>
+<!-- Main Canvas Offset -->
+<div class="pl-64 flex flex-col min-h-screen">
+<!-- Top Frosted Header Bar -->
+<header class="fixed top-0 left-64 right-0 h-16 bg-obsidian/75 backdrop-blur-2xl border-b border-white/[0.07] z-40 px-8 flex items-center justify-between gap-6">
+<div class="flex items-center gap-4 flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">search</span>
+<input class="w-full h-9 pl-10 pr-20 bg-white/[0.04] border border-white/[0.08] focus:border-cyan-400/50 text-white placeholder:text-slate-500 text-xs rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500/20 transition-all font-mono" placeholder="Inspect payload: URL, recruiter email, or corporate handle..." type="text"/>
+<div class="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1 opacity-70">
+<kbd class="text-[9px] font-mono bg-white/10 text-slate-300 px-1.5 py-0.5 rounded border border-white/10">⌘</kbd>
+<kbd class="text-[9px] font-mono bg-white/10 text-slate-300 px-1.5 py-0.5 rounded border border-white/10">K</kbd>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.07]">
+<span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+<span class="text-[11px] font-mono text-slate-300">Heuristics: <strong class="text-white font-semibold">18,420 Feats</strong></span>
+<span class="text-white/20">|</span>
+<span class="text-[11px] font-mono text-cyan-300">Latency: 142ms</span>
+</div>
+<button class="relative p-2 rounded-xl bg-white/[0.04] border border-white/[0.08] text-slate-300 hover:text-white hover:bg-white/[0.08] transition-all">
+<span class="material-symbols-outlined text-[19px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500 shadow-[0_0_6px_#f43f5e]"></span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] rounded-xl text-xs font-medium text-slate-300 hover:text-white transition-all">
+<span class="material-symbols-outlined text-[16px] text-cyan-400">ios_share</span>
+<span>Export Dossier</span>
+</button>
+</div>
+</header>
+<!-- Main Workspace Container -->
+<main class="w-full pt-20 px-8 pb-12 max-w-[1680px] mx-auto flex flex-col gap-6">
+<!-- Breadcrumb & Analysis Banner -->
+<div class="flex flex-wrap items-center justify-between gap-4 py-1">
+<div class="flex items-center gap-3">
+<div class="p-2 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400">
+<span class="material-symbols-outlined text-[20px]">manage_search</span>
+</div>
+<div>
+<div class="flex items-center gap-2.5">
+<h1 class="text-lg font-bold tracking-tight text-white">Forensic Job Inspector</h1>
+<span class="font-mono text-[10px] bg-rose-500/15 border border-rose-500/30 text-rose-300 font-semibold px-2 py-0.5 rounded-full uppercase tracking-wider">
+                Threat Detected • High Severity
+              </span>
+</div>
+<p class="text-xs text-slate-400">Scikit-Learn NLP feature classification coupled with deterministic AST rule verification.</p>
+</div>
+</div>
+<div class="flex items-center gap-2.5 font-mono text-xs">
+<span class="px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.07] text-slate-400">
+            Session: <span class="text-slate-200">#JC-9841-B</span>
+</span>
+<span class="px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.07] text-slate-400">
+            Engine: <span class="text-emerald-400">v2.4-PRO</span>
+</span>
+</div>
+</div>
+<!-- Main Two-Column Master-Detail Grid -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+<!-- LEFT COLUMN: Payload Ingestion & Configuration (5 cols) -->
+<div class="xl:col-span-5 flex flex-col gap-6">
+<!-- Ingestion Card -->
+<div class="glass-panel rounded-3xl p-6 flex flex-col gap-5">
+<div class="flex items-center justify-between border-b border-white/[0.06] pb-4">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-cyan-400 text-[20px]">input</span>
+<span class="text-sm font-bold text-white tracking-tight">Inspection Input Matrix</span>
+</div>
+<div class="flex items-center gap-1.5 text-[11px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+<span>Ready for Payload</span>
+</div>
+</div>
+<!-- Meta Parameters Fields -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+<div class="flex flex-col gap-1.5">
+<label class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">Job Title Designation</label>
+<input class="w-full h-10 px-3.5 bg-obsidian-surface/80 border border-white/[0.08] focus:border-cyan-400/50 text-white placeholder:text-slate-500 text-xs rounded-xl focus:outline-none focus:ring-1 focus:ring-cyan-500/30 transition-all font-sans" id="input-job-title" type="text" value="Remote Junior Data Entry &amp; QA Specialist"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">Claimed Legal Entity</label>
+<input class="w-full h-10 px-3.5 bg-obsidian-surface/80 border border-white/[0.08] focus:border-cyan-400/50 text-white placeholder:text-slate-500 text-xs rounded-xl focus:outline-none focus:ring-1 focus:ring-cyan-500/30 transition-all font-sans" id="input-company-name" type="text" value="Global Talent Horizons Ltd"/>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+<div class="sm:col-span-2 flex flex-col gap-1.5">
+<label class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">Origin URL / Ingestion Endpoint</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-[16px]">link</span>
+<input class="w-full h-10 pl-9 pr-3.5 bg-obsidian-surface/80 border border-white/[0.08] focus:border-cyan-400/50 text-slate-300 text-xs rounded-xl focus:outline-none focus:ring-1 focus:ring-cyan-500/30 transition-all font-mono" id="input-job-url" type="text" value="https://t.me/GlobalTalentHR/recruitment_9201"/>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">Origin Channel</label>
+<div class="relative">
+<select class="w-full h-10 px-3 appearance-none bg-obsidian-surface/80 border border-white/[0.08] focus:border-cyan-400/50 text-white text-xs rounded-xl focus:outline-none focus:ring-1 focus:ring-cyan-500/30 font-sans cursor-pointer" id="select-channel">
+<option selected="" value="telegram">Telegram (Direct)</option>
+<option value="whatsapp">WhatsApp Business</option>
+<option value="linkedin">LinkedIn Unverified</option>
+<option value="indeed">Indeed Quick Apply</option>
+<option value="email">Unsolicited Cold Mail</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 text-[18px] pointer-events-none">unfold_more</span>
+</div>
+</div>
+</div>
+<!-- Job Description Textarea Payload -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<label class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">Raw Payload Text</label>
+<span class="font-mono text-[10px] text-slate-400 bg-white/[0.04] px-2 py-0.5 rounded-md border border-white/[0.06]" id="char-count">324 Chars / 48 Words</span>
+</div>
+<textarea class="w-full p-4 bg-obsidian-surface/80 border border-white/[0.08] focus:border-cyan-400/50 text-slate-200 text-xs leading-relaxed rounded-2xl focus:outline-none focus:ring-2 focus:ring-cyan-500/20 transition-all resize-y font-sans min-h-[140px]" id="textarea-job-body" rows="6">We are urgently looking for 10 remote interns. $45/hour guaranteed salary for college students. No experience needed. Immediate hiring within 24 hours. Selected candidates must deposit a refundable registration fee of $150 for equipment insurance and training kit via crypto or gift card. Contact hiring manager via Telegram @GlobalTalentHR.</textarea>
+</div>
+<!-- Pre-configured Forensic Test Harness Samples -->
+<div class="flex flex-wrap items-center justify-between gap-2.5 pt-1">
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 font-medium text-xs transition-all flex items-center gap-1.5 shadow-sm active:scale-95" id="btn-sample-scam" type="button">
+<span class="material-symbols-outlined text-[15px] text-rose-400">bug_report</span>
+<span>Phishing Scam Sample</span>
+</button>
+<button class="px-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-slate-300 hover:text-white font-medium text-xs transition-all flex items-center gap-1.5 active:scale-95" id="btn-sample-verified" type="button">
+<span class="material-symbols-outlined text-[15px] text-emerald-400">verified</span>
+<span>Authentic Sample</span>
+</button>
+</div>
+<button class="text-xs text-slate-500 hover:text-slate-300 font-mono transition-colors" id="btn-clear-text" type="button">
+                Clear
+              </button>
+</div>
+<!-- Execution Pro CTA Button -->
+<button class="apple-shine-btn w-full mt-2 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-400 via-teal-400 to-emerald-400 text-obsidian font-bold text-sm tracking-wide shadow-button-shine flex items-center justify-center gap-2.5" id="btn-analyze" type="button">
+<span class="material-symbols-outlined text-[20px]" id="scan-icon">radar</span>
+<span id="scan-label">Run ML Forensics &amp; Rule Engine</span>
+</button>
+</div>
+<!-- Micro Ingestion Telemetry Stream -->
+<div class="glass-panel rounded-3xl p-5 flex flex-col gap-3">
+<div class="flex items-center justify-between text-xs">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+<span class="font-mono text-[11px] uppercase tracking-wider text-slate-300">Parser Micro-Diagnostics</span>
+</div>
+<span class="font-mono text-[10px] text-slate-500">PIPELINE #01-A</span>
+</div>
+<div class="grid grid-cols-3 gap-2.5 pt-1">
+<div class="glass-subcard p-2.5 rounded-xl flex flex-col gap-1">
+<span class="text-[10px] font-mono text-slate-400">N-Gram Slices</span>
+<span class="text-xs font-mono font-bold text-emerald-400">1-3 Parsed</span>
+</div>
+<div class="glass-subcard p-2.5 rounded-xl flex flex-col gap-1">
+<span class="text-[10px] font-mono text-slate-400">Linguistic Entropy</span>
+<span class="text-xs font-mono font-bold text-cyan-300">4.82 b/B</span>
+</div>
+<div class="glass-subcard p-2.5 rounded-xl flex flex-col gap-1">
+<span class="text-[10px] font-mono text-slate-400">Domain Match</span>
+<span class="text-xs font-mono font-bold text-rose-400">Failed (0)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: High-Craft Forensic Inspection Engine (7 cols) -->
+<div class="xl:col-span-7 flex flex-col gap-6">
+<!-- Master Threat Gauge Glass Card -->
+<div class="glass-panel rounded-3xl p-6 relative overflow-hidden flex flex-col gap-6 border border-white/[0.09]">
+<!-- Atmospheric backlights -->
+<div class="absolute -right-12 -top-12 w-64 h-64 bg-rose-500/15 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -left-12 -bottom-12 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 z-10">
+<!-- Pro Radial / Conic Gauge Dial Component -->
+<div class="flex items-center gap-5">
+<div class="relative w-28 h-28 flex items-center justify-center shrink-0">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 160 160">
+<!-- Gauge Track -->
+<circle cx="80" cy="80" fill="transparent" r="70" stroke="rgba(255,255,255,0.06)" stroke-width="12"></circle>
+<!-- Gauge Filled Arc (88%) -->
+<circle class="gauge-circle" cx="80" cy="80" fill="transparent" r="70" stroke="url(#roseGradient)" stroke-linecap="round" stroke-width="12"></circle>
+<defs>
+<lineargradient id="roseGradient" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#fbbf24"></stop>
+<stop offset="50%" stop-color="#f43f5e"></stop>
+<stop offset="100%" stop-color="#e11d48"></stop>
+</lineargradient>
+</defs>
+</svg>
+<!-- Dial Center Readout -->
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="text-3xl font-extrabold text-white tracking-tight leading-none">88<span class="text-rose-400 text-lg">%</span></span>
+<span class="text-[9px] font-mono uppercase text-slate-400 tracking-wider mt-0.5">Scam Risk</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+<span class="text-xs font-mono uppercase font-bold text-rose-400 tracking-wider">Critical Threat Level</span>
+</div>
+<h2 class="text-2xl font-extrabold tracking-tight text-white leading-tight">Fraud Exploit Confirmed</h2>
+<p class="text-xs text-slate-400 leading-normal max-w-sm">
+                    Dual engine synthesis flags advance-fee extortion coupled with out-of-band communication redirection.
+                  </p>
+</div>
+</div>
+<!-- Classification Tag Token -->
+<div class="glass-subcard p-4 rounded-2xl flex flex-col gap-1 border-rose-500/30 bg-rose-500/10 shadow-glow-danger shrink-0">
+<div class="flex items-center gap-1.5 text-rose-300">
+<span class="material-symbols-outlined text-[18px]">crisis_alert</span>
+<span class="text-[10px] font-mono font-bold uppercase tracking-wider">Classifier Tag</span>
+</div>
+<span class="text-xs font-bold text-white tracking-wide">Advance Fee &amp; Phishing</span>
+<span class="text-[10px] font-mono text-rose-200/80">Vector: Fake Equipment Deposit</span>
+</div>
+</div>
+<!-- Segmented Risk Micro-Ladder -->
+<div class="flex flex-col gap-2 z-10 pt-2 border-t border-white/[0.06]">
+<div class="flex justify-between items-center text-[10px] font-mono text-slate-400">
+<span class="text-emerald-400">AUTHENTIC BASELINE (0%)</span>
+<span class="text-amber-400">ANOMALY ELEVATION (50%)</span>
+<span class="text-rose-400 font-bold">FRAUD CONFIRMED (100%)</span>
+</div>
+<div class="grid grid-cols-20 gap-1.5 h-2 w-full">
+<!-- 20 Sleek Apple Glass Tiles -->
+<div class="rounded-full bg-emerald-500/70 h-full"></div>
+<div class="rounded-full bg-emerald-500/70 h-full"></div>
+<div class="rounded-full bg-emerald-500/70 h-full"></div>
+<div class="rounded-full bg-emerald-500/70 h-full"></div>
+<div class="rounded-full bg-cyan-500/70 h-full"></div>
+<div class="rounded-full bg-cyan-500/70 h-full"></div>
+<div class="rounded-full bg-cyan-500/70 h-full"></div>
+<div class="rounded-full bg-cyan-500/70 h-full"></div>
+<div class="rounded-full bg-amber-400/80 h-full"></div>
+<div class="rounded-full bg-amber-400/80 h-full"></div>
+<div class="rounded-full bg-amber-400/80 h-full"></div>
+<div class="rounded-full bg-rose-500/80 h-full"></div>
+<div class="rounded-full bg-rose-500/80 h-full"></div>
+<div class="rounded-full bg-rose-500 h-full shadow-[0_0_8px_#f43f5e]"></div>
+<div class="rounded-full bg-rose-500 h-full shadow-[0_0_8px_#f43f5e]"></div>
+<div class="rounded-full bg-rose-500 h-full shadow-[0_0_8px_#f43f5e]"></div>
+<div class="rounded-full bg-rose-500 h-full shadow-[0_0_8px_#f43f5e]"></div>
+<div class="rounded-full bg-rose-500 h-full shadow-[0_0_8px_#f43f5e]"></div>
+<div class="rounded-full bg-white/10 h-full"></div>
+<div class="rounded-full bg-white/10 h-full"></div>
+</div>
+</div>
+</div>
+<!-- High-End Apple Notes / Xcode Style Lexical Inspector Markup -->
+<div class="glass-panel rounded-3xl p-6 flex flex-col gap-4">
+<div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] pb-3.5">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-cyan-400 text-[20px]">spellcheck</span>
+<span class="text-sm font-bold text-white tracking-tight">Interactive Lexical Forensics</span>
+</div>
+<!-- Telemetry legend pills -->
+<div class="flex items-center gap-2 font-mono text-[10px]">
+<span class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-300">
+<span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> Advance Fee Flag
+                </span>
+<span class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Channel Exfil
+                </span>
+<span class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300">
+<span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> Anomaly Band
+                </span>
+</div>
+</div>
+<!-- Annotated Document Box -->
+<div class="glass-subcard p-5 rounded-2xl text-[13px] leading-relaxed text-slate-200 font-sans shadow-inner tracking-normal select-text" id="annotated-text-box">
+              We are <mark class="mark-anomaly" title="Rule #118: Psychological Pressure / Urgency Trigger">urgently looking</mark> for 10 remote interns. 
+              <mark class="mark-anomaly" title="Rule #305: Wage Outlier (&gt;210% over intern median)">$45/hour guaranteed salary</mark> for college students. 
+              <mark class="mark-anomaly" title="NLP Token: No Experience High Comp Bias">No experience needed</mark>. 
+              <mark class="mark-anomaly" title="Rule #118: Immediate unverified turnaround timeframe">Immediate hiring within 24 hours</mark>. 
+              Selected candidates must <mark class="mark-fee" title="Rule #104: Critical Extortion / Equipment fee via untraceable crypto">deposit a refundable registration fee of $150 for equipment insurance and training kit via crypto or gift card</mark>. 
+              Contact hiring manager via <mark class="mark-channel" title="Rule #211: Telegram/WhatsApp Redirection bypassing applicant tracking">Telegram @GlobalTalentHR</mark>.
+            </div>
+<div class="flex items-center justify-between text-[11px] font-mono text-slate-400 pt-0.5">
+<span>Interactive Xcode AST view: hover token to inspect rule violation weight.</span>
+<span class="text-cyan-400">6 Discriminative Spans Identified</span>
+</div>
+</div>
+<!-- Dual Forensic Engines Accordion/Tile Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+<!-- Engine 1: Machine Learning Model Card -->
+<div class="glass-panel rounded-3xl p-5 flex flex-col gap-4">
+<div class="flex items-center justify-between border-b border-white/[0.06] pb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-cyan-400 text-[19px]">smart_toy</span>
+<span class="text-xs font-bold text-white tracking-tight">ML Probabilistic Engine</span>
+</div>
+<span class="text-[10px] font-mono bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 px-2 py-0.5 rounded-full font-semibold">TF-IDF Vectorizer</span>
+</div>
+<!-- Metrics Mini Grid -->
+<div class="flex flex-col gap-2">
+<div class="glass-subcard p-2.5 rounded-xl flex items-center justify-between">
+<span class="text-xs text-slate-400">Model Architecture</span>
+<span class="text-xs font-mono text-white font-medium">Logistic Regression</span>
+</div>
+<div class="glass-subcard p-2.5 rounded-xl flex items-center justify-between">
+<span class="text-xs text-slate-400">Fraud Posterior Index</span>
+<div class="flex items-center gap-1.5">
+<span class="text-xs font-mono font-bold text-rose-400">0.912</span>
+<span class="text-[10px] font-mono text-slate-500">(&gt;0.45 θ)</span>
+</div>
+</div>
+<div class="glass-subcard p-2.5 rounded-xl flex items-center justify-between">
+<span class="text-xs text-slate-400">Confidence Metric</span>
+<span class="text-xs font-mono font-bold text-emerald-400">94.7% High</span>
+</div>
+</div>
+<!-- Top Discriminative Features Pill Matrix -->
+<div class="flex flex-col gap-2 pt-1">
+<span class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Top Discriminative Weights</span>
+<div class="flex flex-wrap gap-1.5">
+<div class="glass-subcard px-2.5 py-1 rounded-lg flex items-center gap-1.5 text-rose-300 text-[11px] font-mono">
+<span>refundable fee</span>
+<span class="text-[10px] text-rose-400 font-bold bg-rose-500/20 px-1 rounded">+4.28</span>
+</div>
+<div class="glass-subcard px-2.5 py-1 rounded-lg flex items-center gap-1.5 text-rose-300 text-[11px] font-mono">
+<span>telegram @</span>
+<span class="text-[10px] text-rose-400 font-bold bg-rose-500/20 px-1 rounded">+3.85</span>
+</div>
+<div class="glass-subcard px-2.5 py-1 rounded-lg flex items-center gap-1.5 text-amber-300 text-[11px] font-mono">
+<span>$45/hour</span>
+<span class="text-[10px] text-amber-400 font-bold bg-amber-500/20 px-1 rounded">+2.94</span>
+</div>
+<div class="glass-subcard px-2.5 py-1 rounded-lg flex items-center gap-1.5 text-cyan-300 text-[11px] font-mono">
+<span>urgent hiring</span>
+<span class="text-[10px] text-cyan-400 font-bold bg-cyan-500/20 px-1 rounded">+2.61</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Engine 2: Deterministic Rule Matrix Card -->
+<div class="glass-panel rounded-3xl p-5 flex flex-col gap-4">
+<div class="flex items-center justify-between border-b border-white/[0.06] pb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-amber-400 text-[19px]">rule</span>
+<span class="text-xs font-bold text-white tracking-tight">Deterministic Rule Matrix</span>
+</div>
+<span class="text-[10px] font-mono bg-rose-500/10 border border-rose-500/25 text-rose-400 px-2 py-0.5 rounded-full font-bold">4 Violations</span>
+</div>
+<!-- Rule Violations Glass Accordion Items -->
+<div class="flex flex-col gap-2">
+<div class="glass-subcard p-2.5 rounded-xl flex items-start gap-2.5 border-l-2 border-l-rose-500">
+<span class="material-symbols-outlined text-rose-400 text-[17px] shrink-0 mt-0.5">error</span>
+<div class="flex flex-col">
+<span class="text-[10px] font-mono font-bold text-rose-400">RULE #104 : CRITICAL BREACH</span>
+<span class="text-[11px] text-slate-200">Upfront Registration / Insurance Fee Request ($150)</span>
+</div>
+</div>
+<div class="glass-subcard p-2.5 rounded-xl flex items-start gap-2.5 border-l-2 border-l-amber-500">
+<span class="material-symbols-outlined text-amber-400 text-[17px] shrink-0 mt-0.5">warning</span>
+<div class="flex flex-col">
+<span class="text-[10px] font-mono font-bold text-amber-400">RULE #211 : CHANNEL EXFIL</span>
+<span class="text-[11px] text-slate-200">Telegram Redirection bypassing verified portal</span>
+</div>
+</div>
+<div class="glass-subcard p-2.5 rounded-xl flex items-start gap-2.5 border-l-2 border-l-cyan-500">
+<span class="material-symbols-outlined text-cyan-400 text-[17px] shrink-0 mt-0.5">trending_up</span>
+<div class="flex flex-col">
+<span class="text-[10px] font-mono font-bold text-cyan-400">RULE #305 : SALARY OUTLIER</span>
+<span class="text-[11px] text-slate-200">Wage ($45/hr) exceeds entry benchmark by &gt;210%</span>
+</div>
+</div>
+<div class="glass-subcard p-2.5 rounded-xl flex items-start gap-2.5 border-l-2 border-l-indigo-400">
+<span class="material-symbols-outlined text-indigo-400 text-[17px] shrink-0 mt-0.5">timelapse</span>
+<div class="flex flex-col">
+<span class="text-[10px] font-mono font-bold text-indigo-300">RULE #118 : URGENCY COERCION</span>
+<span class="text-[11px] text-slate-200">24-Hour turnaround high-pressure tactic</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Apple Health / Wallet Style Safeguards Section -->
+<div class="glass-panel rounded-3xl p-6 flex flex-col gap-4 border border-emerald-500/20">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+<span class="material-symbols-outlined text-[19px]">verified_user</span>
+</div>
+<div>
+<h3 class="text-sm font-bold text-white tracking-tight">Prescribed Candidate Safeguards</h3>
+<p class="text-[11px] text-slate-400">Actionable protocol to neutralize advance-fee fraud and identity exploitation.</p>
+</div>
+</div>
+<span class="text-[10px] font-mono uppercase bg-white/5 border border-white/10 px-2.5 py-1 rounded-full text-slate-300">SOC Protocol Active</span>
+</div>
+<!-- Apple Wallet/Health Action Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 pt-1">
+<div class="glass-subcard p-4 rounded-2xl flex flex-col justify-between gap-3 border-rose-500/20 hover:border-rose-500/40">
+<div class="flex items-start gap-3">
+<div class="w-9 h-9 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 shrink-0">
+<span class="material-symbols-outlined text-[20px]">money_off</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-white leading-tight">Halt All Transfers</span>
+<span class="text-[11px] text-slate-400 mt-1">Refuse any equipment, training or insurance fee deposit.</span>
+</div>
+</div>
+<button class="w-full py-1.5 px-3 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 text-[11px] font-medium border border-rose-500/25 transition-all text-center">
+                  Copy Advisory Notice
+                </button>
+</div>
+<div class="glass-subcard p-4 rounded-2xl flex flex-col justify-between gap-3 border-amber-500/20 hover:border-amber-500/40">
+<div class="flex items-start gap-3">
+<div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
+<span class="material-symbols-outlined text-[20px]">campaign</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-white leading-tight">Escalate Telegram ID</span>
+<span class="text-[11px] text-slate-400 mt-1">Submit @GlobalTalentHR handle to abuse registries.</span>
+</div>
+</div>
+<button class="w-full py-1.5 px-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 text-[11px] font-medium border border-amber-500/25 transition-all text-center">
+                  Broadcast Threat Flag
+                </button>
+</div>
+<div class="glass-subcard p-4 rounded-2xl flex flex-col justify-between gap-3 border-cyan-500/20 hover:border-cyan-500/40">
+<div class="flex items-start gap-3">
+<div class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0">
+<span class="material-symbols-outlined text-[20px]">shield</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-white leading-tight">Withhold PII &amp; SSN</span>
+<span class="text-[11px] text-slate-400 mt-1">Lock down banking routing and government ID documents.</span>
+</div>
+</div>
+<button class="w-full py-1.5 px-3 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 text-[11px] font-medium border border-cyan-500/25 transition-all text-center">
+                  Identity Lock Checklist
+                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Interactive Logic Script -->
+<script>
+    (function initJobCheckInspector() {
+      const jobTextarea = document.getElementById('textarea-job-body');
+      const charCounter = document.getElementById('char-count');
+      const btnScam = document.getElementById('btn-sample-scam');
+      const btnVerified = document.getElementById('btn-sample-verified');
+      const btnClear = document.getElementById('btn-clear-text');
+      const btnAnalyze = document.getElementById('btn-analyze');
+      const scanIcon = document.getElementById('scan-icon');
+      const scanLabel = document.getElementById('scan-label');
+      const inputTitle = document.getElementById('input-job-title');
+      const inputCompany = document.getElementById('input-company-name');
+      const inputUrl = document.getElementById('input-job-url');
+      const selectChannel = document.getElementById('select-channel');
+      const annotatedBox = document.getElementById('annotated-text-box');
+
+      const scamPayload = {
+        title: "Remote Junior Data Entry & QA Specialist",
+        company: "Global Talent Horizons Ltd",
+        url: "https://t.me/GlobalTalentHR/recruitment_9201",
+        channel: "telegram",
+        text: "We are urgently looking for 10 remote interns. $45/hour guaranteed salary for college students. No experience needed. Immediate hiring within 24 hours. Selected candidates must deposit a refundable registration fee of $150 for equipment insurance and training kit via crypto or gift card. Contact hiring manager via Telegram @GlobalTalentHR.",
+        annotated: `We are <mark class="mark-anomaly" title="Rule #118: Psychological Pressure">urgently looking</mark> for 10 remote interns. <mark class="mark-anomaly" title="Rule #305: Wage Outlier">$45/hour guaranteed salary</mark> for college students. <mark class="mark-anomaly" title="NLP Feature: High Pay Low Experience">No experience needed</mark>. <mark class="mark-anomaly">Immediate hiring within 24 hours</mark>. Selected candidates must <mark class="mark-fee" title="Rule #104: Upfront extortion via untraceable crypto">deposit a refundable registration fee of $150 for equipment insurance and training kit via crypto or gift card</mark>. Contact hiring manager via <mark class="mark-channel" title="Rule #211: Telegram Redirection">Telegram @GlobalTalentHR</mark>.`
+      };
+
+      const verifiedPayload = {
+        title: "Junior Frontend Engineer (React/TypeScript)",
+        company: "Stripe International Payments",
+        url: "https://stripe.com/jobs/listing/jr-frontend-eng-882",
+        channel: "linkedin",
+        text: "Stripe is seeking an entry-level Frontend Engineer to join our Developer Experience team. Requirements: Solid foundation in JavaScript, HTML/CSS, and modern framework principles. Candidates will undergo a code pair session and system review. Standard compensation includes full healthcare, equity package, and competitive base salary. Apply only via Stripe Careers portal.",
+        annotated: `Stripe is seeking an entry-level Frontend Engineer to join our Developer Experience team. Requirements: Solid foundation in JavaScript, HTML/CSS, and modern framework principles. <mark class="mark-anomaly" style="color: #6ee7b7; border-color: rgba(52,211,153,0.3); background: rgba(52,211,153,0.1);">Candidates will undergo a code pair session</mark> and system review. Standard compensation includes full healthcare, equity package, and competitive base salary. <mark class="mark-anomaly" style="color: #6ee7b7; border-color: rgba(52,211,153,0.3); background: rgba(52,211,153,0.1);">Apply only via Stripe Careers portal</mark>.`
+      };
+
+      function updateMetrics() {
+        const val = (jobTextarea && jobTextarea.value) || "";
+        const words = val.trim().length ? val.trim().split(/\s+/).length : 0;
+        if (charCounter) {
+          charCounter.textContent = `${val.length} Chars / ${words} Words`;
+        }
+      }
+
+      if (jobTextarea) {
+        jobTextarea.addEventListener('input', updateMetrics);
+        updateMetrics();
+      }
+
+      if (btnScam) {
+        btnScam.addEventListener('click', () => {
+          inputTitle.value = scamPayload.title;
+          inputCompany.value = scamPayload.company;
+          inputUrl.value = scamPayload.url;
+          selectChannel.value = scamPayload.channel;
+          jobTextarea.value = scamPayload.text;
+          annotatedBox.innerHTML = scamPayload.annotated;
+          updateMetrics();
+        });
+      }
+
+      if (btnVerified) {
+        btnVerified.addEventListener('click', () => {
+          inputTitle.value = verifiedPayload.title;
+          inputCompany.value = verifiedPayload.company;
+          inputUrl.value = verifiedPayload.url;
+          selectChannel.value = verifiedPayload.channel;
+          jobTextarea.value = verifiedPayload.text;
+          annotatedBox.innerHTML = verifiedPayload.annotated;
+          updateMetrics();
+        });
+      }
+
+      if (btnClear) {
+        btnClear.addEventListener('click', () => {
+          jobTextarea.value = "";
+          annotatedBox.innerHTML = `<span class="text-slate-500 italic">No payload submitted. Paste job text or trigger a test harness preset to inspect.</span>`;
+          updateMetrics();
+        });
+      }
+
+      if (btnAnalyze) {
+        btnAnalyze.addEventListener('click', () => {
+          scanIcon.textContent = "hourglass_empty";
+          scanIcon.classList.add("animate-spin");
+          scanLabel.textContent = "Running TF-IDF Vectorizer & AST Rules...";
+
+          setTimeout(() => {
+            scanIcon.textContent = "radar";
+            scanIcon.classList.remove("animate-spin");
+            scanLabel.textContent = "Analysis Complete // Threat Vector Confirmed";
+            setTimeout(() => {
+              scanLabel.textContent = "Run ML Forensics & Rule Engine";
+            }, 3000);
+          }, 650);
+        });
+      }
+    })();
+  </script>
+</body></html>

@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-tertiary-fixed-variant":"#930013","error-container":"#93000a","surface-dim":"#0d1320","error":"#ffb4ab","on-primary-fixed":"#002113","tertiary-container":"#ff7a73","on-surface-variant":"#bbcabf","primary-fixed":"#6ffbbe","secondary":"#4cd7f6","on-secondary":"#003640","on-tertiary-fixed":"#410004","tertiary":"#ffb3ad","on-tertiary":"#68000a","on-secondary-container":"#00424e","secondary-fixed-dim":"#4cd7f6","tertiary-fixed-dim":"#ffb3ad","surface-container-high":"#242a38","on-background":"#dde2f5","on-primary-container":"#00422b","on-secondary-fixed":"#001f26","on-error":"#690005","primary":"#4edea3","tertiary-fixed":"#ffdad7","on-primary":"#003824","surface":"#0d1320","outline-variant":"#3c4a42","inverse-on-surface":"#2a303f","on-error-container":"#ffdad6","primary-container":"#10b981","inverse-surface":"#dde2f5","on-tertiary-container":"#79000e","primary-fixed-dim":"#4edea3","on-surface":"#dde2f5","surface-tint":"#4edea3","background":"#0d1320","surface-container":"#1a1f2d","surface-variant":"#2f3543","surface-container-lowest":"#080e1b","surface-bright":"#333948","surface-container-highest":"#2f3543","inverse-primary":"#006c49","outline":"#86948a","secondary-fixed":"#acedff","on-primary-fixed-variant":"#005236","on-secondary-fixed-variant":"#004e5c","secondary-container":"#03b5d3","surface-container-low":"#161b29"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"margin-mobile":"1rem","gutter":"1.5rem","space-sm":"0.5rem","gutter-mobile":"1rem","space-xs":"0.25rem","margin":"2rem","space-md":"1rem","space-xl":"2.5rem","space-lg":"1.5rem"},fontFamily:{"headline-lg":["Plus Jakarta Sans"],"body-md":["Inter"],"body-lg":["Inter"],"display-lg-mobile":["Plus Jakarta Sans"],"telemetry-micro":["JetBrains Mono"],"headline-sm":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"label-md":["Inter"],"display-lg":["Plus Jakarta Sans"],"telemetry-data":["JetBrains Mono"],"body-sm":["Inter"]},fontSize:{"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"400"}],"display-lg-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"telemetry-micro":["10px",{"lineHeight":"12px","letterSpacing":"0.05em","fontWeight":"600"}],"headline-sm":["18px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"display-lg":["48px",{"lineHeight":"56px","letterSpacing":"-0.025em","fontWeight":"700"}],"telemetry-data":["13px",{"lineHeight":"18px","letterSpacing":"-0.01em","fontWeight":"500"}],"body-sm":["12px",{"lineHeight":"16px","letterSpacing":"0em","fontWeight":"400"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest z-50 flex flex-col justify-between py-5"><div class="flex flex-col gap-6 px-4"><div class="flex items-center gap-3 px-2 pt-1"><img alt="JobCheck Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrD2k-rdDTZ9taVzNxuHZgy8VVRpYpZ0vNfKpfgjQ9GodXSN4gZkB6kFIYEj5brW38faxoHwraYfRTgF-glx1n0D2K0ipNdQpgOgPdvlROyHLOFshYITok962aiR3TYDLrJWjw--zhEdznlVKTFhLddlz1zt5zt_nugFSvhuLn0k7QW3tl-b4X5SxV342pq6d64SWQRaggoq8kwVWl8mZapjoclE1q1mA6vSbe2RbsE_"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight font-bold">JobCheck</span><span class="font-telemetry-micro text-telemetry-micro text-primary font-semibold tracking-wider uppercase">Shield Guard AI</span></div></div><div class="px-2"><div class="bg-surface-container-low p-2.5 rounded-lg flex items-center justify-between shadow-[0_1px_8px_rgba(0,0,0,0.2)]"><div class="flex items-center gap-2"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span></span><span class="font-telemetry-micro text-telemetry-micro text-on-surface uppercase">ML Engine Active</span></div><span class="font-telemetry-micro text-telemetry-micro text-secondary bg-surface-container-high px-1.5 py-0.5 rounded">v2.4</span></div></div><nav class="flex flex-col gap-1.5" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-[0_0_16px_rgba(16,185,129,0.25)]"><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="overview" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><span>Overview</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="job-scanner" href="#"><span class="material-symbols-outlined text-[20px]">radar</span><span>Job Scanner</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="recruiter-company-verify" href="#"><span class="material-symbols-outlined text-[20px]">verified_user</span><span>Recruiter &amp; Company</span></a><a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 transition-colors bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-[0_0_16px_rgba(16,185,129,0.25)]" data-path="offer-letter-forensics" href="#"><span class="material-symbols-outlined text-[20px]">fingerprint</span><span>Offer Forensics</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="scam-reports-archive" href="#"><span class="material-symbols-outlined text-[20px]">warning</span><span>Scam Reports</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="settings-api" href="#"><span class="material-symbols-outlined text-[20px]">terminal</span><span>Settings &amp; API</span></a></nav></div><div class="px-4 flex flex-col gap-3"><div class="bg-surface-container-low p-3 rounded-lg flex flex-col gap-1.5 shadow-[0_1px_8px_rgba(0,0,0,0.2)]"><span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant uppercase tracking-wider">Threat Feed Status</span><div class="flex items-center justify-between"><span class="font-telemetry-data text-telemetry-data text-on-surface">False Positives</span><span class="font-telemetry-data text-telemetry-data text-primary font-semibold">&lt; 0.04%</span></div><div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden"><div class="bg-secondary h-full w-4/5 rounded-full"></div></div></div><div class="flex items-center justify-between px-2 pt-2 text-on-surface-variant font-telemetry-micro text-telemetry-micro"><span>ENTERPRISE SOC</span><span class="text-secondary">SECURE</span></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/85 backdrop-blur-xl z-40 shadow-[0_1px_8px_rgba(0,0,0,0.3)]"><div class="h-16 w-full px-6 flex items-center justify-between gap-4"><div class="flex items-center gap-4 flex-1 max-w-2xl"><div class="relative w-full"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search_check</span><input class="w-full h-10 pl-9 pr-24 bg-surface-container text-on-surface placeholder:text-outline font-body-sm text-body-sm rounded-lg focus:outline-none focus:ring-1 focus:ring-secondary focus:bg-surface-container-high transition-all" placeholder="Quick scan: paste job URL, recruiter email, or corporate domain..." type="text"/><div class="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1"><kbd class="font-telemetry-micro text-telemetry-micro bg-surface-container-highest text-on-surface-variant px-1.5 py-0.5 rounded">Ctrl</kbd><kbd class="font-telemetry-micro text-telemetry-micro bg-surface-container-highest text-on-surface-variant px-1.5 py-0.5 rounded">K</kbd></div></div><div class="hidden xl:flex items-center gap-2 px-3 py-1.5 bg-surface-container-low rounded-lg shrink-0"><span class="w-2 h-2 rounded-full bg-primary"></span><span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant tracking-wider uppercase">Scam Engine: <strong class="text-primary font-semibold">Online</strong> | TF-IDF + LogReg Loaded</span></div></div><div class="flex items-center gap-3"><a class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 bg-surface-container hover:bg-surface-container-high hover:text-on-surface text-on-surface-variant rounded-lg transition-colors" href="#"><span class="material-symbols-outlined text-[18px] text-secondary">extension</span><span class="font-body-sm text-body-sm font-semibold">Extension</span><span class="font-telemetry-micro text-telemetry-micro bg-secondary-container text-on-secondary-container px-1.5 py-0.2 rounded font-bold uppercase">Live</span></a><button class="relative p-2 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-tertiary-container animate-pulse"></span></button><div class="flex items-center gap-3 pl-2"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-primary/40" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpcCXJPgHOOJlkqXgGHHB3peEyQWUUwRHOrxpGtikUTAerDvig-fk8G4FLn6T_bAWp2FvSwP9IBTilfcaxtUf4-OmqwyyrcNEgPe8NTLNziasPnSXincXO5t7i7onVlNBKb0oyRosi9UGGDcu2x708JO3yZ6qh_QP7hDy3OuPj_qUk2WYqeHhdsIk_D0lp21rlMHUDCH2zj4LeRr7VSyr7ZCu6BLTelE-_7q_XhZKq"/><div class="hidden md:flex flex-col text-left"><span class="font-label-md text-label-md text-on-surface font-semibold leading-tight">Sarah Lin</span><span class="font-telemetry-micro text-telemetry-micro text-secondary leading-tight">Risk Analyst</span></div></div></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full">
+<div class="p-6 md:p-8 flex flex-col gap-8 max-w-[1536px] mx-auto w-full">
+<!-- Top Action Breadcrumb & Verification Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2">
+<span class="font-telemetry-micro text-telemetry-micro text-secondary tracking-widest uppercase bg-surface-container-high px-2 py-0.5 rounded">Module 06-07 // Deep Forensics</span>
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container animate-pulse"></span>
+            Forensic Telemetry Stream Active
+          </span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Offer Letter Forensics &amp; Document Hex Inspection</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+          Automated multi-spectral inspection validating PDF binary trees, XMP schemas, raster resolution thresholds, glyph baseline drift, and escrow extortion triggers.
+        </p>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<button class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface text-body-sm font-body-sm font-semibold transition-all" id="reScanBtn" type="button">
+<span class="material-symbols-outlined text-[18px] text-secondary">sync</span>
+          Re-Analyze Stream
+        </button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-tertiary-container hover:bg-on-tertiary-container text-white text-body-sm font-body-sm font-semibold shadow-lg transition-all" id="quickFlagBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">gavel</span>
+          Confirm Fraud Case
+        </button>
+</div>
+</div>
+<!-- Upload & Ingestion Zone -->
+<div class="relative bg-surface-container-low rounded-xl p-5 md:p-7 shadow-xl overflow-hidden">
+<div class="absolute -top-24 -right-24 w-72 h-72 bg-error-container/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="flex flex-col lg:flex-row gap-6 items-stretch">
+<!-- Ingestion Capsule -->
+<div class="flex-1 bg-surface-container-lowest/80 rounded-xl p-5 flex flex-col md:flex-row items-center justify-between gap-6 shadow-inner relative group">
+<div class="flex items-center gap-4.5 w-full md:w-auto">
+<div class="w-14 h-14 rounded-xl bg-surface-container flex items-center justify-center text-secondary relative shrink-0 shadow-md">
+<span class="material-symbols-outlined text-[32px]">picture_as_pdf</span>
+<span class="absolute -bottom-1 -right-1 flex h-4 w-4">
+<span class="material-symbols-outlined text-[14px] text-error bg-surface-container-lowest rounded-full p-0.5">priority_high</span>
+</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate max-w-[280px] sm:max-w-md">Sample_Employment_Offer_Letter_CyberTech_2024.pdf</span>
+<span class="font-telemetry-micro text-telemetry-micro uppercase px-2 py-0.5 rounded bg-error-container/40 text-error font-semibold">Corrupted Integrity</span>
+</div>
+<div class="flex items-center gap-3 font-telemetry-data text-telemetry-data text-on-surface-variant mt-0.5">
+<span>1.42 MB</span>
+<span>•</span>
+<span>3 Rendered Pages</span>
+<span>•</span>
+<span class="text-secondary">SHA-256: 4e9f...c28b</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2.5 w-full md:w-auto justify-end">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-body-sm text-body-sm font-medium flex items-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+              View PDF Nodes
+            </button>
+<label class="px-3.5 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-secondary font-body-sm text-body-sm font-medium flex items-center gap-1.5 cursor-pointer transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[16px]">upload_file</span>
+              Replace File
+              <input accept=".pdf,.doc,.docx" class="hidden" type="file"/>
+</label>
+</div>
+</div>
+<!-- Telemetry Audit Pipeline Stream -->
+<div class="lg:w-96 bg-surface-container-lowest/80 rounded-xl p-4 flex flex-col justify-between gap-3 shadow-inner">
+<div class="flex items-center justify-between">
+<span class="font-telemetry-micro text-telemetry-micro uppercase text-on-surface-variant tracking-wider flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-primary">terminal</span>
+              Parser Pipeline Status
+            </span>
+<span class="font-telemetry-micro text-telemetry-micro text-primary uppercase font-bold tracking-wider">EXEC_100% OK</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-telemetry-micro text-telemetry-micro">
+<span class="text-on-surface truncate" id="pipelineStepText">Glyph Baseline &amp; Raster Artifact Comparison</span>
+<span class="text-primary font-bold">100%</span>
+</div>
+<!-- Segmented Micro Bar -->
+<div class="grid grid-cols-6 gap-1 w-full h-1.5">
+<div class="h-full bg-primary rounded-full"></div>
+<div class="h-full bg-primary rounded-full"></div>
+<div class="h-full bg-primary rounded-full"></div>
+<div class="h-full bg-primary rounded-full"></div>
+<div class="h-full bg-primary rounded-full"></div>
+<div class="h-full bg-primary rounded-full shadow-[0_0_8px_rgba(78,222,163,0.8)]"></div>
+</div>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-telemetry-micro text-telemetry-micro pt-1">
+<span class="truncate">PDF XMP &gt; Glyph Baseline &gt; Escrow Trigger</span>
+<span class="text-error font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-ping"></span>
+              4 Anomalies
+            </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Executive Summary Banner / Forensic Trust Score -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+<!-- Critical Score Hero Card -->
+<div class="lg:col-span-5 bg-surface-container-low rounded-xl p-6 flex flex-col justify-between gap-6 shadow-xl relative overflow-hidden">
+<div class="absolute -bottom-10 -left-10 w-52 h-52 bg-error-container/20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-telemetry-micro text-telemetry-micro uppercase text-on-surface-variant tracking-wider">Forensic Trust Rating</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Authenticity Quotient</span>
+</div>
+<span class="px-2.5 py-1 rounded bg-error-container text-on-error font-telemetry-micro text-telemetry-micro font-bold tracking-widest uppercase shadow-sm">
+            TAMPERED / HIGH RISK
+          </span>
+</div>
+<div class="flex items-center gap-6 my-2">
+<!-- Circular Score Dial SVG -->
+<div class="relative w-32 h-32 shrink-0 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 120 120">
+<circle class="text-surface-container-highest stroke-current" cx="60" cy="60" fill="transparent" r="50" stroke-width="10"></circle>
+<!-- 34% circumference of 2*pi*50 = 314.15 -> 314.15 * 0.34 = 106.8 -->
+<circle class="text-tertiary-container stroke-current shadow-[0_0_12px_rgba(255,122,115,0.6)]" cx="60" cy="60" fill="transparent" r="50" stroke-dasharray="314.15" stroke-dashoffset="207.34" stroke-linecap="round" stroke-width="10"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="font-headline-lg text-headline-lg font-bold text-tertiary tracking-tighter leading-none">34</span>
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant font-semibold mt-0.5">/ 100</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 text-error font-body-sm text-body-sm font-semibold">
+<span class="material-symbols-outlined text-[18px]">dangerous</span>
+              Synthetically Altered PDF
+            </div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Confidence threshold fell below 45%. Multiple post-compilation injection layers, mismatched raster resolution, and rogue escrow demands detected.
+            </p>
+</div>
+</div>
+<!-- 20-Segment Gauge Indicator -->
+<div class="flex flex-col gap-1.5 pt-2">
+<div class="flex items-center justify-between font-telemetry-micro text-telemetry-micro">
+<span class="text-on-surface-variant">FRAUD EXPOSURE GRADIENT</span>
+<span class="text-tertiary font-bold">LEVEL 4 EXTREME</span>
+</div>
+<div class="grid grid-cols-20 gap-0.5 w-full h-2 rounded overflow-hidden bg-surface-container-highest p-0.5">
+<!-- 20 Micro Segments -->
+<div class="h-full bg-primary-container rounded-sm"></div>
+<div class="h-full bg-primary-container rounded-sm"></div>
+<div class="h-full bg-primary-container rounded-sm"></div>
+<div class="h-full bg-primary-container rounded-sm"></div>
+<div class="h-full bg-primary-container rounded-sm"></div>
+<div class="h-full bg-secondary-container rounded-sm"></div>
+<div class="h-full bg-secondary-container rounded-sm"></div>
+<!-- Segment 8 through 20 crimson glow -->
+<div class="h-full bg-tertiary-container shadow-[0_0_6px_rgba(255,122,115,0.7)] rounded-sm"></div>
+<div class="h-full bg-tertiary-container rounded-sm"></div>
+<div class="h-full bg-tertiary-container rounded-sm"></div>
+<div class="h-full bg-tertiary-container rounded-sm"></div>
+<div class="h-full bg-tertiary-container rounded-sm"></div>
+<div class="h-full bg-surface-container rounded-sm opacity-40"></div>
+<div class="h-full bg-surface-container rounded-sm opacity-40"></div>
+<div class="h-full bg-surface-container rounded-sm opacity-40"></div>
+<div class="h-full bg-surface-container rounded-sm opacity-40"></div>
+<div class="h-full bg-surface-container rounded-sm opacity-40"></div>
+<div class="h-full bg-surface-container rounded-sm opacity-40"></div>
+<div class="h-full bg-surface-container rounded-sm opacity-40"></div>
+<div class="h-full bg-surface-container rounded-sm opacity-40"></div>
+</div>
+</div>
+</div>
+<!-- Critical Attack Vector Breakdown Summary -->
+<div class="lg:col-span-7 bg-surface-container-low rounded-xl p-6 flex flex-col justify-between gap-4 shadow-xl">
+<div class="flex items-center justify-between pb-1">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[20px] text-tertiary">security_update_warning</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Manipulated Document Detected</span>
+</div>
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant uppercase">Incident Hash #DOC-9941-TAMPER</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div class="bg-surface-container rounded-lg p-3.5 flex flex-col gap-1.5 shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-semibold">XMP Stream Revision</span>
+<span class="material-symbols-outlined text-[16px] text-error">flag</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">4 incremental save cycles post initial render. Origin tool altered from web designer to free conversion utility.</p>
+</div>
+<div class="bg-surface-container rounded-lg p-3.5 flex flex-col gap-1.5 shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Baseline Font Patching</span>
+<span class="material-symbols-outlined text-[16px] text-error">format_shapes</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Arial font glyphs injected directly over Helvetica header flow without subset kerning metadata.</p>
+</div>
+<div class="bg-surface-container rounded-lg p-3.5 flex flex-col gap-1.5 shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-semibold">PKI Certificate Null</span>
+<span class="material-symbols-outlined text-[16px] text-error">no_encryption</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Zero cryptographic signers found. Visual signature is a low-res cut-and-paste transparent raster overlay.</p>
+</div>
+<div class="bg-surface-container rounded-lg p-3.5 flex flex-col gap-1.5 shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Escrow Demand Pattern</span>
+<span class="material-symbols-outlined text-[16px] text-tertiary">monetization_on</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">High-confidence extortion clause extracted demanding upfront hardware deposit within 48h deadline.</p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 text-on-surface-variant font-telemetry-micro text-telemetry-micro">
+<span>Engine: DocVerify DeepParser™ v4.9</span>
+<span class="text-secondary font-semibold">Heuristic Confidence: 99.1%</span>
+</div>
+</div>
+</div>
+<!-- Deep Forensic Breakdowns (4 Modular Pillars) -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Panel 1: Metadata & Timestamp Forensics -->
+<div class="bg-surface-container-low rounded-xl p-6 flex flex-col gap-5 shadow-xl">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">history_edu</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">1. Metadata &amp; Binary Forensics</h2>
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant uppercase">XMP Document Properties &amp; Linearization</span>
+</div>
+</div>
+<span class="font-telemetry-micro text-telemetry-micro text-error bg-error-container/30 px-2 py-0.5 rounded font-bold uppercase">Severe Mismatch</span>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Row 1 -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container/60">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface font-semibold">PDF Producer Engine</span>
+<span class="font-telemetry-data text-telemetry-data text-tertiary">Canva Web App / iLovePDF Mod Tool</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant uppercase">Standard Enterprise Ref</span>
+<span class="font-telemetry-micro text-telemetry-micro text-primary">Adobe Acrobat Pro / Workday Engine</span>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container/60">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface font-semibold">Creation Timestamp</span>
+<span class="font-telemetry-data text-telemetry-data text-on-surface">Nov 12, 2024, 03:22 AM (UTC+5:30)</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant uppercase">Time Delta</span>
+<span class="font-telemetry-micro text-telemetry-micro text-secondary font-semibold">Off-hours Local Stamp</span>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container/60">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface font-semibold">Modification History</span>
+<span class="font-telemetry-data text-telemetry-data text-error font-medium">Nov 14, 2024, 11:45 PM</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant uppercase">Revision Count</span>
+<span class="font-telemetry-micro text-telemetry-micro text-error font-bold">4 Post-Export Edits</span>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container/60">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface font-semibold">Document Author Identifier</span>
+<span class="font-telemetry-data text-telemetry-data text-tertiary">Admin-PC / User123 (Workgroup)</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant uppercase">Expected Corporate Sign</span>
+<span class="font-telemetry-micro text-telemetry-micro text-primary">CyberTech Human Capital Mgmt</span>
+</div>
+</div>
+</div>
+<div class="p-3 bg-surface-container-lowest rounded-lg font-telemetry-micro text-telemetry-micro text-on-surface-variant flex items-center justify-between">
+<span>Linearized Fast Web View: <strong class="text-error font-semibold">FALSE</strong></span>
+<span>Trapped State: <strong class="text-on-surface font-semibold">UNKNOWN</strong></span>
+<span>PDF-X Compliance: <strong class="text-error font-semibold">FAILED</strong></span>
+</div>
+</div>
+<!-- Panel 2: Visual & Font Forensics -->
+<div class="bg-surface-container-low rounded-xl p-6 flex flex-col gap-5 shadow-xl">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">find_in_page</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">2. Visual &amp; Font Forensics</h2>
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant uppercase">Baseline Drift &amp; Glyph Integrity</span>
+</div>
+</div>
+<span class="font-telemetry-micro text-telemetry-micro text-error bg-error-container/30 px-2 py-0.5 rounded font-bold uppercase">Anomalies Detected</span>
+</div>
+<!-- Visual Inspection Inspector Canvas -->
+<div class="relative bg-surface-container-lowest rounded-lg p-4 shadow-inner flex flex-col gap-3">
+<div class="flex items-center justify-between font-telemetry-micro text-telemetry-micro text-on-surface-variant pb-1">
+<span>OCR LAYER ALIGNMENT (MICRO-GRID 0.25pt)</span>
+<span class="text-secondary">Y-OFFSET: +2.8px</span>
+</div>
+<div class="p-4 bg-surface-container rounded flex flex-col gap-2 relative overflow-hidden">
+<div class="text-on-surface-variant text-body-sm font-body-sm font-medium">
+              We are pleased to offer you the position of <span class="bg-error-container/30 text-error px-1.5 py-0.5 rounded font-bold underline decoration-wavy decoration-error">Senior Cloud Architect</span> at an annual base of
+              <span class="bg-error-container/30 text-error px-1.5 py-0.5 rounded font-bold underline decoration-wavy decoration-error">$148,000 USD</span>.
+            </div>
+<div class="flex items-center gap-4 text-on-surface-variant font-telemetry-micro text-telemetry-micro mt-2">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>Base Doc: Helvetica Neue (11pt)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span>Injected: Arial Bold (12.2pt, Raw RGB)</span>
+</div>
+</div>
+</div>
+<!-- Logo Forensic Comparison -->
+<div class="grid grid-cols-2 gap-3 pt-1">
+<div class="bg-surface-container rounded-lg p-3 flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-surface-container-highest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px] text-tertiary">broken_image</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Extracted Logo</span>
+<span class="font-telemetry-micro text-telemetry-micro text-error font-medium truncate">72 DPI JPEG Halo Artifact</span>
+</div>
+</div>
+<div class="bg-surface-container rounded-lg p-3 flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-surface-container-highest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px] text-primary">verified</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Official Brand Asset</span>
+<span class="font-telemetry-micro text-telemetry-micro text-primary font-medium truncate">300 DPI Vector SVG / EPS</span>
+</div>
+</div>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+          The candidate's compensation and title fields exhibit artificial insertion markers. Surrounding anti-aliasing pixels fail spatial noise uniformity analysis.
+        </p>
+</div>
+<!-- Panel 3: Digital Signature & Watermark Audit -->
+<div class="bg-surface-container-low rounded-xl p-6 flex flex-col gap-5 shadow-xl">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">approval</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">3. Cryptographic Signature Audit</h2>
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant uppercase">PKI / Adobe Sign / DocuSign Seal Checks</span>
+</div>
+</div>
+<span class="font-telemetry-micro text-telemetry-micro text-error bg-error-container/30 px-2 py-0.5 rounded font-bold uppercase">INVALID PKI</span>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Signature Comparison Card -->
+<div class="bg-surface-container-lowest rounded-lg p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-3.5">
+<div class="w-16 h-12 bg-surface-container rounded flex items-center justify-center p-1 relative overflow-hidden">
+<!-- Signature Simulation Canvas -->
+<svg class="w-full h-full text-tertiary opacity-80" viewbox="0 0 100 40">
+<path d="M10,25 Q30,5 50,20 T90,15" fill="none" stroke="currentColor" stroke-width="2"></path>
+<circle cx="85" cy="18" fill="currentColor" r="3"></circle>
+</svg>
+<div class="absolute inset-0 bg-error/10 pointer-events-none"></div>
+</div>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface font-semibold">Rendered Signature Block</span>
+<span class="font-telemetry-data text-telemetry-data text-error">Unsigned Raster PNG Overlay</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-right">
+<span class="material-symbols-outlined text-[20px] text-error">cancel</span>
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant">Zero PKI Certificate Block</span>
+</div>
+</div>
+<!-- Cryptographic Diagnostics -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+<div class="p-3 bg-surface-container rounded-lg flex flex-col gap-1">
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant uppercase">Trust Chain</span>
+<span class="font-body-sm text-body-sm font-semibold text-error">Unverified CA</span>
+</div>
+<div class="p-3 bg-surface-container rounded-lg flex flex-col gap-1">
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant uppercase">Adobe CDS</span>
+<span class="font-body-sm text-body-sm font-semibold text-error">Missing</span>
+</div>
+<div class="p-3 bg-surface-container rounded-lg flex flex-col gap-1">
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant uppercase">DocuSign Envelope ID</span>
+<span class="font-body-sm text-body-sm font-semibold text-error">Spoofed Hex</span>
+</div>
+</div>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-high/60 flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-tertiary mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Legitimate Fortune 500 offer letters are cryptographically signed using certified HSM keys. This document contains only an alpha-transparent PNG pasted onto coordinate (x: 412, y: 120).
+          </p>
+</div>
+</div>
+<!-- Panel 4: Escrow & Advance Deposit Clause Analysis -->
+<div class="bg-surface-container-low rounded-xl p-6 flex flex-col gap-5 shadow-xl">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">4. Escrow &amp; Trap Clause NLP</h2>
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant uppercase">Extortion Pattern Extraction</span>
+</div>
+</div>
+<span class="font-telemetry-micro text-telemetry-micro text-error bg-error-container/30 px-2 py-0.5 rounded font-bold uppercase">Malicious Trigger</span>
+</div>
+<!-- Suspicious Clause Callout -->
+<div class="bg-error-container/20 rounded-lg p-4 flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<span class="font-telemetry-micro text-telemetry-micro text-error font-bold uppercase flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+              Clause 7.2 - Extortion Heuristic Match
+            </span>
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant">Match Confidence: 98.4%</span>
+</div>
+<blockquote class="font-body-sm text-body-sm text-on-surface font-medium italic pl-3 border-l-2 border-error">
+            "Candidate must submit <span class="bg-error-container text-white px-1 py-0.5 rounded font-bold">$200 security deposit</span> for company laptop shipment within <span class="bg-error-container text-white px-1 py-0.5 rounded font-bold">48 hours</span> to secure onboarding credentials."
+          </blockquote>
+</div>
+<!-- Threat Vector Tags -->
+<div class="flex flex-wrap gap-2">
+<span class="font-telemetry-micro text-telemetry-micro bg-surface-container-highest px-2.5 py-1 rounded-full text-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">payments</span>
+            Upfront Fee Demand
+          </span>
+<span class="font-telemetry-micro text-telemetry-micro bg-surface-container-highest px-2.5 py-1 rounded-full text-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">timer</span>
+            Manufactured Urgency (48h)
+          </span>
+<span class="font-telemetry-micro text-telemetry-micro bg-surface-container-highest px-2.5 py-1 rounded-full text-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">laptop_mac</span>
+            Hardware Courier Advance
+          </span>
+<span class="font-telemetry-micro text-telemetry-micro bg-surface-container-highest px-2.5 py-1 rounded-full text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">vpn_lock</span>
+            Phishing Payment Portal Link
+          </span>
+</div>
+<div class="p-3 bg-surface-container rounded-lg flex items-center justify-between text-on-surface-variant font-telemetry-micro text-telemetry-micro">
+<span>NLP Classification: <strong class="text-error font-semibold">Advance-Fee Job Fraud (AF-419)</strong></span>
+<span class="text-primary font-semibold">100% Policy Violation</span>
+</div>
+</div>
+</div>
+<!-- Forensic Document Visual Inspector Sandbox -->
+<div class="bg-surface-container-low rounded-xl p-6 flex flex-col gap-6 shadow-xl">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">layers</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Interactive Spectral Overlay</h2>
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant uppercase">Toggle Forensic Layers across Sample Document</span>
+</div>
+</div>
+<!-- Inspection Controls -->
+<div class="flex items-center gap-2 flex-wrap">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high text-secondary hover:bg-secondary hover:text-on-secondary font-telemetry-micro text-telemetry-micro uppercase font-bold transition-all shadow-sm" id="toggleGlyphBtn" type="button">
+            Toggle Font Glyphs
+          </button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high text-tertiary hover:bg-tertiary hover:text-on-tertiary font-telemetry-micro text-telemetry-micro uppercase font-bold transition-all shadow-sm" id="toggleHeatmapBtn" type="button">
+            Artifact Heatmap
+          </button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high text-primary hover:bg-primary-container hover:text-on-primary-container font-telemetry-micro text-telemetry-micro uppercase font-bold transition-all shadow-sm" id="toggleClausesBtn" type="button">
+            Show Escrow Traps
+          </button>
+</div>
+</div>
+<!-- Simulated Document Inspection Sheet -->
+<div class="relative bg-surface-container-lowest rounded-xl p-6 sm:p-10 shadow-2xl flex flex-col gap-6 max-w-4xl mx-auto w-full overflow-hidden">
+<!-- Visual Overlay Markers -->
+<div class="flex items-center justify-between pb-6">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center text-primary-container font-bold text-headline-sm shadow-md">
+              CT
+            </div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">CyberTech Global Solutions Inc.</span>
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant">100 Tech Park Way, Suite 400, Austin, TX</span>
+</div>
+</div>
+<div class="hidden sm:flex flex-col items-end">
+<span class="font-telemetry-micro text-telemetry-micro text-error bg-error-container/20 px-2 py-0.5 rounded font-semibold uppercase">Low-Res Banner Stamp</span>
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant mt-1">DPI: 72 (Native: 300)</span>
+</div>
+</div>
+<div class="flex flex-col gap-4 font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<p>
+            Dear Candidate,
+          </p>
+<p>
+            On behalf of CyberTech Global Solutions Inc., we are excited to extend an official offer of full-time employment for the position of
+            <span class="text-on-surface font-semibold px-1 rounded bg-error-container/30 text-error inline-flex items-center gap-1">
+              Lead Enterprise Systems Engineer
+              <span class="material-symbols-outlined text-[14px]">edit_note</span>
+</span>.
+          </p>
+<p>
+            Your starting compensation package includes a base salary of
+            <span class="text-on-surface font-semibold px-1 rounded bg-error-container/30 text-error inline-flex items-center gap-1">
+              $165,000.00 USD per annum
+              <span class="material-symbols-outlined text-[14px]">tune</span>
+</span>,
+            payable semi-monthly, subject to statutory withholdings.
+          </p>
+<div class="p-3.5 bg-error-container/20 rounded-lg text-on-surface">
+<span class="font-label-md text-label-md text-error block mb-1">MANDATORY PRE-ONBOARDING CLAUSE:</span>
+            "Candidate must remit a refundable logistics hardware clearance deposit of $200.00 via peer-to-peer wire transfer or gift voucher within 48 hours to initiate expedited workstation dispatch."
+          </div>
+<p>
+            Please sign and return this agreement prior to your anticipated start date of December 1, 2024.
+          </p>
+</div>
+<div class="flex items-center justify-between pt-6 mt-4">
+<div class="flex flex-col gap-1">
+<div class="w-36 h-10 bg-surface-container rounded p-1 flex items-center justify-center relative">
+<span class="font-telemetry-data text-telemetry-data text-tertiary italic tracking-widest">James_V_VP_HR</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full animate-ping"></span>
+</div>
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant">Vice President of People Ops</span>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant uppercase">Verification Watermark</span>
+<div class="px-2.5 py-1 rounded bg-surface-container font-telemetry-micro text-telemetry-micro text-error font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+              FAKED DOCUSIGN FOOTER
+            </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Forensic Action Dock / Action Footer -->
+<div class="sticky bottom-4 z-30 bg-surface-container-high/90 backdrop-blur-xl rounded-xl p-4 sm:p-5 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-3.5 w-full md:w-auto">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0 shadow-md">
+<span class="material-symbols-outlined text-[22px]">policy</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Forensic Chain of Custody Sealed</span>
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant">Evidence Hash: 8bfa9230...c901e • Immutable SOC Log Stored</span>
+</div>
+</div>
+<div class="flex items-center gap-2.5 flex-wrap w-full md:w-auto justify-end">
+<!-- Action 1: Export Full Report -->
+<button class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container hover:bg-surface-bright text-on-surface font-body-sm text-body-sm font-semibold transition-all" id="exportReportBtn" type="button">
+<span class="material-symbols-outlined text-[18px] text-secondary">download</span>
+          Export Audit PDF
+        </button>
+<!-- Action 2: Send to Campus Placement Cell Alert -->
+<button class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container hover:bg-surface-bright text-secondary font-body-sm text-body-sm font-semibold transition-all" id="alertCampusBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">school</span>
+          Alert Placement Cell
+        </button>
+<!-- Action 3: Flag in National Scam Database -->
+<button class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-tertiary-container hover:bg-on-tertiary-container text-white font-body-sm text-body-sm font-semibold shadow-[0_0_16px_rgba(255,122,115,0.4)] transition-all" id="flagNationalBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">gavel</span>
+          Flag in National DB
+        </button>
+</div>
+</div>
+<!-- Alert Dialog Toast (Hidden by default) -->
+<div class="fixed top-20 right-6 z-50 bg-surface-container-highest/95 backdrop-blur-xl rounded-xl p-4 shadow-2xl flex items-center gap-3 transition-all duration-300 transform translate-y-4 opacity-0 pointer-events-none max-w-md" id="toastNotification">
+<div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center shrink-0" id="toastIcon">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-sm text-body-sm font-semibold text-on-surface truncate" id="toastTitle">Action Completed</span>
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant truncate" id="toastMsg">Forensic docket logged successfully.</span>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function initForensicsModule() {
+    const toast = document.getElementById('toastNotification');
+    const toastTitle = document.getElementById('toastTitle');
+    const toastMsg = document.getElementById('toastMsg');
+    const toastIcon = document.getElementById('toastIcon');
+
+    function showToast(title, message, isSuccess = true) {
+      if (!toast) return;
+      toastTitle.textContent = title;
+      toastMsg.textContent = message;
+
+      if (isSuccess) {
+        toastIcon.className = "w-8 h-8 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center shrink-0";
+        toastIcon.innerHTML = `<span class="material-symbols-outlined text-[18px]">check_circle</span>`;
+      } else {
+        toastIcon.className = "w-8 h-8 rounded-lg bg-tertiary-container text-white flex items-center justify-center shrink-0";
+        toastIcon.innerHTML = `<span class="material-symbols-outlined text-[18px]">warning</span>`;
+      }
+
+      toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 4000);
+    }
+
+    // Attach Interactive Button Listeners
+    const exportBtn = document.getElementById('exportReportBtn');
+    if (exportBtn) {
+      exportBtn.addEventListener('click', () => {
+        showToast('Forensic Dossier Exported', 'Downloaded: Forensic_Audit_CyberTech_TAMPERED.pdf', true);
+      });
+    }
+
+    const alertCampusBtn = document.getElementById('alertCampusBtn');
+    if (alertCampusBtn) {
+      alertCampusBtn.addEventListener('click', () => {
+        showToast('Placement Network Alerted', 'Notice transmitted to 420+ accredited University Career Hubs.', true);
+      });
+    }
+
+    const flagNationalBtn = document.getElementById('flagNationalBtn');
+    if (flagNationalBtn) {
+      flagNationalBtn.addEventListener('click', () => {
+        showToast('Flagged in Central Registry', 'Syndicate signature hash committed to National Scam Database.', false);
+      });
+    }
+
+    const quickFlagBtn = document.getElementById('quickFlagBtn');
+    if (quickFlagBtn) {
+      quickFlagBtn.addEventListener('click', () => {
+        showToast('Fraud Docket Confirmed', 'Document marked as CONFIRMED_FORGERY in threat feed.', false);
+      });
+    }
+
+    const reScanBtn = document.getElementById('reScanBtn');
+    if (reScanBtn) {
+      reScanBtn.addEventListener('click', () => {
+        const pipelineText = document.getElementById('pipelineStepText');
+        if (pipelineText) {
+          pipelineText.textContent = "Re-analyzing binary nodes...";
+          setTimeout(() => {
+            pipelineText.textContent = "Inspecting Font glyphs... COMPLETE";
+            showToast('Scan Stream Refreshed', 'Heuristics verified against 2024 phishing corpus.', true);
+          }, 800);
+        }
+      });
+    }
+
+    // Interactive Spectral Layer Toggles
+    const toggleGlyphBtn = document.getElementById('toggleGlyphBtn');
+    const toggleHeatmapBtn = document.getElementById('toggleHeatmapBtn');
+    const toggleClausesBtn = document.getElementById('toggleClausesBtn');
+
+    if (toggleGlyphBtn) {
+      toggleGlyphBtn.addEventListener('click', () => {
+        showToast('Glyph Inspection Overlay', 'Highlighting font kerning drift and baseline anomalies.', true);
+      });
+    }
+
+    if (toggleHeatmapBtn) {
+      toggleHeatmapBtn.addEventListener('click', () => {
+        showToast('Spectral Heatmap Active', 'Visualizing JPEG compression artifact halos around letterhead.', true);
+      });
+    }
+
+    if (toggleClausesBtn) {
+      toggleClausesBtn.addEventListener('click', () => {
+        showToast('Escrow Trap Isolator', 'Highlighting advance-fee logistics demands in red.', false);
+      });
+    }
+  })();
+</script></main></div></body></html>

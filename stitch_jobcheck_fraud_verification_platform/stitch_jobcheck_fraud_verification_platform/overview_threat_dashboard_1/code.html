@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-tertiary-fixed-variant":"#930013","error-container":"#93000a","surface-dim":"#0d1320","error":"#ffb4ab","on-primary-fixed":"#002113","tertiary-container":"#ff7a73","on-surface-variant":"#bbcabf","primary-fixed":"#6ffbbe","secondary":"#4cd7f6","on-secondary":"#003640","on-tertiary-fixed":"#410004","tertiary":"#ffb3ad","on-tertiary":"#68000a","on-secondary-container":"#00424e","secondary-fixed-dim":"#4cd7f6","tertiary-fixed-dim":"#ffb3ad","surface-container-high":"#242a38","on-background":"#dde2f5","on-primary-container":"#00422b","on-secondary-fixed":"#001f26","on-error":"#690005","primary":"#4edea3","tertiary-fixed":"#ffdad7","on-primary":"#003824","surface":"#0d1320","outline-variant":"#3c4a42","inverse-on-surface":"#2a303f","on-error-container":"#ffdad6","primary-container":"#10b981","inverse-surface":"#dde2f5","on-tertiary-container":"#79000e","primary-fixed-dim":"#4edea3","on-surface":"#dde2f5","surface-tint":"#4edea3","background":"#0d1320","surface-container":"#1a1f2d","surface-variant":"#2f3543","surface-container-lowest":"#080e1b","surface-bright":"#333948","surface-container-highest":"#2f3543","inverse-primary":"#006c49","outline":"#86948a","secondary-fixed":"#acedff","on-primary-fixed-variant":"#005236","on-secondary-fixed-variant":"#004e5c","secondary-container":"#03b5d3","surface-container-low":"#161b29"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"margin-mobile":"1rem","gutter":"1.5rem","space-sm":"0.5rem","gutter-mobile":"1rem","space-xs":"0.25rem","margin":"2rem","space-md":"1rem","space-xl":"2.5rem","space-lg":"1.5rem"},fontFamily:{"headline-lg":["Plus Jakarta Sans"],"body-md":["Inter"],"body-lg":["Inter"],"display-lg-mobile":["Plus Jakarta Sans"],"telemetry-micro":["JetBrains Mono"],"headline-sm":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"label-md":["Inter"],"display-lg":["Plus Jakarta Sans"],"telemetry-data":["JetBrains Mono"],"body-sm":["Inter"]},fontSize:{"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"400"}],"display-lg-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"telemetry-micro":["10px",{"lineHeight":"12px","letterSpacing":"0.05em","fontWeight":"600"}],"headline-sm":["18px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"display-lg":["48px",{"lineHeight":"56px","letterSpacing":"-0.025em","fontWeight":"700"}],"telemetry-data":["13px",{"lineHeight":"18px","letterSpacing":"-0.01em","fontWeight":"500"}],"body-sm":["12px",{"lineHeight":"16px","letterSpacing":"0em","fontWeight":"400"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest z-50 flex flex-col justify-between py-5"><div class="flex flex-col gap-6 px-4"><div class="flex items-center gap-3 px-2 pt-1"><img alt="JobCheck Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrD2k-rdDTZ9taVzNxuHZgy8VVRpYpZ0vNfKpfgjQ9GodXSN4gZkB6kFIYEj5brW38faxoHwraYfRTgF-glx1n0D2K0ipNdQpgOgPdvlROyHLOFshYITok962aiR3TYDLrJWjw--zhEdznlVKTFhLddlz1zt5zt_nugFSvhuLn0k7QW3tl-b4X5SxV342pq6d64SWQRaggoq8kwVWl8mZapjoclE1q1mA6vSbe2RbsE_"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight font-bold">JobCheck</span><span class="font-telemetry-micro text-telemetry-micro text-primary font-semibold tracking-wider uppercase">Shield Guard AI</span></div></div><div class="px-2"><div class="bg-surface-container-low p-2.5 rounded-lg flex items-center justify-between shadow-[0_1px_8px_rgba(0,0,0,0.2)]"><div class="flex items-center gap-2"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span></span><span class="font-telemetry-micro text-telemetry-micro text-on-surface uppercase">ML Engine Active</span></div><span class="font-telemetry-micro text-telemetry-micro text-secondary bg-surface-container-high px-1.5 py-0.5 rounded">v2.4</span></div></div><nav class="flex flex-col gap-1.5" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-[0_0_16px_rgba(16,185,129,0.25)]"><a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 transition-colors bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-[0_0_16px_rgba(16,185,129,0.25)]" data-path="overview" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><span>Overview</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="job-scanner" href="#"><span class="material-symbols-outlined text-[20px]">radar</span><span>Job Scanner</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="recruiter-company-verify" href="#"><span class="material-symbols-outlined text-[20px]">verified_user</span><span>Recruiter &amp; Company</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="offer-letter-forensics" href="#"><span class="material-symbols-outlined text-[20px]">fingerprint</span><span>Offer Forensics</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="scam-reports-archive" href="#"><span class="material-symbols-outlined text-[20px]">warning</span><span>Scam Reports</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="settings-api" href="#"><span class="material-symbols-outlined text-[20px]">terminal</span><span>Settings &amp; API</span></a></nav></div><div class="px-4 flex flex-col gap-3"><div class="bg-surface-container-low p-3 rounded-lg flex flex-col gap-1.5 shadow-[0_1px_8px_rgba(0,0,0,0.2)]"><span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant uppercase tracking-wider">Threat Feed Status</span><div class="flex items-center justify-between"><span class="font-telemetry-data text-telemetry-data text-on-surface">False Positives</span><span class="font-telemetry-data text-telemetry-data text-primary font-semibold">&lt; 0.04%</span></div><div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden"><div class="bg-secondary h-full w-4/5 rounded-full"></div></div></div><div class="flex items-center justify-between px-2 pt-2 text-on-surface-variant font-telemetry-micro text-telemetry-micro"><span>ENTERPRISE SOC</span><span class="text-secondary">SECURE</span></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/85 backdrop-blur-xl z-40 shadow-[0_1px_8px_rgba(0,0,0,0.3)]"><div class="h-16 w-full px-6 flex items-center justify-between gap-4"><div class="flex items-center gap-4 flex-1 max-w-2xl"><div class="relative w-full"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search_check</span><input class="w-full h-10 pl-9 pr-24 bg-surface-container text-on-surface placeholder:text-outline font-body-sm text-body-sm rounded-lg focus:outline-none focus:ring-1 focus:ring-secondary focus:bg-surface-container-high transition-all" placeholder="Quick scan: paste job URL, recruiter email, or corporate domain..." type="text"/><div class="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1"><kbd class="font-telemetry-micro text-telemetry-micro bg-surface-container-highest text-on-surface-variant px-1.5 py-0.5 rounded">Ctrl</kbd><kbd class="font-telemetry-micro text-telemetry-micro bg-surface-container-highest text-on-surface-variant px-1.5 py-0.5 rounded">K</kbd></div></div><div class="hidden xl:flex items-center gap-2 px-3 py-1.5 bg-surface-container-low rounded-lg shrink-0"><span class="w-2 h-2 rounded-full bg-primary"></span><span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant tracking-wider uppercase">Scam Engine: <strong class="text-primary font-semibold">Online</strong> | TF-IDF + LogReg Loaded</span></div></div><div class="flex items-center gap-3"><a class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 bg-surface-container hover:bg-surface-container-high hover:text-on-surface text-on-surface-variant rounded-lg transition-colors" href="#"><span class="material-symbols-outlined text-[18px] text-secondary">extension</span><span class="font-body-sm text-body-sm font-semibold">Extension</span><span class="font-telemetry-micro text-telemetry-micro bg-secondary-container text-on-secondary-container px-1.5 py-0.2 rounded font-bold uppercase">Live</span></a><button class="relative p-2 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-tertiary-container animate-pulse"></span></button><div class="flex items-center gap-3 pl-2"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-primary/40" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpcCXJPgHOOJlkqXgGHHB3peEyQWUUwRHOrxpGtikUTAerDvig-fk8G4FLn6T_bAWp2FvSwP9IBTilfcaxtUf4-OmqwyyrcNEgPe8NTLNziasPnSXincXO5t7i7onVlNBKb0oyRosi9UGGDcu2x708JO3yZ6qh_QP7hDy3OuPj_qUk2WYqeHhdsIk_D0lp21rlMHUDCH2zj4LeRr7VSyr7ZCu6BLTelE-_7q_XhZKq"/><div class="hidden md:flex flex-col text-left"><span class="font-label-md text-label-md text-on-surface font-semibold leading-tight">Sarah Lin</span><span class="font-telemetry-micro text-telemetry-micro text-secondary leading-tight">Risk Analyst</span></div></div></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full">
+<!-- Dynamic Ambient Glow Backdrops -->
+<div class="relative w-full overflow-hidden px-8 py-8 flex flex-col gap-8">
+<div class="absolute -top-32 -left-20 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute top-1/4 right-0 w-[500px] h-[500px] bg-secondary/5 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute bottom-10 left-1/3 w-80 h-80 bg-tertiary-container/10 rounded-full blur-3xl pointer-events-none"></div>
+<!-- Executive Telemetry Banner (KPI Metrics Bento) -->
+<section class="relative z-10 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+<!-- Metric 1: Verified Volume -->
+<div class="bg-surface-container/80 backdrop-blur-md rounded-xl p-5 shadow-lg flex flex-col justify-between group hover:bg-surface-container-high transition-all">
+<div class="flex items-center justify-between">
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant uppercase tracking-wider">Total Scanned &amp; Validated</span>
+<span class="p-2 rounded-lg bg-surface-container-highest text-primary">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</span>
+</div>
+<div class="mt-4 flex items-baseline justify-between">
+<div>
+<div class="font-display-lg text-display-lg text-on-surface font-bold tracking-tight">14,892</div>
+<div class="font-telemetry-micro text-telemetry-micro text-on-surface-variant mt-1">Cross-channel job pipelines</div>
+</div>
+<div class="flex items-center gap-1 text-primary bg-primary/10 px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span class="font-telemetry-micro text-telemetry-micro font-bold">+12.4%</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-on-surface-variant font-telemetry-micro text-telemetry-micro">
+<span>7-day rolling window</span>
+<span class="text-secondary font-semibold">99.8% Uptime</span>
+</div>
+</div>
+<!-- Metric 2: Scams Flagged & Rate -->
+<div class="bg-surface-container/80 backdrop-blur-md rounded-xl p-5 shadow-lg flex flex-col justify-between group hover:bg-surface-container-high transition-all">
+<div class="flex items-center justify-between">
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant uppercase tracking-wider">High-Risk Fraud Intercepted</span>
+<span class="p-2 rounded-lg bg-error-container/30 text-error">
+<span class="material-symbols-outlined text-[18px]">drive_file_rename_outline</span>
+</span>
+</div>
+<div class="mt-4 flex items-baseline justify-between">
+<div>
+<div class="font-display-lg text-display-lg text-error font-bold tracking-tight">1,842</div>
+<div class="font-telemetry-micro text-telemetry-micro text-on-surface-variant mt-1">Confirmed predatory listings</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-telemetry-data text-telemetry-data font-bold text-error">12.37%</span>
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant">Global fraud quotient</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center gap-2">
+<div class="w-full bg-surface-container-lowest h-1.5 rounded-full overflow-hidden">
+<div class="bg-gradient-to-r from-secondary via-tertiary-container to-error h-full w-[12.4%] rounded-full shadow-[0_0_8px_rgba(255,122,115,0.6)]"></div>
+</div>
+</div>
+</div>
+<!-- Metric 3: Financial Capital Protected -->
+<div class="bg-surface-container/80 backdrop-blur-md rounded-xl p-5 shadow-lg flex flex-col justify-between group hover:bg-surface-container-high transition-all">
+<div class="flex items-center justify-between">
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant uppercase tracking-wider">Candidate Capital Rescued</span>
+<span class="p-2 rounded-lg bg-surface-container-highest text-secondary">
+<span class="material-symbols-outlined text-[18px]">savings</span>
+</span>
+</div>
+<div class="mt-4 flex items-baseline justify-between">
+<div>
+<div class="font-display-lg text-display-lg text-on-surface font-bold tracking-tight">$342,000</div>
+<div class="font-telemetry-micro text-telemetry-micro text-on-surface-variant mt-1">Wire, equipment &amp; fee traps</div>
+</div>
+<span class="font-telemetry-micro text-telemetry-micro bg-secondary-container/20 text-secondary px-2 py-0.5 rounded font-bold">EST. PREVENTED</span>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-on-surface-variant font-telemetry-micro text-telemetry-micro">
+<span>Median victim loss avoided</span>
+<span class="text-on-surface font-semibold">$1,450 / incident</span>
+</div>
+</div>
+<!-- Metric 4: Model Telemetry (TF-IDF + LogReg) -->
+<div class="bg-surface-container/80 backdrop-blur-md rounded-xl p-5 shadow-lg flex flex-col justify-between group hover:bg-surface-container-high transition-all">
+<div class="flex items-center justify-between">
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant uppercase tracking-wider">ML Neural Precision</span>
+<span class="p-2 rounded-lg bg-primary-container/20 text-primary">
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+</span>
+</div>
+<div class="mt-4 flex items-baseline justify-between">
+<div>
+<div class="font-display-lg text-display-lg text-primary font-bold tracking-tight">96.4%</div>
+<div class="font-telemetry-micro text-telemetry-micro text-on-surface-variant mt-1">Weighted F1 Detection Metric</div>
+</div>
+<div class="text-right">
+<div class="font-telemetry-data text-telemetry-data text-on-surface font-semibold">97.1% Rec.</div>
+<div class="font-telemetry-micro text-telemetry-micro text-on-surface-variant">95.8% Prec.</div>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between font-telemetry-micro text-telemetry-micro">
+<span class="text-on-surface-variant">Model: TF-IDF + Logistic Ensemble</span>
+<span class="text-primary font-bold">LATENCY 42ms</span>
+</div>
+</div>
+</section>
+<!-- Multi-Engine Interactive Scanner Section -->
+<section class="relative z-10 bg-surface-container/90 backdrop-blur-xl rounded-xl p-6 shadow-xl">
+<div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 pb-5">
+<div>
+<div class="flex items-center gap-2">
+<span class="flex h-2.5 w-2.5 rounded-full bg-primary shadow-[0_0_10px_#4edea3]"></span>
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight">Universal Forensic Intake</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Cross-check job posts, recruiter outreach identities, domain infrastructure, or signed offer artifacts against our threat database.</p>
+</div>
+<!-- Presets quick-test -->
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant uppercase">Benchmark Presets:</span>
+<button class="px-2.5 py-1.5 rounded bg-error-container/20 text-error hover:bg-error-container/40 font-telemetry-micro text-telemetry-micro font-semibold transition-all flex items-center gap-1.5" id="btn-sample-scam" type="button">
+<span class="material-symbols-outlined text-[14px]">bug_report</span>
+            Sample Fake Telegram Job
+          </button>
+<button class="px-2.5 py-1.5 rounded bg-surface-container-high text-primary hover:bg-surface-bright font-telemetry-micro text-telemetry-micro font-semibold transition-all flex items-center gap-1.5" id="btn-sample-safe" type="button">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+            Sample Stripe Verified Post
+          </button>
+</div>
+</div>
+<!-- Tab Selectors -->
+<div class="flex items-center gap-1 bg-surface-container-lowest p-1 rounded-lg w-fit mb-4">
+<button class="tab-btn px-4 py-2 rounded-md font-label-md text-label-md bg-surface-container-high text-on-surface font-semibold shadow-sm transition-all flex items-center gap-2" id="tab-job">
+<span class="material-symbols-outlined text-[16px] text-secondary">description</span>
+          Quick Job Paste
+        </button>
+<button class="tab-btn px-4 py-2 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-2" id="tab-recruiter">
+<span class="material-symbols-outlined text-[16px]">alternate_email</span>
+          Recruiter Email
+        </button>
+<button class="tab-btn px-4 py-2 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-2" id="tab-url">
+<span class="material-symbols-outlined text-[16px]">link</span>
+          Company URL / Domain
+        </button>
+<button class="tab-btn px-4 py-2 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-2" id="tab-offer">
+<span class="material-symbols-outlined text-[16px]">picture_as_pdf</span>
+          Upload Offer Letter
+        </button>
+</div>
+<!-- Tab Content: Text Area & URL Scanner -->
+<div class="space-y-4">
+<div class="relative" id="input-container-text">
+<textarea class="w-full bg-surface-container-lowest text-on-surface font-telemetry-data text-telemetry-data p-4 rounded-xl placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-secondary transition-all resize-none shadow-inner" id="scan-textarea" placeholder="Paste full job posting description, LinkedIn InMail text, or suspicious communication transcript here..." rows="4"></textarea>
+<div class="absolute bottom-3 right-3 flex items-center gap-2 text-on-surface-variant font-telemetry-micro text-telemetry-micro bg-surface-container-high/80 px-2 py-1 rounded">
+<span id="char-count">0 chars</span>
+<span>|</span>
+<span>NLP Parser v2</span>
+</div>
+</div>
+<div class="hidden relative" id="input-container-url">
+<input class="w-full h-14 bg-surface-container-lowest text-on-surface font-telemetry-data text-telemetry-data pl-4 pr-10 rounded-xl placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-secondary transition-all shadow-inner" id="scan-url-input" placeholder="Enter target company website or recruiter domain (e.g. careers-stripe.network or recruitment@meta-team.org)" type="text"/>
+</div>
+<div class="hidden" id="input-container-offer">
+<div class="bg-surface-container-lowest rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined text-[36px] text-secondary mb-2">upload_file</span>
+<div class="font-headline-sm text-headline-sm text-on-surface font-semibold">Drop PDF offer letter, employment agreement, or onboarding packet</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">Automatic digital signature verification, metadata creation stamps, and pixel forgery extraction</div>
+<div class="mt-4 flex gap-2">
+<span class="font-telemetry-micro text-telemetry-micro bg-surface-container-high px-2 py-1 rounded text-on-surface-variant">PDF Max 25MB</span>
+<span class="font-telemetry-micro text-telemetry-micro bg-surface-container-high px-2 py-1 rounded text-on-surface-variant">Zero-Retention Vault</span>
+</div>
+</div>
+</div>
+<!-- Action Strip & Inspection Output Preview -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+<div class="flex items-center gap-3 text-on-surface-variant font-telemetry-micro text-telemetry-micro">
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> WHOIS API Live</span>
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> MX / SPF Validator Ready</span>
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Anti-Phish Engine v4.2</span>
+</div>
+<div class="flex items-center gap-3 w-full sm:w-auto">
+<button class="w-full sm:w-auto px-4 py-2.5 rounded-lg bg-surface-container-highest text-on-surface font-label-md text-label-md hover:bg-surface-bright transition-all" id="clear-input-btn" type="button">
+              Clear
+            </button>
+<button class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-bold shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2" id="run-inspection-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">radar</span>
+<span>Run Multi-Engine Inspection</span>
+</button>
+</div>
+</div>
+<!-- Realtime Result Diagnostics Panel (Simulated Dynamic) -->
+<div class="hidden mt-4 p-4 rounded-xl bg-surface-container-low transition-all" id="inspection-result-box">
+<div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="p-3 rounded-lg bg-error-container/30 text-error" id="result-status-icon">
+<span class="material-symbols-outlined text-[24px]">warning</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-telemetry-micro text-telemetry-micro px-2 py-0.5 rounded font-bold uppercase bg-error-container text-on-error-container" id="result-badge">Critical Scam Risk</span>
+<span class="font-telemetry-data text-telemetry-data text-error font-bold" id="result-score">94% Threat Probability</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-bold mt-0.5" id="result-title">Urgent Equipment Fee &amp; Telegram Interview Protocol Detected</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface font-body-sm text-body-sm hover:bg-surface-bright transition-all flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">print</span> Export Report
+              </button>
+<button class="px-3 py-1.5 rounded-lg bg-error-container text-on-error-container font-body-sm text-body-sm hover:opacity-90 transition-all flex items-center gap-1.5 font-semibold">
+<span class="material-symbols-outlined text-[16px]">report</span> Report To FTC &amp; IC3
+              </button>
+</div>
+</div>
+<!-- Micro Breakdown -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4 pt-4 bg-surface-container-lowest/60 p-3 rounded-lg">
+<div>
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant uppercase">Linguistic Anomaly</span>
+<p class="font-body-sm text-body-sm text-error mt-0.5" id="result-nlp">High frequency of urgency cues ("immediate start", "no interview needed").</p>
+</div>
+<div>
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant uppercase">Platform Displacement</span>
+<p class="font-body-sm text-body-sm text-error mt-0.5" id="result-platform">Redirecting from job board directly into encrypted Telegram chat (@HR_Executive_Direct).</p>
+</div>
+<div>
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant uppercase">Payment / Advance Trap</span>
+<p class="font-body-sm text-body-sm text-error mt-0.5" id="result-financial">Applicant requested to prepay $250 for home-office workstation configuration.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Mid Section: Threat Trend Radar & Active Verification Stream (Asymmetric Bento) -->
+<div class="relative z-10 grid grid-cols-1 xl:grid-cols-12 gap-8">
+<!-- Left Column: Scam Trends & Tactical Timeline (5 Cols) -->
+<div class="xl:col-span-5 flex flex-col gap-6">
+<!-- Threat Vector Spikes -->
+<div class="bg-surface-container/80 backdrop-blur-md rounded-xl p-6 shadow-xl flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">troubleshoot</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Active Threat Vectors</h3>
+</div>
+<span class="font-telemetry-micro text-telemetry-micro bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded">Past 24h</span>
+</div>
+<!-- Vectors items -->
+<div class="space-y-3">
+<div class="p-3.5 rounded-lg bg-surface-container-lowest flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface font-semibold flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error animate-ping"></span>
+                  Fake Telegram Data Entry Internships
+                </span>
+<span class="font-telemetry-data text-telemetry-data text-error font-bold">+48% Surge</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Impersonating high-growth tech startups. Luring students with $35/hr data tagging before requesting identity verification via third-party crypto forms.</p>
+<div class="flex items-center justify-between text-on-surface-variant font-telemetry-micro text-telemetry-micro pt-1">
+<span>Identified across 14 university portals</span>
+<span class="text-error">High Severity</span>
+</div>
+</div>
+<div class="p-3.5 rounded-lg bg-surface-container-lowest flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface font-semibold flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary-container"></span>
+                  Upfront Home-Equipment Check Fraud
+                </span>
+<span class="font-telemetry-data text-telemetry-data text-tertiary-container font-bold">+29% Weekly</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Bounced cashier check scam where counterfeit checks are sent to "purchase Apple hardware from approved vendor".</p>
+<div class="flex items-center justify-between text-on-surface-variant font-telemetry-micro text-telemetry-micro pt-1">
+<span>Average claim loss: $3,200</span>
+<span class="text-tertiary-container">Medium Severity</span>
+</div>
+</div>
+<div class="p-3.5 rounded-lg bg-surface-container-lowest flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface font-semibold flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                  Spoofed Tech Giant Recruiters
+                </span>
+<span class="font-telemetry-data text-telemetry-data text-secondary font-bold">+18% Weekly</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Lookalike domains (e.g. careers-google-talent.com) using genuine LinkedIn recruiter avatars and cloned signature blocks.</p>
+<div class="flex items-center justify-between text-on-surface-variant font-telemetry-micro text-telemetry-micro pt-1">
+<span>DNS / SPF spoofing intercepted</span>
+<span class="text-secondary">Low-to-Mid</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Inline Visual: Fraud Vector Breakdown Chart -->
+<div class="bg-surface-container/80 backdrop-blur-md rounded-xl p-6 shadow-xl flex flex-col justify-between">
+<div class="flex items-center justify-between mb-4">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Threat Modality Breakdown</span>
+<span class="font-telemetry-micro text-telemetry-micro text-primary">REAL-TIME</span>
+</div>
+<div class="flex items-center gap-6">
+<!-- Inline SVG Gauge Chart -->
+<div class="relative w-28 h-28 shrink-0 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 36 36">
+<!-- Background Circle -->
+<path class="text-surface-container-highest" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="4"></path>
+<!-- Segment 1: Fake Checks (Red) -->
+<path class="text-error" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="45, 100" stroke-width="4"></path>
+<!-- Segment 2: Telegram/Off-platform (Cyan) -->
+<path class="text-secondary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="35, 100" stroke-dashoffset="-45" stroke-width="4"></path>
+<!-- Segment 3: Identity Theft (Amber) -->
+<path class="text-tertiary-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="20, 100" stroke-dashoffset="-80" stroke-width="4"></path>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="font-telemetry-data text-telemetry-data font-bold text-on-surface">3.8k</span>
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant">VECTORS</span>
+</div>
+</div>
+<!-- Legend -->
+<div class="flex-1 space-y-2 font-telemetry-micro text-telemetry-micro">
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-error"></span> Fake Equipment Checks</span>
+<span class="text-on-surface font-bold">45%</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-secondary"></span> Encrypted Chat Migration</span>
+<span class="text-on-surface font-bold">35%</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-tertiary-container"></span> SSN/Identity Phishing</span>
+<span class="text-on-surface font-bold">20%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Real-time Multi-Channel Stream Table (7 Cols) -->
+<div class="xl:col-span-7 bg-surface-container/80 backdrop-blur-md rounded-xl p-6 shadow-xl flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Live Risk Threat Stream</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Consolidated telemetry from browser extensions, direct uploads &amp; honeypots.</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
+</span>
+<span class="font-telemetry-micro text-telemetry-micro text-secondary font-bold uppercase tracking-wider">Feed Sync: 1s</span>
+</div>
+</div>
+<!-- Verification Stream Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="font-telemetry-micro text-telemetry-micro text-on-surface-variant uppercase tracking-wider bg-surface-container-lowest/50 rounded-lg">
+<th class="py-2.5 px-3 rounded-l-lg">Target &amp; Position</th>
+<th class="py-2.5 px-2">Vector</th>
+<th class="py-2.5 px-2">Verdict</th>
+<th class="py-2.5 px-3">Primary Forensic Flags</th>
+<th class="py-2.5 px-3 rounded-r-lg text-right">Logged</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high/40 font-body-sm text-body-sm">
+<!-- Row 1: High Risk Scam -->
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="py-3 px-3">
+<div class="font-semibold text-on-surface">Apex Global Solutions</div>
+<div class="font-telemetry-micro text-telemetry-micro text-on-surface-variant">Remote Data Entry Analyst</div>
+</td>
+<td class="py-3 px-2">
+<span class="font-telemetry-micro text-telemetry-micro bg-surface-container-high px-2 py-0.5 rounded text-on-surface">LinkedIn InMail</span>
+</td>
+<td class="py-3 px-2">
+<span class="inline-flex items-center gap-1 font-telemetry-micro text-telemetry-micro font-bold px-2 py-0.5 rounded bg-error-container text-on-error-container">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span>
+                      CRITICAL (94%)
+                    </span>
+</td>
+<td class="py-3 px-3">
+<div class="font-telemetry-data text-telemetry-data text-error font-medium truncate max-w-[200px]">Telegram redirect, $250 software fee</div>
+<div class="font-telemetry-micro text-telemetry-micro text-on-surface-variant">Domain reg: 4 days ago</div>
+</td>
+<td class="py-3 px-3 text-right font-telemetry-micro text-telemetry-micro text-on-surface-variant">
+                    Just now
+                  </td>
+</tr>
+<!-- Row 2: Verified Safe Opportunity -->
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="py-3 px-3">
+<div class="font-semibold text-on-surface">Stripe Inc.</div>
+<div class="font-telemetry-micro text-telemetry-micro text-on-surface-variant">Software Engineer Intern</div>
+</td>
+<td class="py-3 px-2">
+<span class="font-telemetry-micro text-telemetry-micro bg-surface-container-high px-2 py-0.5 rounded text-on-surface">Direct Portal</span>
+</td>
+<td class="py-3 px-2">
+<span class="inline-flex items-center gap-1 font-telemetry-micro text-telemetry-micro font-bold px-2 py-0.5 rounded bg-primary-container text-on-primary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                      VERIFIED (99%)
+                    </span>
+</td>
+<td class="py-3 px-3">
+<div class="font-telemetry-data text-telemetry-data text-primary font-medium truncate max-w-[200px]">Domain MX Valid, Known Recruiter</div>
+<div class="font-telemetry-micro text-telemetry-micro text-on-surface-variant">DMARC Pass, Corporate ASN</div>
+</td>
+<td class="py-3 px-3 text-right font-telemetry-micro text-telemetry-micro text-on-surface-variant">
+                    3m ago
+                  </td>
+</tr>
+<!-- Row 3: Suspicious Opportunity -->
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="py-3 px-3">
+<div class="font-semibold text-on-surface">Vertex Logistics</div>
+<div class="font-telemetry-micro text-telemetry-micro text-on-surface-variant">Operations Associate (Work-From-Home)</div>
+</td>
+<td class="py-3 px-2">
+<span class="font-telemetry-micro text-telemetry-micro bg-surface-container-high px-2 py-0.5 rounded text-on-surface">WhatsApp DM</span>
+</td>
+<td class="py-3 px-2">
+<span class="inline-flex items-center gap-1 font-telemetry-micro text-telemetry-micro font-bold px-2 py-0.5 rounded bg-tertiary-container/30 text-tertiary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+                      SUSPICIOUS (71%)
+                    </span>
+</td>
+<td class="py-3 px-3">
+<div class="font-telemetry-data text-telemetry-data text-tertiary-container font-medium truncate max-w-[200px]">Free Gmail sender, 24h urgency</div>
+<div class="font-telemetry-micro text-telemetry-micro text-on-surface-variant">No salary range stated</div>
+</td>
+<td class="py-3 px-3 text-right font-telemetry-micro text-telemetry-micro text-on-surface-variant">
+                    12m ago
+                  </td>
+</tr>
+<!-- Row 4: Offer Letter Forensics Flag -->
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="py-3 px-3">
+<div class="font-semibold text-on-surface">BioHealth Dynamics</div>
+<div class="font-telemetry-micro text-telemetry-micro text-on-surface-variant">Clinical Data Coordinator</div>
+</td>
+<td class="py-3 px-2">
+<span class="font-telemetry-micro text-telemetry-micro bg-surface-container-high px-2 py-0.5 rounded text-on-surface">PDF Upload</span>
+</td>
+<td class="py-3 px-2">
+<span class="inline-flex items-center gap-1 font-telemetry-micro text-telemetry-micro font-bold px-2 py-0.5 rounded bg-error-container text-on-error-container">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span>
+                      TAMPERED (88%)
+                    </span>
+</td>
+<td class="py-3 px-3">
+<div class="font-telemetry-data text-telemetry-data text-error font-medium truncate max-w-[200px]">Pixelated CEO Signature, Fake TIN</div>
+<div class="font-telemetry-micro text-telemetry-micro text-on-surface-variant">Check payment routing prompt</div>
+</td>
+<td class="py-3 px-3 text-right font-telemetry-micro text-telemetry-micro text-on-surface-variant">
+                    26m ago
+                  </td>
+</tr>
+<!-- Row 5: Verified Cloud Agency -->
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="py-3 px-3">
+<div class="font-semibold text-on-surface">Kite Analytics</div>
+<div class="font-telemetry-micro text-telemetry-micro text-on-surface-variant">Frontend Developer (React/TS)</div>
+</td>
+<td class="py-3 px-2">
+<span class="font-telemetry-micro text-telemetry-micro bg-surface-container-high px-2 py-0.5 rounded text-on-surface">Indeed Direct</span>
+</td>
+<td class="py-3 px-2">
+<span class="inline-flex items-center gap-1 font-telemetry-micro text-telemetry-micro font-bold px-2 py-0.5 rounded bg-primary-container text-on-primary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                      VERIFIED (97%)
+                    </span>
+</td>
+<td class="py-3 px-3">
+<div class="font-telemetry-data text-telemetry-data text-primary font-medium truncate max-w-[200px]">Direct ATS Greenhouse Link</div>
+<div class="font-telemetry-micro text-telemetry-micro text-on-surface-variant">Verified Corporate Identity</div>
+</td>
+<td class="py-3 px-3 text-right font-telemetry-micro text-telemetry-micro text-on-surface-variant">
+                    41m ago
+                  </td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="pt-4 flex items-center justify-between text-on-surface-variant font-telemetry-micro text-telemetry-micro">
+<span>Showing 5 of 241 real-time stream buffers</span>
+<a class="text-secondary hover:text-on-surface flex items-center gap-1 transition-colors font-semibold" href="#">
+            Open Global Threat Ledger
+            <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Core Module Shortcut Bento Cards -->
+<section class="relative z-10 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+<!-- Module 1: Job Scanner -->
+<a class="bg-surface-container/80 backdrop-blur-md rounded-xl p-5 shadow-lg flex flex-col justify-between group hover:bg-surface-container-high transition-all" href="#">
+<div>
+<div class="flex items-center justify-between">
+<span class="p-2.5 rounded-lg bg-surface-container-highest text-secondary group-hover:bg-secondary group-hover:text-on-secondary transition-all">
+<span class="material-symbols-outlined text-[24px]">radar</span>
+</span>
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant">NLP + LogReg</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold mt-4 group-hover:text-secondary transition-colors">Job Posting NLP Scanner</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Deconstruct listing syntax, detect manipulative urgency clauses, extract undisclosed fees, and cross-reference salary bands against Bureau of Labor Statistics.</p>
+</div>
+<div class="mt-6 flex items-center justify-between pt-3 font-label-md text-label-md text-secondary font-semibold">
+<span>Launch Scanner</span>
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+</a>
+<!-- Module 2: Recruiter & Company Intelligence -->
+<a class="bg-surface-container/80 backdrop-blur-md rounded-xl p-5 shadow-lg flex flex-col justify-between group hover:bg-surface-container-high transition-all" href="#">
+<div>
+<div class="flex items-center justify-between">
+<span class="p-2.5 rounded-lg bg-surface-container-highest text-primary group-hover:bg-primary group-hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-[24px]">verified_user</span>
+</span>
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant">DNS &amp; MX Records</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold mt-4 group-hover:text-primary transition-colors">Recruiter &amp; Entity Verify</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Inspect domain creation epoch, lookalike Unicode characters, SPF/DKIM authentication, and match recruiter identities with verified LinkedIn corporate graph.</p>
+</div>
+<div class="mt-6 flex items-center justify-between pt-3 font-label-md text-label-md text-primary font-semibold">
+<span>Validate Recruiter</span>
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+</a>
+<!-- Module 3: Offer Letter Forensics -->
+<a class="bg-surface-container/80 backdrop-blur-md rounded-xl p-5 shadow-lg flex flex-col justify-between group hover:bg-surface-container-high transition-all" href="#">
+<div>
+<div class="flex items-center justify-between">
+<span class="p-2.5 rounded-lg bg-surface-container-highest text-tertiary group-hover:bg-tertiary-container group-hover:text-on-tertiary transition-all">
+<span class="material-symbols-outlined text-[24px]">fingerprint</span>
+</span>
+<span class="font-telemetry-micro text-telemetry-micro text-on-surface-variant">Tamper Forensics</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold mt-4 group-hover:text-tertiary transition-colors">Offer Letter Forensics</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Pixel-level forensic audit of PDF contracts. Flagged signature layer compositing, fake corporate seals, and suspicious direct-deposit banking routing requisitions.</p>
+</div>
+<div class="mt-6 flex items-center justify-between pt-3 font-label-md text-label-md text-tertiary font-semibold">
+<span>Audit Contract</span>
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+</a>
+<!-- Module 4: Chrome Extension Widget -->
+<div class="bg-gradient-to-br from-surface-container to-surface-container-high rounded-xl p-5 shadow-lg flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-6 -bottom-6 w-32 h-32 bg-secondary/10 rounded-full blur-2xl pointer-events-none"></div>
+<div>
+<div class="flex items-center justify-between">
+<span class="p-2.5 rounded-lg bg-secondary-container/30 text-secondary">
+<span class="material-symbols-outlined text-[24px]">extension</span>
+</span>
+<span class="font-telemetry-micro text-telemetry-micro bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded font-bold">V3 MANIFEST</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold mt-4">Chrome Guard Shield</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Active scanning while browsing LinkedIn, Indeed, Glassdoor, and Handshake. Live threat chips injected directly next to job postings in real time.</p>
+</div>
+<div class="mt-6 pt-3 flex items-center justify-between">
+<button class="w-full py-2.5 px-3 rounded-lg bg-secondary text-on-secondary font-label-md text-label-md font-bold shadow-[0_0_16px_rgba(76,215,246,0.3)] hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Install Extension</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Bottom Cybersecurity Advisory Bar -->
+<div class="relative z-10 bg-surface-container-low rounded-lg p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[22px]">policy</span>
+<div>
+<span class="font-body-sm text-body-sm font-semibold text-on-surface">Zero-Retention Threat Architecture:</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant ml-1">Candidate documents and resume inputs are cryptographically hashed and purged within 60 seconds post-inspection.</span>
+</div>
+</div>
+<div class="flex items-center gap-4 shrink-0 font-telemetry-micro text-telemetry-micro text-on-surface-variant">
+<span>SOC-2 TYPE II</span>
+<span>•</span>
+<span>GDPR COMPLIANT</span>
+<span>•</span>
+<span class="text-primary">ENCRYPTED AT REST (AES-256)</span>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Quick Scan Interactivity
+  const scanTextarea = document.getElementById('scan-textarea');
+  const scanUrlInput = document.getElementById('scan-url-input');
+  const charCount = document.getElementById('char-count');
+  const inspectionResult = document.getElementById('inspection-result-box');
+  const runInspectionBtn = document.getElementById('run-inspection-btn');
+  const clearInputBtn = document.getElementById('clear-input-btn');
+  
+  // Tab elements
+  const tabJob = document.getElementById('tab-job');
+  const tabRecruiter = document.getElementById('tab-recruiter');
+  const tabUrl = document.getElementById('tab-url');
+  const tabOffer = document.getElementById('tab-offer');
+  
+  const inputContainerText = document.getElementById('input-container-text');
+  const inputContainerUrl = document.getElementById('input-container-url');
+  const inputContainerOffer = document.getElementById('input-container-offer');
+
+  // Presets
+  const btnSampleScam = document.getElementById('btn-sample-scam');
+  const btnSampleSafe = document.getElementById('btn-sample-safe');
+
+  const scamTextSample = `URGENT HIRING: Remote Administrative Clerk & Data Input Associate
+Pay: $45.00/hour. Immediate selection without formal video interview.
+Requirements: Must have valid home address. We will ship a certified cashier check for $2,850 to purchase company-approved Apple equipment from our authorized vendor portal.
+To begin immediate onboarding today, message our Senior Talent Director directly on Telegram: @Global_Executive_Hire24 with code #DATA99.`;
+
+  const safeTextSample = `Stripe Software Engineer Intern - Summer 2025
+Location: San Francisco, CA / Seattle, WA (Hybrid)
+We are looking for students completing their degree between Dec 2025 and June 2026. You will build highly scalable APIs and payment infrastructure alongside senior mentors.
+Interviews consist of technical coding challenges and architecture discussions. Official correspondence will only originate from @stripe.com email addresses. Apply via our official jobs portal.`;
+
+  // Update char counter
+  scanTextarea.addEventListener('input', () => {
+    charCount.textContent = `${scanTextarea.value.length} chars`;
+  });
+
+  // Switch tabs
+  const tabButtons = [tabJob, tabRecruiter, tabUrl, tabOffer];
+  function resetTabs() {
+    tabButtons.forEach(btn => {
+      btn.classList.remove('bg-surface-container-high', 'text-on-surface');
+      btn.classList.add('text-on-surface-variant');
+    });
+    inputContainerText.classList.add('hidden');
+    inputContainerUrl.classList.add('hidden');
+    inputContainerOffer.classList.add('hidden');
+  }
+
+  tabJob.addEventListener('click', () => {
+    resetTabs();
+    tabJob.classList.add('bg-surface-container-high', 'text-on-surface');
+    inputContainerText.classList.remove('hidden');
+    scanTextarea.placeholder = "Paste full job posting description, LinkedIn InMail text, or suspicious communication transcript here...";
+  });
+
+  tabRecruiter.addEventListener('click', () => {
+    resetTabs();
+    tabRecruiter.classList.add('bg-surface-container-high', 'text-on-surface');
+    inputContainerUrl.classList.remove('hidden');
+    scanUrlInput.placeholder = "Enter recruiter email address (e.g. jennifer.recruiter@google-talent-support.net)...";
+  });
+
+  tabUrl.addEventListener('click', () => {
+    resetTabs();
+    tabUrl.classList.add('bg-surface-container-high', 'text-on-surface');
+    inputContainerUrl.classList.remove('hidden');
+    scanUrlInput.placeholder = "Enter company URL or domain (e.g. https://apex-holdings-careers.cc)...";
+  });
+
+  tabOffer.addEventListener('click', () => {
+    resetTabs();
+    tabOffer.classList.add('bg-surface-container-high', 'text-on-surface');
+    inputContainerOffer.classList.remove('hidden');
+  });
+
+  // Load Preset 1 (Scam)
+  btnSampleScam.addEventListener('click', () => {
+    resetTabs();
+    tabJob.classList.add('bg-surface-container-high', 'text-on-surface');
+    inputContainerText.classList.remove('hidden');
+    scanTextarea.value = scamTextSample;
+    charCount.textContent = `${scanTextarea.value.length} chars`;
+    renderResult(true);
+  });
+
+  // Load Preset 2 (Safe)
+  btnSampleSafe.addEventListener('click', () => {
+    resetTabs();
+    tabJob.classList.add('bg-surface-container-high', 'text-on-surface');
+    inputContainerText.classList.remove('hidden');
+    scanTextarea.value = safeTextSample;
+    charCount.textContent = `${scanTextarea.value.length} chars`;
+    renderResult(false);
+  });
+
+  // Clear
+  clearInputBtn.addEventListener('click', () => {
+    scanTextarea.value = '';
+    scanUrlInput.value = '';
+    charCount.textContent = '0 chars';
+    inspectionResult.classList.add('hidden');
+  });
+
+  // Run Inspection
+  runInspectionBtn.addEventListener('click', () => {
+    const text = scanTextarea.value.toLowerCase();
+    const isScam = text.includes('telegram') || text.includes('check') || text.includes('fee') || text.includes('urgent') || text.length === 0;
+    renderResult(isScam);
+  });
+
+  function renderResult(isThreat) {
+    inspectionResult.classList.remove('hidden');
+    const badge = document.getElementById('result-badge');
+    const score = document.getElementById('result-score');
+    const title = document.getElementById('result-title');
+    const icon = document.getElementById('result-status-icon');
+    const nlp = document.getElementById('result-nlp');
+    const platform = document.getElementById('result-platform');
+    const financial = document.getElementById('result-financial');
+
+    if (isThreat) {
+      badge.className = 'font-telemetry-micro text-telemetry-micro px-2 py-0.5 rounded font-bold uppercase bg-error-container text-on-error-container';
+      badge.textContent = 'CRITICAL SCAM RISK';
+      score.className = 'font-telemetry-data text-telemetry-data text-error font-bold';
+      score.textContent = '94% Threat Probability';
+      title.textContent = 'Urgent Equipment Advance & Telegram Redirect Protocol Detected';
+      icon.className = 'p-3 rounded-lg bg-error-container/30 text-error';
+      icon.innerHTML = '<span class="material-symbols-outlined text-[24px]">gpm_bad</span>';
+      nlp.className = 'font-body-sm text-body-sm text-error mt-0.5';
+      nlp.textContent = 'High frequency of urgency cues ("immediate selection", "no video interview").';
+      platform.className = 'font-body-sm text-body-sm text-error mt-0.5';
+      platform.textContent = 'Unsanctioned Telegram displacement (@Global_Executive_Hire24).';
+      financial.className = 'font-body-sm text-body-sm text-error mt-0.5';
+      financial.textContent = 'Classic fake-check equipment purchase trap ($2,850 advance check).';
+    } else {
+      badge.className = 'font-telemetry-micro text-telemetry-micro px-2 py-0.5 rounded font-bold uppercase bg-primary-container text-on-primary-container';
+      badge.textContent = 'AUTHENTIC & VERIFIED';
+      score.className = 'font-telemetry-data text-telemetry-data text-primary font-bold';
+      score.textContent = '1.2% Risk Level (Clean)';
+      title.textContent = 'Standard Enterprise Hiring Protocol Authenticated';
+      icon.className = 'p-3 rounded-lg bg-primary-container/20 text-primary';
+      icon.innerHTML = '<span class="material-symbols-outlined text-[24px]">verified</span>';
+      nlp.className = 'font-body-sm text-body-sm text-primary mt-0.5';
+      nlp.textContent = 'Balanced lexical patterns, verified domain references, zero coercive language.';
+      platform.className = 'font-body-sm text-body-sm text-primary mt-0.5';
+      platform.textContent = 'Official corporate ATS greenhouse portal link with active SSL certificate.';
+      financial.className = 'font-body-sm text-body-sm text-primary mt-0.5';
+      financial.textContent = 'No requests for capital, equipment deposits, or third-party money orders.';
+    }
+  }
+</script></main></div></body></html>

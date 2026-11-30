@@ -1,16 +1,22 @@
 {
   "manifest_version": 3,
-  "name": "JobCheck - Fake Job & Scam Detector",
+  "name": "JobCheck — Employment Verification",
   "version": "1.0.0",
-  "description": "Instant 1-click fake job detection on LinkedIn, Indeed, Naukri, and Internshala.",
+  "description": "Verify job postings on LinkedIn, Indeed, Naukri, and Internshala.",
   "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
     "48": "icon48.png",
     "128": "icon128.png"
   },
   "action": {
     "default_popup": "popup.html",
-    "default_icon": "icon48.png",
-    "default_title": "JobCheck - Scan Job Posting"
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png"
+    },
+    "default_title": "JobCheck — Verify Job Posting"
   },
   "permissions": [
     "activeTab",

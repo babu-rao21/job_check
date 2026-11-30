@@ -1,40 +1,61 @@
 (function () {
   if (document.getElementById("jobcheck-floating-pill")) return;
 
-  // Create floating trigger button
+  const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;"
+  }[c]));
+
+  const markSvg = '<svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#3B82F6"/><path d="M9.5 11.5V17.5L13.5 21.5L22.5 11" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
   const pill = document.createElement("button");
   pill.id = "jobcheck-floating-pill";
-  pill.innerHTML = `<span>🛡️</span> <span>JobCheck Scan</span>`;
+  pill.type = "button";
+  pill.setAttribute("aria-label", "Verify job posting with JobCheck");
+  pill.innerHTML = `${markSvg}<span><b style="font-weight:700">Job</b><span style="font-weight:500;color:#D1D5DB">Check</span></span>`;
   document.body.appendChild(pill);
 
   let card = null;
 
+  function closeCard() {
+    if (card) card.style.display = "none";
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && card && card.style.display !== "none") {
+      closeCard();
+    }
+  });
+
   pill.onclick = async () => {
     if (card && card.style.display !== "none") {
-      card.style.display = "none";
+      closeCard();
       return;
     }
 
     if (!card) {
       card = document.createElement("div");
       card.id = "jobcheck-slideover-card";
+      card.setAttribute("role", "dialog");
+      card.setAttribute("aria-label", "JobCheck Verification Results");
       document.body.appendChild(card);
     }
 
     card.style.display = "block";
     card.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;border-bottom:1px solid #18333e;padding-bottom:8px">
-        <b style="color:#5cc8e0;font-size:14px">🛡️ JobCheck Scanner</b>
-        <button class="jc-close-btn" id="jcClose">✕</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border-bottom:1px solid #2A3441;padding-bottom:10px">
+        <div style="display:flex;align-items:center;gap:8px;color:#FFFFFF;font-weight:600;font-size:13.5px">${markSvg}<span>JobCheck Analysis</span></div>
+        <button class="jc-close-btn" id="jcClose" aria-label="Close">&times;</button>
       </div>
-      <div style="color:#7d96a1;font-size:12.5px;text-align:center;padding:16px 0">
-        Scanning current job posting…
+      <div style="color:#9CA3AF;font-size:12.5px;padding:12px 0">
+        Checking job posting signals…
       </div>
     `;
 
-    document.getElementById("jcClose").onclick = () => { card.style.display = "none"; };
+    document.getElementById("jcClose").onclick = closeCard;
 
-    // Extract job details from current page
     const jobData = extractJobDetails();
 
     try {
@@ -53,14 +74,14 @@
       renderInPageResult(d, jobData.company);
     } catch (err) {
       card.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-          <b style="color:#ef6f61">Scan Error</b>
-          <button class="jc-close-btn" id="jcClose">✕</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;border-bottom:1px solid #2A3441;padding-bottom:8px">
+          <b style="color:#EF4444;font-size:13.5px">Verification Unavailable</b>
+          <button class="jc-close-btn" id="jcClose" aria-label="Close">&times;</button>
         </div>
-        <p style="color:#ff988c;font-size:12px">${err.message}</p>
-        <small style="color:#7d96a1">Make sure the JobCheck local backend is running at http://127.0.0.1:5000</small>
+        <p style="color:#FCA5A5;font-size:12.5px;margin:0 0 8px">${esc(err.message)}</p>
+        <small style="color:#9CA3AF;display:block">Ensure the JobCheck local service is running at http://127.0.0.1:5000</small>
       `;
-      document.getElementById("jcClose").onclick = () => { card.style.display = "none"; };
+      document.getElementById("jcClose").onclick = closeCard;
     }
   };
 
@@ -69,7 +90,6 @@
     let title = "";
     let text = "";
 
-    // LinkedIn
     const liDesc = document.querySelector(".jobs-description__content") || document.querySelector(".jobs-box__html-content") || document.querySelector("#job-details");
     if (liDesc) {
       text = liDesc.innerText;
@@ -79,7 +99,6 @@
       if (tEl) title = tEl.innerText.trim();
     }
 
-    // Indeed
     if (!text) {
       const indDesc = document.querySelector("#jobDescriptionText");
       if (indDesc) {
@@ -91,7 +110,6 @@
       }
     }
 
-    // Naukri
     if (!text) {
       const nkDesc = document.querySelector(".job-desc") || document.querySelector(".styles_JDC__dang-inner-html__h0K4t");
       if (nkDesc) {
@@ -101,7 +119,6 @@
       }
     }
 
-    // Fallback selection / body
     if (!text) {
       const sel = window.getSelection().toString().trim();
       text = sel.length > 20 ? sel : (document.body ? document.body.innerText.slice(0, 3000) : "");
@@ -113,41 +130,46 @@
   function renderInPageResult(d, company) {
     const isBad = d.level === "high";
     const isWarn = d.level === "medium";
-    const badgeBg = isBad ? "#ef6f6125" : isWarn ? "#e3a94a25" : "#4cc38a25";
-    const badgeColor = isBad ? "#ef6f61" : isWarn ? "#e3a94a" : "#4cc38a";
-    const levelLabel = isBad ? "High Risk Scam" : isWarn ? "Suspicious" : "Likely Safe";
+    const badgeBg = isBad ? "rgba(239,68,68,0.14)" : isWarn ? "rgba(245,158,11,0.14)" : "rgba(34,197,94,0.14)";
+    const badgeColor = isBad ? "#EF4444" : isWarn ? "#F59E0B" : "#22C55E";
+    const levelLabel = isBad ? "High Risk" : isWarn ? "Moderate Risk" : "Low Risk";
 
-    const indicatorsHtml = (d.indicators || []).slice(0, 3).map(h => `
-      <div style="background:#0c1d24;border:1px solid #18333e;border-radius:6px;padding:6px 10px;margin-bottom:6px;font-size:12px">
-        <b style="color:#eaf1f4">${h.title}</b>
-        <small style="display:block;color:#7d96a1;font-size:11px;margin-top:2px">${h.detail}</small>
+    const indicatorsHtml = (d.indicators || []).slice(0, 3).map((h) => `
+      <div style="background:#0B0F14;border:1px solid #2A3441;border-radius:6px;padding:8px 10px;margin-bottom:6px;font-size:12px">
+        <b style="color:#FFFFFF;font-weight:500">${esc(h.title)}</b>
+        <small style="display:block;color:#9CA3AF;font-size:11.5px;margin-top:2px">${esc(h.detail)}</small>
       </div>
     `).join("");
 
     card.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;border-bottom:1px solid #18333e;padding-bottom:8px">
-        <b style="color:#5cc8e0;font-size:14px">🛡️ JobCheck Risk Report</b>
-        <button class="jc-close-btn" id="jcClose">✕</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;border-bottom:1px solid #2A3441;padding-bottom:10px">
+        <div style="display:flex;align-items:center;gap:8px;color:#FFFFFF;font-weight:600;font-size:13.5px">${markSvg}<span>Verification Results</span></div>
+        <button class="jc-close-btn" id="jcClose" aria-label="Close">&times;</button>
       </div>
 
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-        <span style="font-weight:700;font-size:13px">${company || "Job Listing"}</span>
-        <span style="background:${badgeBg};color:${badgeColor};padding:3px 8px;border-radius:12px;font-size:11px;font-weight:700">${levelLabel}</span>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+        <span style="font-weight:600;color:#FFFFFF;font-size:13px">${esc(company || "Job Listing")}</span>
+        <span style="background:${badgeBg};color:${badgeColor};padding:2px 9px;border-radius:9999px;font-size:11.5px;font-weight:500">${levelLabel}</span>
       </div>
 
-      <div style="text-align:center;padding:10px 0;background:#0c1d24;border-radius:8px;margin-bottom:10px">
-        <div style="font-size:28px;font-weight:800;color:${badgeColor}">${d.score}%</div>
-        <div style="font-size:11px;color:#7d96a1;text-transform:uppercase">Fraud Probability</div>
+      <div style="padding:12px;background:#0B0F14;border:1px solid #2A3441;border-radius:8px;margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
+          <span style="font-size:12px;color:#9CA3AF">Risk Score</span>
+          <span style="font-size:20px;font-weight:600;color:#FFFFFF;font-variant-numeric:tabular-nums">${d.score}<span style="font-size:12px;color:#9CA3AF;font-weight:400">/100</span></span>
+        </div>
+        <div style="height:6px;background:#1E293B;border-radius:9999px;overflow:hidden">
+          <div style="height:100%;width:${d.score}%;background:${badgeColor};border-radius:9999px"></div>
+        </div>
       </div>
 
-      <div style="font-size:11px;font-weight:700;color:#7d96a1;margin-bottom:6px">KEY FINDINGS:</div>
-      ${indicatorsHtml || '<div style="color:#7d96a1;font-size:12px">No major red flags detected.</div>'}
+      <div style="font-size:11px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:#9CA3AF;margin-bottom:6px">Findings (${(d.indicators || []).length})</div>
+      ${indicatorsHtml || '<div style="color:#9CA3AF;font-size:12px;padding:6px 0">No risk signals detected.</div>'}
 
-      <div style="margin-top:12px;text-align:center">
-        <a href="http://127.0.0.1:5000" target="_blank" style="color:#5cc8e0;font-size:12px;text-decoration:none;font-weight:600">Open Full Dossier in JobCheck ↗</a>
+      <div style="margin-top:12px;padding-top:10px;border-top:1px solid #2A3441;text-align:right">
+        <a href="http://127.0.0.1:5000" target="_blank" rel="noopener" style="color:#3B82F6;font-size:12.5px;text-decoration:none;font-weight:500">Open in JobCheck</a>
       </div>
     `;
 
-    document.getElementById("jcClose").onclick = () => { card.style.display = "none"; };
+    document.getElementById("jcClose").onclick = closeCard;
   }
 })();
